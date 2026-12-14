@@ -1,0 +1,68 @@
+# 06_IPD_Implementation_Plan_v1.0.0(1).docx
+
+IPD
+Implementation Plan Documentation
+An Integrated Web-Based System for Student Event Logistics, QR Inventory Management, and QR Code Attendance Tracking
+Draft 1.0 | 3 November 2026
+1. Purpose
+This implementation plan breaks the FYP prototype into manageable increments, identifies dependencies, and proposes verification outputs. It assumes a short undergraduate development window; exact dates and team allocation should be adjusted after supervisor confirmation.
+2. Delivery Strategy
+Use an iterative/incremental SDLC: implement a small vertical slice, test it, collect feedback, and refine. FYP 1 should prioritize literature review, requirements, feasibility, design, and a baseline prototype. FYP 2 should complete implementation, integration, testing, evaluation, and documentation. DSRM may be used as a research framing only if accepted by the supervisor/course rubric; it is distinct from the software development lifecycle.
+3. Proposed Work Packages
+4. Suggested Priority
+5. Milestone Outline
+6. Verification Plan
+Maintain a traceability matrix linking requirements to screens, backend services, schema, and test cases.
+Test positive, negative, boundary, and authorization cases for each key workflow.
+Test duplicate QR scans, wrong-event tokens, inactive tokens, unauthorized scanners, and camera-denied behavior.
+Test inventory stock under invalid quantity and return-condition cases.
+Run usability tasks with representative participants and record completion, confusion, and feedback.
+Validate deployed configuration and HTTPS camera access on the target host before the demonstration.
+7. Risks and Mitigation
+8. Implementation Assumptions
+The project is web-first and a separate native mobile app is not yet confirmed.
+The baseline backend is Java/Spring Boot and database MySQL, conditional on hosting feasibility.
+QR attendance is online-first and event-specific.
+The project is an academic prototype with no identified external client.
+The user and supervisor will confirm scope, timeline, and assessment expectations.
+
+## Table 1
+Phase | Activities | Deliverables / exit criteria
+WP1 — Confirm scope | Resolve role assumptions, web/mobile requirement, QR participant and committee flows, deployment feasibility, project boundaries. | Approved scope, clarified requirements, risk list.
+WP2 — Research and requirements | Literature review; user/role analysis; functional and non-functional requirements; use cases. | Literature matrix, PRD, use-case inventory, acceptance criteria.
+WP3 — Design | Architecture, database ERD, schema, application flow, wireframes, authorization matrix. | TRD, AFD, DBD, BSD, design prototype.
+WP4 — Project foundation | Repository, Maven/Spring Boot project, MySQL connection, configuration, base layout, authentication and roles. | Runnable app, database migration baseline, sign-in and role-protected pages.
+WP5 — Event and committee core | Event CRUD, template management, copy-to-event behavior, departments, membership, task assignments, guide/checklists. | Event/committee/task flows working with authorization.
+WP6 — Participant and QR | Registration, section allocation, unique QR token issue, participant scanner, validation, duplicate handling. | Participant QR attendance end-to-end and test cases.
+WP7 — Committee QR | Committee membership QR issuance, department leader scanner, department permission validation. | Committee attendance end-to-end.
+WP8 — Inventory | Catalogue, availability, borrowing, returns, condition/status, transaction history. | Borrow/return workflows with stock integrity.
+WP9 — Reports and knowledge transfer | Dashboard summaries, department report form, review/approval of guide changes, historical report access. | Post-event report and knowledge-transfer workflows.
+WP10 — Integration and evaluation | Functional, integration, access control, usability, QR camera trials, deployment validation. | Test results, evaluation findings, defect fixes.
+WP11 — Finalization | User guide, technical documentation, final report, demo script, presentation. | Submission-ready documentation and demonstrable prototype.
+
+## Table 2
+Priority | Features
+Must have | Sign-in/roles; event CRUD; event-specific dynamic departments; tasks; participant registration; participant QR check-in; committee QR check-in; inventory borrow/return; essential reports.
+Should have | Reusable templates; department guides/checklists; seating sections; post-event report and approved guide updates; dashboard summaries.
+Could have if time permits | Enhanced filters/export; detailed audit log UI; mobile-native wrapper; expanded report visualizations.
+Not planned | SIS integration; physical RFID/NFC reader; offline QR sync; door access control; AI planning; GPS/sensor tracking; individual seat optimization.
+
+## Table 3
+Milestone | Target window (indicative) | Evidence
+M1 Scope and feasibility approved | FYP 1 early | Supervisor feedback and scope baseline.
+M2 Requirements/design baseline | FYP 1 | PRD/TRD/AFD/DBD/BSD drafts and ERD.
+M3 Foundation and core event workflows | FYP 2 early | Working authentication, events, committees, and tasks.
+M4 QR attendance demonstrated | FYP 2 middle | Participant and committee scans with validation and duplicate handling.
+M5 Inventory/reporting integrated | FYP 2 middle/late | Borrowing/returns, reports, knowledge transfer.
+M6 Testing and evaluation completed | FYP 2 late | Test cases/results and usability findings.
+M7 Final submission/demo | FYP 2 end | Final build, report, presentation, and user guide.
+
+## Table 4
+Risk | Impact | Mitigation
+UniKL server does not support Java/Spring Boot | Deployment blocked or stack change required. | Confirm server capabilities early; prepare local/demo deployment; agree fallback with supervisor.
+Native mobile app becomes mandatory | Additional learning and integration effort. | Confirm requirement early; prefer browser-based responsive scanning if permitted.
+QR scanning fails due to insecure HTTP or permissions | Camera cannot be used in deployed demo. | Confirm HTTPS and browser support; provide documented manual-token fallback if approved.
+Scope is too broad for timeframe | Core modules incomplete. | Prioritize Must Have; limit mobile-native, advanced analytics, and extras.
+Dynamic template copying causes cross-event data changes | Data integrity defect. | Copy template records into event-specific entities; test isolation between template and events.
+Duplicate or unauthorized attendance | Incorrect records/privacy concerns. | Server-side token validation, role checks, transactional writes, and unique constraints.
+Inventory stock becomes inconsistent | Incorrect availability. | Use transactions and integrity checks for borrow/return updates.

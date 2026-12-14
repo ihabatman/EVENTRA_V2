@@ -1,0 +1,75 @@
+# 03_AFD_Application_Flow_v1.0.0(1).docx
+
+AFD
+Application Flow Documentation
+An Integrated Web-Based System for Student Event Logistics, QR Inventory Management, and QR Code Attendance Tracking
+Draft 1.0 | 3 November 2026
+1. Purpose
+This document outlines the main navigation and user journeys. It describes functional flows rather than final screen designs.
+2. Global Entry Flow
+Landing page → Sign in / Register (where enabled) → role and event context resolution → role-appropriate dashboard. Protected actions redirect unauthenticated users to sign in. After sign-in, users see only events and functions they are authorized to access.
+3. Main Application Navigation
+4. Core User Flows
+4.1 Create Event and Configure Committee
+Organizer signs in and opens Events.
+Selects Create Event and enters title, date/time, venue, capacity, and status.
+Chooses Use Template or Start from Scratch.
+If template: system copies template departments, roles, and default guidance into event-specific records.
+Organizer adds/removes/renames departments and assigns leaders/members.
+Organizer creates tasks with owners, deadlines, priority, and status.
+System saves event and displays its progress dashboard.
+4.2 Participant Registration and QR Attendance
+Participant opens event details and registers, or an authorized organizer registers them.
+System checks eligibility/capacity and creates an event registration.
+System generates a unique opaque QR token for that registration and presents the QR to the participant.
+Authorized registration staff sign in, select the event, and open the participant scanner.
+Staff scan the QR; server validates token, event registration, active status, and scanner permission.
+If valid and not previously checked in, system records attendance time and scanner, then shows success.
+If invalid, wrong-event, inactive, or duplicate, system displays a clear result and does not create a duplicate attendance row.
+4.3 Committee Attendance
+Committee member opens their event-specific committee QR.
+Department leader signs in and selects their department/event scanner.
+Leader scans the committee QR.
+Server verifies the QR belongs to an active committee membership in that event and that the leader is authorized for the department.
+System records committee attendance once and confirms the result; invalid or duplicate codes are rejected with a message.
+4.4 Task Progress
+Leader creates task and assigns it to a department member.
+Assigned member views task, deadline, and priority.
+Member updates permitted status (e.g., Not Started, In Progress, Completed, Blocked).
+Leader/High Committee views department and event-level progress.
+Completed/incomplete task data can be included in event reporting.
+4.5 Equipment Borrowing and Return
+Authorized user opens inventory and selects item and event.
+User records borrower, quantity, and expected return date.
+System checks available quantity and creates a borrowing transaction; available stock is adjusted consistently.
+Borrower returns item; authorized user records return date and condition.
+System updates transaction status and stock; overdue/damaged/missing status is visible where applicable.
+4.6 Post-event Reporting and Knowledge Transfer
+Organizer marks event completed or enables report submission.
+Department leaders complete report sections: task status, challenges, resolutions, what worked, improvements, inventory issues, and proposed guide changes.
+Leader submits report; organizer reviews it.
+Organizer approves or rejects proposed guide changes.
+Approved guidance is made available as a reference for future events; previous reports remain historical records.
+5. Exception and Alternate Flows
+6. Flow Boundaries
+The baseline does not include offline scanning synchronization, physical card readers, door access workflows, or individual seat selection. Seating is limited to event sections. Native mobile-specific navigation is not defined unless a separate mobile app becomes a confirmed requirement.
+
+## Table 1
+Role | Main navigation
+Organizer / system administrator | Dashboard; Events; Committee Templates; Users/Roles; Inventory; Reports; Settings.
+High Committee | Event overview; Departments; Progress; Attendance summary; Reports; event-specific guidance.
+Department leader | My Department; Members; Guide/Checklist; Tasks; Committee QR Scanner; Inventory requests/transactions (if permitted); Post-event Report.
+Committee member | My Events; My Tasks; Department Guide; My Committee QR; Attendance status.
+Participant | Available Events; My Registrations; My Participant QR; Attendance status; Event details.
+
+## Table 2
+Scenario | Expected behavior
+User is not signed in | Redirect to sign-in; preserve intended destination if supported.
+User lacks role/department permission | Return access-denied response and do not expose restricted data.
+QR token is unknown or malformed | Show invalid QR result; no attendance is recorded.
+QR belongs to a different event | Reject scan for selected event.
+QR already checked in | Show duplicate/already-recorded result; no second attendance record.
+Camera permission denied or unavailable | Explain the issue and offer a manual token entry fallback if approved for implementation.
+Event is closed/archived | Prevent new registrations/check-ins unless an authorized override is defined.
+Borrow quantity exceeds available quantity | Reject transaction and show current availability.
+Item is returned damaged or missing | Record condition/status and preserve transaction history.

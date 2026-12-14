@@ -1,0 +1,624 @@
+# EVENTRA_Defense_Original_Style_Approval_Amended(1).pdf
+Pages: 30
+
+## Page 1
+FYP 1 Page 01
+PROPOSAL DEFENSE
+Presented by;
+Azfar Ajwad Bin Aiesa | 52213125203
+Qurratu’Aini Binti Mohd Nahar | 52213125994
+Supervisor;
+Sir Mohammad Adib Baihaqi Bin Ahamad
+Assessor;
+Madam Hana Munira Muhd Mukhtar
+
+## Page 2
+Project Title Page 02
+PROJECT TITLE
+Page 02
+AN INTEGRATED WEB-BASED SYSTEM FOR STUDENT
+EVENT LOGISTICS, QR INVENTORY MANAGEMENT,
+AND QR CODE ATTENDANCE TRACKING
+Event
+Operations &
+Committees
+QR Attendance
+Visitors &
+Committee
+QR Inventory
+Equipment &
+Transactions
+WORKING SYSTEM NAME : EVENTRA
+
+## Page 3
+PROJECT BACKGROUND
+Why an integrated SRC event operations system is needed
+Page 03
+PROJECT BACKGROUND
+SRC-managed student events require coordinated work across people, tasks, resources and proposals.
+Multiple Stakeholders
+SDCL stakeholders, SRC Program 
+Directors, High Committee, 
+departments and event visitors.
+Fragmented Information
+Proposal files, review comments, 
+messages and tasks may be spread 
+across different channels.
+Loss of Institutional Knowledge
+SRC leadership changes make reusable 
+SOPs, task records and lessons valuable 
+for future committees.
+Manual Transaction Records
+Attendance and equipment borrowing 
+are harder to monitor when they rely 
+on disconnected records.
+Teknofest is a club-proposal example, not a verified SRC approval process; see Chapter 1.
+
+## Page 4
+4 Problem Statements
+Four interconnected challenges addressed
+Page 04
+PROBLEM STATEMENTS
+• 01 Fragmented coordination
+Proposals, review records, schedules and 
+responsibilities may be spread across different 
+tools.
+• 02 Insufficient guidance
+New department leaders may lack consistent 
+SOPs, checklists and accessible historical 
+records.
+• 03 Inefficient check-in
+Committee attendance and optional visitor foot-
+traffic records need consistent validation and 
+storage.
+• 04 Limited inventory visibility
+Borrowers, approval decisions, equipment 
+owners, return status and condition may be 
+difficult to trace.
+SRC internal review roles and approval rules must be validated with SRC and SDCL stakeholders.
+
+## Page 5
+PROJECT AIM & 4 OBJECTIVES
+Design, develop and evaluate EVENTRA as an academic prototype
+Page 05
+OBJECTIVES
+AIM: INTEGRATED, TRACEABLE, ROLE-BASED SUPPORT FOR SRC EVENTS AT UNIKL MIIT
+• 01 Design and develop
+Develop web and mobile systems for proposal 
+records/status, customizable committees, 
+tasks, guidance and seating sections.
+• 02 Implement and evaluate
+Provide permission-controlled committee QR 
+attendance and optional event-level visitor 
+check-in records.
+• 03 Develop
+Track multi-owner equipment through 
+requests, Department Leader approval, 
+issue, returns, QR labels and history.
+• 04 Evaluate
+Assess role access, web/mobile integration, 
+QR functions, inventory workflow, usability 
+and task/report knowledge transfer .
+
+## Page 6
+6 Target Users & Roles
+Target organization: SRC, UniKL MIIT; administrative oversight: SDCL
+Page 06
+PROJECT SCOPE
+• 01 System Administrator
+SDCL officer / SRC advisor . Manages accounts and 
+proposal oversight; review authority requires validation.
+• 02 Event Organizer
+SRC Program Director . Submits proposals, appoints 
+High Committee and coordinates permitted 
+preparation.
+• 03 High Committee Member
+Appointed by Program Director; may be outside 
+SRC. Coordinates delegated event operations.
+• 04 Department Leader
+Added by Program Director / High Committee. Assigns 
+tasks, adds own members, approves borrowing.
+• 05 Committee Member
+Performs delegated tasks, receives committee 
+attendance QR and requests/returns equipment.
+• 06 Participant / Visitor
+No event-system account required. Visitor QR 
+check-in is optional and counts submissions, not 
+identities.
+
+## Page 7
+Platforms & Technical Boundaries
+Primary platform: Web Application | Mandatory FYP2 Mobile Companion Application
+Page 07
+PROJECT SCOPE
+• Web Application
+Proposal records and status; SRC 
+event dashboard; committee 
+templates, SOPs/tasks; inventory 
+workflows; visitor QR pages; reporting.
+• Mobile application
+Dedicated companion for authorized 
+committee attendance QR scanning, 
+equipment QR lookup and selected 
+borrowing/return workflows through 
+the shared backend.
+OUT OF SCOPE
+• Direct UniKL SIS / SSO integration
+• Individual seat selection or optimization
+• Formal campus approval/signature routing
+• GPS equipment tracking or automation
+• AI-generated plans and predictions
+• Biometric / guaranteed unique visitor identity
+
+## Page 8
+Six Core Functional Modules
+Integrated modules share event records, permissions and reporting data
+Page 08
+FUNCTIONALITIES
+• 01 Event proposal & management
+Proposal drafts, review-status history, comments, 
+authorization evidence, schedules and sections.
+• 02 Dynamic committees & tasks
+Templates, independent event departments, 
+appointments, tasks, SOPs and checklists.
+• 03 Attendance & visitor check-in
+Individual committee QR attendance; optional 
+shared visitor QR and event-level submission 
+count.
+• 04 QR inventory
+SDCL, SRC, Admin MIIT or event-owned items; 
+requests, leader approval, issue and returns.
+• 05 Reporting & knowledge
+Department reports reuse Module 02 task 
+records; approved lessons inform guide revisions.
+• 06 Accounts & permissions
+Institutional account verification, SRC eligibility, 
+event-scoped assignments and secure sign-in.
+
+## Page 9
+Event Proposal: Proposed Review
+Module 01: internal steps to validate with SRC and SDCL
+Page 09
+FUNCTIONALITIES
+Draft
+proposal
+Submit
+proposal
+Internal
+review*
+Review
+outcome*
+Event
+status*
+Request revision* Not endorsed*
+Candidate outcomes only: reviewer roles, revisions and event-readiness rules require 
+SRC/SDCL validation.
+*Internal review and event-readiness rules remain unverified. Formal university approval and budget authorization are external.
+
+## Page 10
+Modules 02 + 05: Knowledge Transfer
+How departmental guidance improves from one event to the next
+Page 10
+FUNCTIONALITIES
+MODULE 02
+SOPs, guides,
+checklists & 
+tasks
+EVENT
+Task progress, 
+PICs,
+issues and 
+outcomes
+MODULE 05
+Auto-filled 
+summary +
+leader lessons
+REVIEW
+Organizer , SRC 
+lead /
+SDCL oversight
+NEXT EVENT
+Published new 
+version
+of guide / 
+template
+Historical event guidance remains unchanged; reviewed improvements 
+create a new reusable guide version.
+Module 05 may also summarize committee QR records and inventory transactions from Modules 03 and 04.
+
+## Page 11
+QR Check-In: Two Different Workflows
+Event visitor data and committee attendance serve different purposes
+Page 11
+FUNCTIONALITIES
+Visitor Foot-Traffic Check-In
+01  Organizer enables check-in for event
+02  EVENTRA creates entrance QR
+03  Visitor scans with their own phone
+04  Optional short form; no account 
+needed
+05  Date/time logged as a check-in 
+submission
+06  Dashboard counts visitor QR check-ins
+Committee Attendance
+01  Member is assigned to event 
+department
+02  Individual event-specific QR is issued
+03  Authorized Department Leader scans 
+QR
+04  Event, department and permission 
+checked
+05  Timestamp recorded; duplicate 
+rejected
+06  Results appear in department report
+Visitor QR submissions do not prove distinct physical visitors. Committee QR validation does not provide biometric identity verification.
+
+## Page 12
+QR Inventory: Request, Approval, Borrowing & Returns
+Department Leader approves requests; asset ownership is recorded
+Page 12
+FUNCTIONALITIES
+Step 01
+Scan or select equipment — Check QR item, ownership, quantity and availability
+Step 02
+Submit borrowing request — Record borrower , event, item and expected return
+Step 03
+Department Leader decision — Approve or reject borrowing request
+Step 04
+Issue equipment — Only approved requests proceed to equipment handover
+Step 05
+Record return and condition — Update returned quantity, date, item condition and stock
+Step 06
+Review transaction history — Monitor overdue, damaged or missing items
+Inventory owners: SDCL, SRC, MIIT Administration and event-purchased reusable equipment.
+
+## Page 13
+Technology Stack & Architecture
+Proposed Java and MySQL implementation
+Page 13
+TECHNOLOGY STACK
+INTERFACE HTML, CSS, JavaScript  •  Bootstrap
+MOBILE Android companion  •  Java  •  QR scanner
+APPLICATION Java  •  Spring Boot  •  REST API
+SECURITY Spring Security  •  Email verification  •  RBAC
+PERSISTENCE Spring Data JPA  •  Hibernate  •  MySQL
+QR / BUILD ZXing or compatible library  •  Maven
+Deployment on UniKL infrastructure is subject to hosting access and Java/MySQL compatibility.
+
+## Page 14
+Software, Hardware & Languages
+Requirements are proposed for development and testing
+Page 14
+TECHNOLOGY STACK
+SOFTWARE
+• Java JDK, IDE & Maven
+• Spring Boot / Spring 
+Security
+• Android Studio
+• MySQL database
+• Browser / QR libraries
+HARDWARE
+• Development laptop
+• Camera-enabled 
+Android phone
+• Optional browser 
+webcam
+• Printed/on-screen QR 
+labels
+• Compatible UniKL 
+server
+LANGUAGES
+• Java (backend and 
+Android)
+• HTML (structure)
+• CSS (style)
+• JavaScript (web)
+• SQL (database)
+
+## Page 15
+Iterative Software Development Life Cycle
+Design  prototype  test  refine→ → →
+Page 15
+METHODOLOGY
+01
+Requirements
+Analysis
+Validate SRC 
+review steps, 
+stakeholders, 
+roles and source 
+documents.
+02
+System
+Design
+Architecture, 
+UML diagrams, 
+data schema 
+and 
+permissions.
+03
+Incremental
+Development
+Implement 
+event, tasks, QR, 
+inventory and 
+mobile 
+increments.
+04
+Integration &
+Testing
+Connect web, 
+Android, APIs, 
+MySQL and role 
+validation.
+05
+Evaluation &
+Refinement
+Test acceptance, 
+access, QR, 
+transaction 
+flows and 
+usability.
+
+## Page 16
+Proposed FYP Work Plan
+FYP 1 milestone: 22 January 2027  •  FYP 2 schedule to follow academic calendar
+Page 16
+GANTT CHART
+Nov 2026 Dec 2026 Jan 2027 FYP 2 · A FYP 2 · B FYP 2 · C
+Requirements & validation
+Chapter 1–3, UML, DB design
+Proposal status, users, committees
+QR flows, inventory, Android
+Reporting & guide versioning
+Integration, testing, evaluation
+Illustrative phased plan; FYP2 months are deliberately left relative until the university calendar is confirmed.
+
+## Page 17
+6 Use Cases
+Each functional module has different authorized actors
+Page 17
+USE CASE DIAGRAMS
+01
+Event Proposal &
+Management
+02
+Committee & Tasks
+03
+Attendance &
+Visitor Check-In
+04
+Inventory &
+Borrowing
+05
+Reporting &
+Knowledge
+06
+Accounts &
+Permissions
+Actors: SDCL Administrator · SRC Program Director · High Committee · Department Leader · Committee Member · Visitor
+
+## Page 18
+Event Proposal Use Case Page 18
+USE CASE DIAGRAMS
+EVENT PROPOSAL & STATUS TRACKING
+SRC Program
+Director
+System
+Admin*
+Create draft proposal Submit / revise proposal
+Review / comment* Record review outcome*
+Manage event details View status / evidence
+*Reviewer authority is provisional; official event / budget authorization is external to EVENTRA.
+
+## Page 19
+Committee & Tasks Use Case Page 19
+USE CASE DIAGRAMS
+DYNAMIC COMMITTEE & TASK MANAGEMENT
+Program
+Director
+High
+Committee
+Department
+Leader
+Committee
+Member
+Apply / customize template Assign High Committee
+Appoint department leaders Add departmental members
+Assign tasks and deadlines Update assigned task status
+Reusable template edits must not alter previous event-specific committee structures.
+
+## Page 20
+Visitor & Committee QR Use Case Page 20
+USE CASE DIAGRAMS
+ATTENDANCE & VISITOR CHECK-IN
+Visitor
+Committee
+Member
+Event
+Organizer
+Department
+Leader
+Scan entrance QR Submit visitor check-in
+Display personal committee 
+QR Record committee attendance
+Validate membership and 
+scanner Review check-in summaries
+Visitor QR is a shared event-level check-in; committee QR is individual and event-specific.
+
+## Page 21
+Inventory & Borrowing Use Case Page 21
+USE CASE DIAGRAMS
+INVENTORY & BORROWING
+Committee
+Member
+Department
+Leader
+Event
+Organizer
+View stock / scan asset QR Request equipment borrowing
+Approve / reject request Record equipment issue
+Record returns / condition Review history and ownership
+Department Leader approval is required; ownership is recorded as SDCL, SRC, MIIT Administration or event-specific.
+
+## Page 22
+Reporting & Knowledge Use Case Page 22
+USE CASE DIAGRAMS
+REPORTING & KNOWLEDGE TRANSFER
+Department
+Leader
+High
+Committee
+Event
+Organizer
+SDCL
+Administrator
+Read Module 02 task data Submit departmental report
+Document lessons / 
+suggestions Review event report
+Propose new guide version Publish approved guidance
+Post-event recommendations become reusable guidance only after review; historical guide versions remain available.
+
+## Page 23
+Accounts & Permissions Use Case Page 23
+USE CASE DIAGRAMS
+USER ACCOUNTS & EVENT PERMISSIONS
+UniKL 
+Student
+Program
+Director
+SDCL
+Administrator
+Register / verify UniKL email Sign in / recover access
+Manage SRC eligibility Assign event roles
+Set department permissions Activate / deactivate accounts
+Email verification proves mailbox control, not SRC status. Proposal reviewer authority is not yet confirmed.
+
+## Page 24
+Web vs Mobile Use-Case Allocation
+Responsibilities are split without duplicating all administrative functions
+Page 24
+USE CASE DIAGRAMS
+Web Application
+• Proposal records and status tracking*
+• Committee templates, roles and tasks
+• Department guidance, reports and 
+seating
+• Inventory catalogue and borrowing 
+approval
+• Visitor QR landing / check-in
+• Authorized browser scanner
+Mobile Companion
+• Shared backend authentication
+• Authorized committee attendance QR 
+scan
+• Event/department access validation
+• QR equipment lookup
+• Selected inventory transactions
+• Borrowing-approval restrictions
+Both clients connect to the same Java/Spring Boot API and central MySQL database.
+
+## Page 25
+Expected Project Deliverables Page 25
+EXPECTED OUTPUT
+01  Centralized SRC event workspace Proposal records/status, committee structure, deadlines and seating
+02  Controlled QR check-in records
+Individual committee attendance and optional event-
+visitor submission counts
+03  Traceable equipment history
+Owner , item QR, leader approval, borrowing, return 
+and condition
+04  Knowledge transfer archive
+Department reports linked to Module 02 and reviewed 
+SOP/guide versions
+05  Web + mobile companion
+Integrated API access and permission-controlled 
+scanning workflows
+06  Evaluation evidence
+Functional, integration, access-control, usability and QR 
+tests
+
+## Page 26
+Sustainable Development Goal
+Primary contribution is digital innovation; resource responsibility supports SDG 12
+Page 26
+SDG
+SDG 09
+INDUSTRY, INNOVATION AND 
+INFRASTRUCTURE
+EVENTRA introduces integrated 
+digital workflows for SRC event 
+proposals, committee 
+operations, QR records, 
+equipment and knowledge 
+transfer .
+SDG 12
+RESPONSIBLE CONSUMPTION 
+AND PRODUCTION
+QR-based equipment records 
+support accountable borrowing, 
+responsible reuse, item-condition 
+monitoring and reduced 
+unnecessary replacement.
+
+## Page 27
+Conclusion
+Primary setting is SRC UniKL MIIT, under SDCL administrative oversight
+Page 27
+CONCLUSION
+EVENTRA SUPPORTS SRC EVENT OPERATIONS, CONTROLLED QR CHECK-INS,
+APPROVAL-BASED INVENTORY MANAGEMENT AND KNOWLEDGE TRANSFER
+THROUGH A SHARED WEB PLATFORM AND MOBILE COMPANION.
+INTEGRATION
+One event record across modules, 
+tasks, attendance and equipment.
+TRACEABILITY
+Proposal status, event roles and 
+transactions are recorded.
+CONTINUITY
+Reviewed departmental lessons 
+improve future reusable guidance.
+EVALUATION
+Functional, permissions, QR, web-
+mobile and usability testing.
+
+## Page 28
+References 1/2 Page 28
+REFERENCES
+01 – Amoanu, S., Nuakoh, B. W., & Asiedu, S. (2026). A session-bound attendance protocol 
+with rotating QR codes and uncertainty-aware geofencing. International Journal of 
+Advanced Computer Science and Applications, 17(10).
+02 – Galan, N. (2023). Knowledge loss induced by organizational member turnover: A review 
+of empirical literature, synthesis and future research directions (Part II). The Learning 
+Organization, 30(2), 137–161.
+03 – Kurniawan, Y. (2021). Room and laboratory equipment lending based on smartphone 
+application using QR code technology. Journal of Electrical, Electronics and Informatics, 
+5(2), 57–65.
+04 – Marzele, M. A. U., & Jalil, R. A. (2025). Web-based UTHM event management system. 
+Applied Information Technology and Computer Science, 6(1), 1782–1799.
+
+## Page 29
+References 2/2 Page 29
+REFERENCES
+05 – Noranual, M. N. A. (2019). Students attendance system using QR code. Journal of 
+Computing Technologies and Creative Content, 4(1).
+06 – Saetang, N., Thaosombat, N., Polyong, C. P ., & Boonchai, B. (2026). Occupational health 
+and safety measurement equipment management system integrated with QR code and 
+LINE API communication. Journal of Applied Research on Science and Technology.
+07 – Siew, E. S. K., Chong, Z. Y., Sze, S. N., & Hardi, R. (2024). Streamlining attendance 
+management in education: A web-based system combining facial recognition and QR code 
+technology. Journal of Advanced Research in Applied Sciences and Engineering Technology, 
+33(2), 198–208.
+08 – Syed Mohd, S. M. A., & Sulaiman, N. L. (2025). ITC event management system. Applied 
+Information Technology and Computer Science, 6(1), 842–860.
+
+## Page 30
+FYP 1 - EVENTRA Page 30
+THANK YOU!
+Presented by;
+Azfar Ajwad Bin Aiesa | 52213125203
+Qurratu’Aini Binti Mohd Nahar | 52213125994
+Supervisor;
+Sir Mohammad Adib Baihaqi Bin Ahamad
+Assessor;
+Madam Hana Munira Muhd Mukhtar

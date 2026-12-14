@@ -1,0 +1,12 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/4u26uy","index":29,"layout":{"id":"ly/porqdk32","name":"Blank"},"backgroundColor":"rgba(251,247,240,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/d0jmxofq","kind":"shape","name":"Top rail","position":{"left":8,"top":26,"width":1264,"height":70},"geometry":"rect","fillColor":"#414A3A","lineWidth":0},
+{"id":"sh/qdsn29wf","kind":"textbox","name":"FYP label","position":{"left":72,"top":45,"width":250,"height":30},"text":"FYP 1 - EVENTRA","style":{"fontSize":21.33,"typeface":"Arial","color":"#FFFFFF","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/re14vexk","kind":"textbox","name":"Page label","position":{"left":1115,"top":47,"width":56,"height":25},"text":"Page","style":{"fontSize":16,"typeface":"Arial","color":"#FFFFFF","alignment":"right"},"geometry":"rect","lineWidth":0},
+{"id":"sh/03a58jeh","kind":"shape","name":"Page number tile","position":{"left":1185,"top":42,"width":54,"height":42},"geometry":"rect","fillColor":"#FBF7F0","lineWidth":0},
+{"id":"sh/143m1of2","kind":"textbox","name":"Page number","position":{"left":1185,"top":42,"width":54,"height":42},"text":"30","style":{"fontSize":21.33,"typeface":"Arial","color":"#414A3A","bold":true,"alignment":"center"},"geometry":"rect","lineWidth":0},
+{"id":"sh/e1sn69wb","kind":"textbox","name":"Title","position":{"left":80,"top":250,"width":1120,"height":100},"text":"THANK YOU","style":{"fontSize":77.33,"typeface":"Arial","color":"#6E6454","alignment":"center"},"geometry":"rect","lineWidth":0},
+{"id":"sh/f214zexw","kind":"textbox","name":"Presenters","position":{"left":100,"top":500,"width":520,"height":70},"text":"Azfar Ajwad Bin Aiesa  |  52213125203\nQurratu’Aini Binti Mohd Nahar  |  52213125994","style":{"fontSize":20,"typeface":"Arial","color":"#414A3A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/g7q5wzex","kind":"textbox","name":"Faculty","position":{"left":650,"top":500,"width":520,"height":70},"text":"Supervisor: Sir Mohammad Adib Baihaqi Bin Ahamad\nAssessor: Madam Hana Munira Muhd Mukhtar","style":{"fontSize":20,"typeface":"Arial","color":"#414A3A","alignment":"right"},"geometry":"rect","lineWidth":0},
+{"id":"sh/h8zmpkfi","kind":"shape","name":"Bottom rail","position":{"left":8,"top":680,"width":1264,"height":28},"geometry":"rect","fillColor":"#414A3A","lineWidth":0}
+]}

@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: eventra
+  datasource:
+    url: ${EVENTRA_DB_URL:jdbc:mysql://localhost:3306/eventra_db}
+    username: ${EVENTRA_DB_USERNAME:eventra_app}
+    password: ${EVENTRA_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  error:
+    include-message: never
+
+eventra:
+  bootstrap:
+    email: ${EVENTRA_BOOTSTRAP_EMAIL:}
+    password: ${EVENTRA_BOOTSTRAP_PASSWORD:}
+    display-name: ${EVENTRA_BOOTSTRAP_DISPLAY_NAME:Technical Administrator}
+

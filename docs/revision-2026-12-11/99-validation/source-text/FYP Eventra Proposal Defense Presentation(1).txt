@@ -1,0 +1,467 @@
+# FYP Eventra Proposal Defense Presentation(1).pdf
+Pages: 29
+
+## Page 1
+PROPOSAL DEFENSE
+FYP 1 Page 01
+Presented by;
+Azfar Ajwad Bin Aiesa | 52213125203
+Qurratu’Aini Binti Mohd Nahar | 52213125994
+Supervisor;
+Sir Mohammad Adib Baihaqi Bin Ahamad
+Assessor;
+Madam Hana Munira Muhd Mukhtar
+
+## Page 2
+AN INTEGRATED WEB-BASED SYSTEM FOR STUDENT
+EVENT LOGISTICS, QR INVENTORY MANAGEMENT,
+AND QR CODE ATTENDANCE TRACKING
+Project Title Page 02
+Operation &
+Committees
+Event
+Visitor &
+Committee
+QR
+Attendance
+Equipment &
+Transaction
+QR
+Inventory
+WORKING SYSTEM NAME : EVENTRA
+PROJECT TITLE
+
+## Page 3
+Multiple Stakeholders
+SDCL advisors, Program Directors, High Committee,
+departments, committees and event visitors
+Page 03
+Fragmented Information
+Proposal files, approval records, messages and tasks
+may be spread across different channels.
+PROJECT BACKGROUND
+SRC-managed student events require coordinated work across people, tasks, resources and approvals
+Loss of Institutional Knowledge
+Event leadership changes make reusable SOPs, task
+records and lessons valuable for future committees.
+Manual Transaction Records
+Attendance and equipment borrowing are harder to
+monitor when they rely on disconnected records.
+Why an integrated SRC event operations system is needed
+Supported by: Marzele & Jalil (2025); Syed Mohd & Sulaiman (2025); Galan (2023); Noranual (2019)
+PROJECT BACKGROUND
+
+## Page 4
+01 Fragmented coordination 
+Event proposals, review records, schedules,
+responsibilities and progress may be scattered across
+tools.
+Page 04
+02 Insufficient guidance 
+New department leaders may lack consistent SOPs,
+checklists and accessible historical records. 
+4 Problem Statements
+Supported by: Marzele & Jalil (2025); Syed Mohd & Sulaiman (2025); Galan (2023); Noranual (2019).
+Four interconnected challenges addressed 
+03 Inefficient Attendance
+Committee attendance and optional visitor foot
+traffic records need consistent validation and
+storage.
+04 Limited inventory
+visibility
+Borrowers, approval decisions, e uipment owners,
+return status and condition may be difficult to trace.
+PROBLEM STATEMENTS
+
+## Page 5
+01 Design and develop
+02 Implement and evaluate
+03 Develop 
+04 Evaluate
+Page 05PROJECT AIM & 4 OBJECTIVE
+Develop the web system and mandatory mobile companion
+for event proposal review, customizable committees, tasks,
+and guidance.
+Provide permission controlled committee QR attendance
+and optional event level visitor check in records.
+Track multi owner equipment through requests,
+Department Leader approval, issue, returns, QR labels
+and history
+Assess role access, web/mobile integration, QR
+functions, inventory workflow, usability and task/
+report knowledge / transfer.
+AIM; INTEGRATED, TRACEABLE, ROLE-BASED SUPPORT FOR UNIVERSITY STUDENT EVENTS
+Design, develop and evaluate EVENTRA as a project
+OBJECTIVES
+
+## Page 6
+Appointed by Program Director; may be outside SRC.
+Coordinates delegated event operations. 
+03 High Committee Member
+Page 06
+Added by Program Director / High Committee. Assigns
+tasks, adds own members, approves borrowing.
+04 Department Leader
+6 Target Users & Roles
+SRC advisor. Manages accounts and proposal
+oversight; review authority requires validation.
+01 System Administrator 
+SRC Program Director. Submits proposals, appoints High
+Committee and coordinates permitted preparation.
+02 Event Organizer 
+Performs delegated tasks, receives committee
+attendance Q R and requests returns equipment.
+05 Committee Member
+No event system account required. Visitor QR check
+in is optional and counts submissions, not identities.
+06 Participant
+PROJECT SCOPE
+
+## Page 7
+OUT OF SCOPE
+Page 07Platforms & Technical Boundaries 
+Direct UniKL SIS / SSO integration • 
+Individual seat selection or optimization • 
+Full university approval signature routing
+GPS e uipment tracking or automation
+AI-generated plans and predictive analytic
+Biometric guaranteed unique visitor identity
+Primary platform: Web Application | Mandatory FYP 2 Mobile Companion Application.
+Web Application
+Proposal records and status, SRC event dashboard,
+committee templates, SOPs/tasks, inventory
+workflow, visitor QR pages, reporting.
+Mobile application 
+Dedicated companion for authorized committee
+attendance QR scanning, equipment QR lookup and
+selected borrowing/return workflows through the
+shared backend. 
+ PROJECT SCOPE
+
+## Page 8
+Page 08
+Six Core Functional Modules
+Integrated modules share records, user accounts and permission rules
+Templates, independent event departments,
+appointments, tasks, SOPs and checklists.
+02 Dynamic committees & tasks
+Department reports reuse Module 02 task records;
+approved lessons inform guide revisions. 
+05 Reporting & knowledge
+Proposal drafts, review-status history, comments,
+authorization evidence, schedules and sections. 
+01 Event proposal & management
+SDCL, SRC, Admin MIIT or event owned items;
+requests, leader approval, issue and returns.
+04 QR inventory
+Individual committee QR attendance; optional shared
+visitor QR and event level submission count.
+03 Attendance & visitor check-in
+Institutional account verification, SRC eligibility, event
+scoped assignments and secure sign in.
+06 Accounts & permissions
+FUNCTIONALITIES
+
+## Page 9
+Page 09
+Module 2 + Module 5
+How departmental guidance improves from one event to the next
+FUNCTIONALITIES
+Module 02 
+SOPs, guides,
+checklists &
+tasks
+Task progress,
+PICs, issues and
+outcomes 
+EVENT
+Report + leader
+lessons
+MODULE 05
+Organizer, SRC
+lead / SDCL
+oversight 
+REVIEW
+Published new
+version of guide
+/ template
+NEXT EVENT
+Historical event guidance remains unchanged; reviewed improvements create
+a new reusable guide version. 
+Module 05 may also summarize committee QR records and inventory transactions from Modules 03 and 04.
+
+## Page 10
+Page 09QR Attendance: Two Controlled Workflows
+A scan is checked against event and user records before an attendance entry is created
+Participant Check-In Committee Check-In
+01 Organizer enables check-in for event 
+02 EVENTRA creates entrance QR 
+03 Visitor scans with their own phone 
+04 Optional short form; no account needed
+05 Date/time logged as a check-in submission
+06 Dashboard counts visitor QR check-ins
+01 Member is assigned to event department 
+02 Individual event-specific QR is issued 
+03 Authorized Department Leader scans QR 
+04 Event, department and permission checked 
+05 Timestamp recorded; duplicate rejected 
+06 Results appear in department report
+Visitor QR submissions do not prove distinct physical visitors. Committee QR validation does not provide biometric identity verification.
+FUNCTIONALITIES
+
+## Page 11
+Page 10QR Inventory: Request, Approval, Borrowing & Returns
+Committee members may record borrowing and returns
+Step 01 
+Scan or select equipment - Check QR item, ownership, quantity and availability 
+Step 02 
+Submit borrowing request - Record borrower, event, item and expected return 
+Step 03 
+Department Leader decision - Approve or reject borrowing request 
+Step 04 
+Issue equipment - Only approved requests proceed to equipment handover 
+Step 05 
+Record return and condition - Update returned quantity, date, item condition and stock 
+Step 06 
+Review transaction history - Monitor overdue, damaged or missing items
+Inventory owners: SRC, MIIT Administration and event-purchased reusable equipment
+FUNCTIONALITIES
+
+## Page 12
+Page 11Technology Stack & Architecture 
+Proposed implementation
+Deployment on UniKL infrastructure is subject to hosting access and Java/MySQL compatibility
+INTERFACE 
+HTML, JavaScript • Bootstrap
+APPLICATION
+Java • Spring Boot • REST API
+SECURITY
+Spring Security
+PERSISTENCE 
+Spring Data JPA • Hibernate • MySQL 
+QR / BUILD
+ZXing (candidate) • Maven 
+ TECHNOLOGY STACK
+
+## Page 13
+Page 12Software, Hardware & Languages
+Requirements are proposed for development and testing
+Java JDK and IDE 
+Spring Boot + Maven 
+MySQL database 
+Any web browser 
+QR generation / scanner
+library 
+SOFTWARE
+Development laptop /
+desktop 
+Camera-enabled smartphone 
+Webcam / browser camera 
+Printed or on-screen QR
+labels 
+UniKL server
+Java (backend)
+HTML (structure) 
+CSS (styling) 
+JavaScript (client-side) 
+SQL (database queries)
+LANGUAGES
+HARDWARE
+ TECHNOLOGY STACK
+
+## Page 14
+01
+Page 13Iterative Software Development Life Cycle 
+Design →  prototype →  test →  refine
+Requirements
+Analysis
+Validate SRC review
+steps, stakeholders,
+roles and source
+documents.
+System Design
+02
+Architecture, UML
+diagrams, data schema
+and permissions.
+Incremental
+Implementation
+03
+Implement event,
+tasks, QR, inventory
+and mobile increments. 
+Integration &
+Testing
+04
+Integrate web, mobile,
+API, database, QR
+workflows, and access
+control.
+Evaluation &
+Refinement
+05
+Test acceptance,
+access, QR,
+transaction flows and
+usability.
+METHODOLOGY
+
+## Page 15
+Page 14Proposed FYP Work Plan
+ GANTT CHART
+TITLE 1
+
+## Page 16
+Page 156 Use Cases
+01
+Event Proposal &
+Management 
+02
+Committee & Tasks 
+03
+Participant &
+Attendance 
+04
+Inventory & Borrowing
+05
+Reporting & Knowledge
+06
+Accounts & Permissions 
+Actors: SDCL Administrator · SRC Program Director · High Committee · Department Leader · Committee Member · Visitor
+USE CASE DIAGRAMS
+
+## Page 17
+Page 16Event Management Use Case
+USE CASE DIAGRAMS
+*Reviewer authority is provisional; official event / budget authorization is external to EVENTRA.
+
+## Page 18
+Page 17Committee & Tasks Use Case
+USE CASE DIAGRAMS
+Reusable template edits must not alter previous event-specific committee structures.
+
+## Page 19
+Page 18Participant & Attendance Use Case
+USE CASE DIAGRAMS
+Visitor QR is a shared event-level check-in; committee QR is individual and event-specific.
+
+## Page 20
+Page 19Inventory & Borrowing Use Case
+USE CASE DIAGRAMS
+Department Leader approval is required; ownership is recorded as SDCL, SRC, MIIT Administration or event-specific.
+
+## Page 21
+Page 20Reporting & Knowledge Use Case
+USE CASE DIAGRAMS
+Post-event recommendations become reusable guidance only after review; historical guide versions remain available.
+
+## Page 22
+Page 21Accounts & Permissions Use Case
+USE CASE DIAGRAMS
+Email verification proves mailbox control, not SRC status. Proposal reviewer authority is not yet confirmed.
+
+## Page 23
+Page 22Web vs Mobile Use-Case Allocation
+USE CASE DIAGRAMS
+Event and committee administration
+ Task monitoring, guidance, seating sections
+Registration administration and reports
+Inventory catalogue and borrowing approvals
+Authorized browser QR scanning
+Web Application
+ Mobile Companion
+Shared API authentication
+Authorized participant QR check-in
+Department-restricted committee QR check-in
+Inventory QR lookup and permitted transactions
+Enforces borrowing approval and role restrictions
+
+## Page 24
+Page 23Expected Project Deliverables
+EXPECTED OUTPUT
+01 Centralized event workspace
+02 Validated QR attendance records
+03 Traceable equipment history
+04 Knowledge transfer archive
+05 Evaluation evidence 
+Event details, committee structures and task progress 
+Participant and departmental QR check-ins with timestamps and validation
+QR catalogue, borrowing, return, condition and overdue/damage flags
+Reviewed departmental guidance, checklists and post-event reports 
+Functional, integration, role-access, usability and QR scanning results
+
+## Page 25
+Page 24Sustainable Development Goal
+SDG 09
+Industry, Innovation and
+Infrastructure
+EVENTRA introduces an
+integrated digital platform for
+event coordination, QR
+attendance, logistics records and
+reporting
+SDG 12
+Responsible Consumption and
+Production
+QR-based inventory records
+support traceable borrowing,
+responsible equipment reuse, and
+monitoring of item condition.
+SDG
+Primary contribution is digital innovation; resource responsibility is a supporting outcome
+
+## Page 26
+Page 25Conclusion
+CONCLUSION
+Primary contribution is digital innovation; resource responsibility is a supporting outcome
+EVENTRA AIMS TO INTEGRATE STUDENT EVENT COORDINATION, VALIDATED QR ATTENDANCE,
+APPROVAL-BASED INVENTORY ACCOUNTABILITY, AND KNOWLEDGE TRANSFER THROUGH A
+CENTRALIZED WEB APPLICATION AND A DEDICATED MOBILE COMPANION APPLICATION.
+INTEGRATION
+One shared data model for event operations 
+TRACEABILITY
+Event-linked attendance and equipment records
+CONTINUITY
+Reusable department structures and reviewed
+guidance
+EVALUATION
+Functional, role-access and usability testing
+
+## Page 27
+Page 26References 1/2
+REFERENCES
+01 - Amoanu, S., Nuakoh, B. W., & Asiedu, S. (2026). A session-bound attendance protocol with
+rotating QR codes and uncertaintyaware geofencing. International Journal of Advanced Computer
+Science and Applications, 17(10).
+02  - Galan, N. (2023). Knowledge loss induced by organizational member turnover: A review of
+empirical literature, synthesis and future research directions (Part II). The Learning Organization,
+30(2), 137–161. 
+03 - Kurniawan, Y. (2021). Room and laboratory equipment lending based on smartphone
+application using QR code technology. Journal of Electrical, Electronics and Informatics, 5(2), 57–65
+04 - Marzele, M. A. U., & Jalil, R. A. (2025). Web-based UTHM event management system. Applied
+Information Technology and Computer Science, 6(1), 1782–1799.
+
+## Page 28
+Page 27References 2/2
+REFERENCES
+05 - Noranual, M. N. A. (2019). Students attendance system using QR code. Journal of Computing
+Technologies and Creative Content, 4(1). 
+06 - Saetang, N., Thaosombat, N., Polyong, C. P., & Boonchai, B. (2026). Occupational health and
+safety measurement equipment management system integrated with QR code and LINE API
+communication. Journal of Applied Research on Science and Technology. 
+07 - Siew, E. S. K., Chong, Z. Y., Sze, S. N., & Hardi, R. (2024). Streamlining attendance management
+in education: A web-based system combining facial recognition and QR code technology. Journal of
+Advanced Research in Applied Sciences and Engineering Technology, 33(2), 198–208. 
+08 - Syed Mohd, S. M. A., & Sulaiman, N. L. (2025). ITC event management system. Applied
+Information Technology and Computer Science, 6(1), 842–860.
+
+## Page 29
+THANK YOU!
+FYP 1 - EVENTRA Page 28
+Presented by;
+Azfar Ajwad Bin Aiesa | 52213125203
+Qurratu’Aini Binti Mohd Nahar | 52213125994
+Supervisor;
+Sir Mohammad Adib Baihaqi Bin Ahamad
+Assessor;
+Madam Hana Munira Muhd Mukhtar

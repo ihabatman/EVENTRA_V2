@@ -1,0 +1,70 @@
+# 05_BSD_Backend_Schema_v1.0.0(1).docx
+
+BSD
+Backend Schema Documentation
+An Integrated Web-Based System for Student Event Logistics, QR Inventory Management, and QR Code Attendance Tracking
+Draft 1.0 | 3 November 2026
+1. Purpose and Modeling Notes
+This is a proposed relational schema baseline for the six planned system modules. It is logical documentation, not a final SQL migration. IDs are assumed to be BIGINT or UUID according to implementation preference; use one strategy consistently. Sensitive QR values should be stored as hashed tokens where practical, while QR images may be generated on demand.
+2. Proposed Entities
+3. Relationships
+One event has many departments, registrations, tasks, attendance records, borrow transactions, and reports.
+A committee template has many template departments; template application copies the structure into event-owned departments and guides.
+A department has many members, tasks, and one or more guide revisions as required; a leader is a department member with leader privileges.
+A user can participate in many events and join multiple event departments.
+Each event registration can have one active participant QR token at a time; each department membership can have one active committee QR token at a time.
+Attendance records reference either a participant registration or a committee membership, not both.
+Inventory items can be associated with many borrow transactions; each transaction records the item, event, borrower, issuing user, quantity, and return details.
+An event report can have multiple guide-change proposals.
+4. Key Integrity Rules
+Enforce unique registration per participant/event unless multiple registrations are explicitly supported.
+Enforce unique accepted attendance per event and attendance subject; duplicates must be rejected or treated idempotently.
+QR token must be non-guessable, active, unexpired (if expiry is used), and associated with the selected event.
+A scanner must be authorized for the event; committee attendance additionally requires department-level authorization.
+For a QR token, subject_type must match exactly one target reference (registration or department membership).
+available_quantity must never be negative and must not exceed total_quantity; borrow and return updates occur transactionally.
+Template records remain independent from event-specific records after application.
+Use foreign keys, indexes on event_id/status/due_at, and timestamps for operational queries.
+5. Suggested Indexes
+6. QR Token and Attendance Design
+Generate a cryptographically random token for each participant registration and committee membership. Encode only the token (or a non-sensitive token URL) in the QR. On scan, the backend hashes or otherwise securely resolves the token, checks active status, selected event, subject type, registration/membership validity, and scanner permission, then writes attendance in a transaction. Return a result such as ACCEPTED, ALREADY_RECORDED, INVALID_TOKEN, WRONG_EVENT, INACTIVE, or NOT_AUTHORIZED. Do not treat a QR scan as identity proof beyond the defined event registration workflow.
+7. Database Decisions Requiring Confirmation
+Use numeric IDs or UUIDs consistently.
+Whether user role assignments are global, event-scoped, or both.
+Whether rejected scans need a separate scan_attempts table for audit/evaluation.
+Whether item quantity represents countable stock or individual serialized items; baseline assumes countable quantities.
+Whether a participant can register for an event without creating a user account.
+
+## Table 1
+Entity | Suggested fields / constraints | Purpose
+users | id PK; full_name; email UNIQUE; password_hash; account_status; created_at; updated_at | User identity and sign-in data.
+roles | id PK; role_code UNIQUE; role_name | Role definitions such as ORGANIZER, HIGH_COMMITTEE, DEPARTMENT_LEADER, COMMITTEE_MEMBER, PARTICIPANT.
+user_roles | user_id FK users; role_id FK roles; PK(user_id, role_id) | Global role mapping; event-specific roles may be further constrained by memberships.
+events | id PK; title; description; start_at; end_at; venue; capacity; status; created_by FK users; created_at; updated_at; archived_at | Event metadata.
+committee_templates | id PK; name; event_type; description; created_by FK users; is_active; created_at; updated_at | Reusable template header.
+template_departments | id PK; template_id FK committee_templates; name; description; sort_order | Department defaults in a reusable template.
+template_guides | id PK; template_department_id FK template_departments; purpose; sop_text; checklist_json/text; expected_deliverables | Default knowledge content.
+departments | id PK; event_id FK events; name; description; leader_user_id FK users NULL; sort_order; created_at | Event-specific departments copied from a template or created manually.
+department_members | id PK; department_id FK departments; user_id FK users; membership_role; status; joined_at; UNIQUE(department_id,user_id) | Leader/member membership for event departments.
+department_guides | id PK; department_id FK departments; purpose; sop_text; checklist_text; expected_deliverables; updated_by FK users; updated_at | Event-specific editable guidance.
+tasks | id PK; event_id FK events; department_id FK departments NULL; title; description; assigned_to FK users NULL; created_by FK users; due_at; priority; status; created_at; updated_at; completed_at | Task tracking.
+registrations | id PK; event_id FK events; participant_user_id FK users; registration_status; seating_section; registered_at; UNIQUE(event_id,participant_user_id) | Participant registration and section assignment.
+qr_tokens | id PK; token_hash UNIQUE; event_id FK events; subject_type; registration_id FK registrations NULL; department_member_id FK department_members NULL; active; issued_at; expires_at; revoked_at | Opaque QR token references. Exactly one subject reference should be populated according to subject_type.
+attendance_records | id PK; event_id FK events; subject_type; registration_id FK registrations NULL; department_member_id FK department_members NULL; scanner_user_id FK users; scanned_at; result_status; UNIQUE(event_id,subject_type,registration_id) or unique membership constraint | Accepted attendance records; rejected scan attempts may be separately logged if needed.
+inventory_items | id PK; name; description; category; total_quantity; available_quantity; condition_status; location; active; created_at; updated_at | Equipment catalogue and stock.
+borrow_transactions | id PK; event_id FK events; inventory_item_id FK inventory_items; borrower_user_id FK users; issued_by FK users; quantity; borrowed_at; due_at; returned_at NULL; return_condition; status; notes | Borrowing and return history.
+event_reports | id PK; event_id FK events; department_id FK departments NULL; submitted_by FK users; status; task_summary; challenges; resolutions; worked_well; improvements; inventory_issues; submitted_at; reviewed_by FK users NULL; reviewed_at NULL | Structured post-event reports.
+guide_change_proposals | id PK; event_report_id FK event_reports; department_guide_id FK department_guides NULL; proposed_content; status; reviewed_by FK users NULL; reviewed_at NULL | Proposed and approved changes to future guidance.
+audit_logs | id PK; actor_user_id FK users NULL; event_id FK events NULL; action; entity_type; entity_id; occurred_at; details_json | Audit trail for relevant actions; avoid sensitive payloads.
+
+## Table 2
+Table | Index
+events | (status, start_at); (created_by)
+departments | (event_id); (leader_user_id)
+department_members | UNIQUE(department_id,user_id); (user_id,status)
+tasks | (event_id,status); (department_id,due_at); (assigned_to,status)
+registrations | UNIQUE(event_id,participant_user_id); (event_id,registration_status)
+qr_tokens | UNIQUE(token_hash); (event_id,subject_type,active)
+attendance_records | UNIQUE event+subject; (event_id,scanned_at); (scanner_user_id,scanned_at)
+borrow_transactions | (event_id,status); (inventory_item_id,status); (borrower_user_id)
+event_reports | (event_id,status); (department_id,submitted_at)

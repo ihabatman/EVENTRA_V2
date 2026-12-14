@@ -1,0 +1,96 @@
+# 01_PRD_Product_Requirements_v1.0.0(1).docx
+
+PRD
+Product Requirements Documentation
+An Integrated Web-Based System for Student Event Logistics, QR Inventory Management, and QR Code Attendance Tracking
+Draft 1.0 | 3 November 2026
+1. Document Purpose and Product Summary
+This Product Requirements Document defines the intended users, product goals, scope, requirements, and acceptance conditions for the proposed student event logistics system. It is based on the FYP proposal and draft shared in this conversation, with attendance updated from the earlier RFID/NFC concept to individual QR codes.
+The product is a centralized web-based prototype for UniKL student events. It brings event setup, adaptable committee structures, departmental guidance, tasks, participant and committee attendance, equipment borrowing, and post-event learning into one platform.
+2. Product Goals
+Centralize event information and logistics coordination.
+Help new High Committee members and department leaders understand duties, tasks, deadlines, and expected deliverables.
+Provide event-specific committee structures that can be customized without changing reusable templates or other events.
+Record participant and committee attendance using unique QR codes and authorized scanning workflows.
+Track equipment availability, borrowing, returns, and condition.
+Preserve event outcomes, operational challenges, and recommendations for future committees.
+3. Target Users and Roles
+4. Product Scope
+4.1 In Scope
+Event creation, editing, viewing, archiving, date/time, venue, capacity, and status.
+Reusable committee templates and event-specific customization, including creating from scratch.
+Department, leader, member, and task assignment with deadline, priority, and status.
+Departmental purpose, SOPs, checklists, deliverables, and reference notes.
+Participant registration and individual event-specific QR code issuance.
+Authorized staff scanning participant QR codes to verify registration and record check-in.
+Department leaders scanning committee-member QR codes to record committee attendance.
+Duplicate-scan prevention and clear handling of invalid/unregistered codes.
+Seating section allocation (sections such as A/B/C; not individual seat selection).
+Inventory catalogue, quantity/availability, borrowing, returns, condition, and transaction history.
+Post-event reports: completion, challenges, resolutions, what worked, improvements, and proposed guide updates.
+Role-based access control and dashboards/reports for event progress, attendance, and inventory.
+4.2 Out of Scope
+Direct UniKL Student Information System integration.
+Guaranteed compatibility with the physical UniKL student card or physical NFC/RFID readers.
+Building access control or door unlocking.
+GPS, sensor-based asset tracking, or RFID tagging every item.
+Individual seat selection or automatic seating optimization.
+AI-generated event plans, predictive analytics, or automated recommendation engines.
+A full duplicate of all web administration features in a mobile application.
+Advanced survey/feedback analytics unless separately approved.
+5. Functional Requirements
+6. Non-Functional Requirements
+Security: password hashes, server-side authorization, input validation, and protected QR tokens; never expose personal details directly in QR payloads.
+Privacy: show users only the participant, committee, and event information needed for their role.
+Usability: common check-in and task updates should require a small number of clear actions; show success/error feedback.
+Reliability: attendance and borrowing records must be persisted consistently; prevent duplicate attendance and invalid quantity changes.
+Performance: ordinary list/detail operations and QR validation should return promptly under prototype-scale usage; establish measurable test targets during evaluation.
+Compatibility: responsive interface for modern desktop/laptop and mobile browsers; camera scanning requires browser permission and a secure context (HTTPS or localhost).
+Maintainability: modular code, documented database schema, version control, and repeatable build steps.
+Auditability: record creation/update timestamps and relevant actor references for important attendance and inventory actions.
+7. Acceptance Criteria
+A new event can be created and its committee structure built from a template or from scratch.
+Editing one event’s departments does not change the reusable template or another event.
+A registered participant’s event QR scan records one attendance record with event, person, scanner, and timestamp.
+A committee member QR can be checked in by an authorized leader for the relevant department.
+A duplicate scan is identified and does not create a second attendance record.
+Inventory quantities and borrowing/return statuses remain consistent after transactions.
+Department leaders can submit a structured report and authorized organizers can review it.
+Users cannot access actions or records outside their assigned permissions.
+Core workflows pass documented functional and integration tests.
+8. Assumptions and Open Decisions
+The project is a prototype and does not require a named external client.
+The initial product is web-first. A separate native mobile app is not assumed until supervisor requirements are confirmed.
+QR tokens are event-specific and opaque/random rather than containing a student ID, name, or other personal data.
+Online validation is assumed; offline scanning and later synchronization are not in baseline scope.
+Server runtime, hosting arrangement, exact Java version, and whether camera scanning can run on the target deployment remain to be confirmed.
+Planning note: The proposal and draft contain earlier RFID/NFC wording. This PRD uses the user’s latest clarification: QR codes for participant and committee attendance.
+
+## Table 1
+Role | Primary capabilities
+System administrator / event organizer | Manage events, user access, reusable templates, system-wide configuration, and event reports.
+High Committee member | View event-wide progress, coordinate departments, review reports, and oversee assigned event responsibilities.
+Department leader | Manage own department’s members, guidance, tasks, attendance scanning for committee members, and post-event report.
+Committee member | View assigned tasks and event information; update permitted task statuses; present individual committee QR for attendance.
+Participant | View event information, register for an event, receive an individual event QR, and view own attendance status where permitted.
+
+## Table 2
+ID | Requirement | Description
+FR-01 | User authentication | Users can sign in and sign out; protected pages require authentication.
+FR-02 | Role-based access | The system enforces permissions by role and, where relevant, event/department assignment.
+FR-03 | Event management | Authorized organizers can create, edit, view, archive, and manage event details and status.
+FR-04 | Committee template management | Authorized users can save reusable committee structures and apply them to an event.
+FR-05 | Event-specific committee customization | Applying a template creates a separate event structure; event changes do not mutate the source template or another event.
+FR-06 | Department management | Authorized users can add, rename, or remove event departments and assign leaders/members.
+FR-07 | Departmental knowledge | Department pages store responsibilities, SOPs, checklists, deadlines guidance, and lessons/reference notes.
+FR-08 | Task management | Authorized users assign tasks with owner, description, deadline, priority, and status; assigned users can view/update permitted fields.
+FR-09 | Participant registration | Authorized users or participants (according to configuration) can create event registrations and allocate seating sections.
+FR-10 | Participant QR attendance | Each event registration receives a unique QR token; authorized registration staff scan it to validate and check in the participant.
+FR-11 | Committee QR attendance | Each event committee membership receives a unique QR token; the department leader scans it to record attendance.
+FR-12 | Scan validation | Invalid, inactive, wrong-event, unauthorized, and duplicate scans return a meaningful result without creating duplicate attendance.
+FR-13 | Inventory catalogue | Authorized users maintain items, quantities, item condition, and availability.
+FR-14 | Borrowing and returns | Borrowing transactions link item, event, borrower, quantity, dates, and return condition/status.
+FR-15 | Inventory status | The system flags overdue, damaged, or missing items when relevant data is available.
+FR-16 | Reports | Authorized users view attendance, task progress, inventory transactions, and event summaries.
+FR-17 | Post-event reports | Department leaders submit structured event reports; organizers review and approve proposed guide changes.
+FR-18 | Knowledge transfer | Authorized users can search/view previous reports and approved departmental guidance.

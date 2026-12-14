@@ -1,0 +1,61 @@
+# 04_DBD_Design_Brief_v1.0.0(1).docx
+
+DBD
+Design Brief Documentation
+An Integrated Web-Based System for Student Event Logistics, QR Inventory Management, and QR Code Attendance Tracking
+Draft 1.0 | 3 November 2026
+1. Design Direction
+The interface should communicate operational clarity and reduce the cognitive load of event organizers and new department leaders. It should be professional, clean, responsive, and suitable for repeated use during event preparation and live check-in.
+2. Design Principles
+Role-oriented: show each user the actions and information relevant to their role.
+Event-centered: keep event context visible when moving among departments, tasks, attendance, and reports.
+Flexible: support varied committee structures rather than imposing a fixed department list.
+Actionable: emphasize next tasks, due dates, attendance status, and stock availability.
+Consistent: reuse navigation, forms, status labels, tables, and confirmation patterns.
+Accessible: use readable typography, sufficient contrast, keyboard-friendly controls, and status text/icons rather than color alone.
+Responsive: support desktop/laptop management and mobile-browser QR scanning.
+3. Visual Style
+4. Key Screens
+5. Interaction and Content Guidelines
+Use explicit labels such as “Check in participant” and “Record committee attendance” rather than ambiguous “Scan.”
+Display event name and scanner purpose at the top of each QR scanner screen.
+After a scan, show a concise identity confirmation using only the minimum data required (e.g., name and registration status), not unnecessary personal details.
+For destructive actions such as deleting a department or archiving an event, require confirmation and explain the effect.
+Empty states should explain how to create the first event, department, task, item, or report.
+Keep user-entered departmental guides and historical reports readable and searchable.
+6. Design Deliverables
+Low-fidelity wireframes for major screens.
+Navigation map and role-specific flows.
+Visual style guide (color, typography, spacing, components).
+High-fidelity prototypes for event setup, committee builder, participant QR check-in, committee QR check-in, inventory borrowing, and reporting.
+Responsive layouts for desktop and mobile browser.
+7. Design Validation
+Review wireframes with representative users or peers. Ask them to complete event creation, add a department, assign a task, scan a participant QR, scan a committee QR, record an item return, and submit a post-event report. Capture confusion points and revise labels, hierarchy, and navigation.
+
+## Table 1
+Element | Guideline
+Overall style | Minimal, professional, administrative dashboard; avoid decorative visual clutter.
+Color | Neutral base with one restrained primary color and semantic success/warning/error states; final palette to be selected during wireframing.
+Typography | Readable sans-serif; clear heading/body hierarchy; consistent line spacing.
+Layout | Desktop: sidebar or top navigation plus main content; mobile: compact navigation and stacked panels.
+Data presentation | Tables for admin-heavy records; cards for overview metrics; filters/search for long lists.
+Feedback | Inline validation, confirmation dialogs for destructive actions, toast/inline success messages, and explicit scan outcomes.
+QR scan screen | Large camera viewport, event/department context, clear permission guidance, scan result, and duplicate/invalid feedback.
+
+## Table 2
+Screen | Purpose / key content
+Sign in | Credentials, validation, password visibility control if used, sign-in errors.
+Dashboard | Events and summary metrics based on role; upcoming tasks, overdue items, attendance and stock alerts.
+Event list/detail | Search/filter events; event metadata; progress; quick links to departments, attendance, inventory, and reports.
+Create/edit event | Event name, date/time, venue, capacity, status; committee template selection.
+Committee builder | Template selection or blank start; departments, leaders, members, and task configuration.
+Department page | Purpose, guide, SOP/checklist, members, tasks, deadlines, progress, previous approved lessons.
+Task list/detail | Task title, description, owner, department, due date, priority, status, update history as needed.
+Participant registration | Event information, registration status, section allocation, participant QR view.
+Participant attendance scanner | Camera scanning, event selection, validation response, manual fallback if supported.
+Committee attendance scanner | Department context, member QR scan, authorized result and duplicate status.
+Inventory list/detail | Item name/category, total/available quantity, condition, history, borrowing/return actions.
+Borrowing transaction | Borrower, event, quantity, issue date, expected return, return date, condition/status.
+Reports | Attendance and task summaries, inventory transactions, departmental report submission/review.
+Post-event report form | Structured report fields and proposed guide changes.
+User/role administration | User accounts, role assignments, event and department membership management.

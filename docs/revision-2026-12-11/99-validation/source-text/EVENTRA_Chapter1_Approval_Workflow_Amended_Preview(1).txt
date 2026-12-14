@@ -1,0 +1,362 @@
+# EVENTRA_Chapter1_Approval_Workflow_Amended_Preview(1).pdf
+Pages: 12
+
+## Page 1
+1
+CHAPTER 1: INTRODUCTION
+1.1 Project Background
+University events, including orientation programmes, award ceremonies, entrepreneurship 
+activities, and student-led festivals, require coordination among event organizers, departmental 
+committees, participants, and resource custodians. Activities may include event proposal 
+preparation, administrative review, committee formation, task allocation, equipment 
+borrowing, attendee check-in, venue arrangements, and post-event reporting. Studies of event 
+management in Malaysian higher-education contexts have reported that manual event 
+processes can create delays, communication difficulties, and challenges in retrieving 
+information (Marzele & Jalil, 2025; Syed Mohd & Sulaiman, 2025).
+This project focuses on the Student Representative Council (SRC) of Universiti Kuala Lumpur 
+Malaysian Institute of Information Technology (UniKL MIIT) as its primary organizational 
+setting, with the Student Development & Campus Lifestyle (SDCL) Section identified as an 
+institutional stakeholder. The supplied Teknofest proposal is a club-related event document 
+rather than an SRC-initiated proposal. It illustrates the types of information used in campus 
+planning, including objectives, venue, dates, committees, budget, tentative schedules and 
+layout appendices. It also shows that endorsement, review and formal approval may involve 
+different university parties. However, this example does not establish the actual sequence or 
+decision-making authority for SRC-led events. Consequently, the exact SRC internal review 
+workflow remains a requirement to be confirmed with SRC and SDCL stakeholders; 
+EVENTRA is not intended to replace formal university event or budget approval.
+Event data are often distributed across documents, spreadsheets, and messaging platforms, 
+making it difficult to establish a consistent view of responsibilities and progress. When student 
+leaders change, operational knowledge may also be lost if departmental procedures, task 
+checklists, and prior event lessons are not preserved in a reusable form. Research on 
+organizational turnover identifies knowledge loss as a risk and discusses the value of 
+knowledge-management systems in preserving organizational experience (Galan, 2023).
+Attendance and inventory processes introduce related record-management challenges. QR-
+based attendance has been investigated in a UniKL context (Noranual, 2019), while QR 
+
+## Page 2
+2
+technology has also been applied to equipment lending and transaction records (Kurniawan, 
+2021; Saetang et al., 2026). Nevertheless, a QR scan does not by itself verify the physical 
+identity of the person submitting it, because codes or links may be shared (Amoanu et al., 
+2026). Any QR-based solution must therefore distinguish between a recorded submission and a 
+verified physical presence claim.
+EVENTRA is proposed as an integrated web-based system with a dedicated mobile companion 
+application for authorized scanning and selected operations. It connects event proposal 
+documentation and status tracking, customizable committees and tasks, QR-based committee 
+attendance, optional visitor check-in submissions, multi-owner inventory borrowing, and 
+structured post-event knowledge transfer in one information environment. Its intended 
+contribution is operational traceability and continuity, without assuming an unverified SRC 
+approval hierarchy or claiming that a visitor QR submission proves physical attendance.
+1.2 Problem Statement
+The proposed system addresses four interconnected problem areas in the selected SRC event-
+management context. They are informed by related literature and by the example campus 
+proposal supplied for requirements analysis. As the example originated from a club rather than 
+an SRC-initiated event, the specific SRC proposal review process, approving authorities and 
+business rules will require direct stakeholder validation during the requirements phase.
+1.2.1 Fragmented Event Proposals, Logistics, and Committee Coordination
+Event preparation may involve separate proposal documents, schedules, task lists, 
+administrative comments and departmental records. When information is maintained across 
+different tools, an organizer may find it difficult to follow the status of a proposal, coordinate 
+responsibilities, and monitor preparation. Related research has reported limitations of manual 
+event processes in Malaysian higher-education settings (Marzele & Jalil, 2025; Syed Mohd & 
+Sulaiman, 2025). For this project, it is particularly important to distinguish internal proposal 
+review or endorsement from any formal university authorization that may be required outside 
+the system.
+The identified need is for a shared place to document event proposals, track their progress, 
+maintain reviewer comments where applicable, and coordinate an event-specific committee 
+
+## Page 3
+3
+and tasks. The identities of SRC reviewers, review steps, required documents and conditions 
+for commencing event preparation have not yet been confirmed and will be determined through 
+requirements elicitation. Different events may require different departments, so committee 
+structures must also remain customizable rather than fixed.
+1.2.2 Limited Continuity of Departmental Guidance and Event Knowledge
+When High Committee members or Department Leaders change, the absence of accessible 
+departmental references may create repeated planning effort and dependence on informal 
+handovers. Existing guidelines, standard operating procedures (SOPs), checklists, assigned 
+tasks, and event outcomes may not be systematically connected. Organizational knowledge-
+loss research supports the importance of preserving reusable knowledge when members leave 
+(Galan, 2023).
+The problem is therefore not only collecting post-event reports, but connecting the outcomes of 
+completed tasks and departmental practices to the guidance used by subsequent committees. 
+Without review and version control, recommendations may be lost or existing templates may 
+be changed without a reliable record of what previous events used.
+1.2.3 Inconsistent Committee Attendance and Limited Event Foot-Traffic Records
+Manual check-in processes may require substantial effort and can introduce delays or record 
+errors. Previous work has explored QR-based attendance as an alternative to handwritten 
+registers (Noranual, 2019; Siew et al., 2024). However, the selected project distinguishes two 
+purposes that should not be treated as identical: recording committee attendance against 
+verified event assignments and recording voluntary visitor check-ins to estimate event interest 
+or foot traffic.
+Committee attendance requires an event-specific code and a Department Leader with 
+appropriate scanning permission. For visitors, a shared event check-in QR code can open a 
+short mobile-friendly form without requiring an EVENTRA account. Such submissions 
+provide useful recorded check-in data, but they cannot establish exact physical footfall, unique 
+persons, or attendance identity by themselves. Invalid and duplicate committee attendance 
+records must be prevented, while limitations of visitor self-check-in must be disclosed in 
+reports.
+
+## Page 4
+4
+1.2.4 Limited Inventory Ownership Visibility and Borrowing Accountability
+Shared event equipment may belong to SDCL, SRC, UniKL MIIT administration, or an 
+individual event. Without a centralized catalogue and transaction record, organizers may find it 
+difficult to determine item ownership, availability, current borrower, return status, or condition. 
+Research on QR-supported lending illustrates the usefulness of structured borrowing records 
+(Kurniawan, 2021; Saetang et al., 2026).
+The project therefore addresses the need to record item ownership and QR references, approve 
+borrowing requests through a defined Department Leader workflow, document issue and return 
+activities, and flag overdue, damaged, or missing resources for review. The prototype does not 
+replace separate permissions that the physical equipment owner may require.
+1.3 Project Aim
+The aim of this project is to design, develop, and evaluate EVENTRA, an integrated web-based 
+student event logistics system with a dedicated mobile companion application for SRC-
+managed events at UniKL MIIT. It will support proposal documentation and status tracking, 
+configurable committees and tasks, QR-enabled committee attendance and visitor check-in, 
+accountable inventory transactions, and reviewed knowledge transfer, while leaving official 
+university event and financial approval outside the prototype.
+1.4 Project Objectives
+To achieve the project aim, the following objectives are established:
+1. To design and develop an integrated web platform and dedicated mobile companion 
+application that support event proposal documentation and review-status tracking, 
+customizable SRC event committees, departmental guidance, task coordination, and 
+seating-section allocation.
+2. To implement and evaluate QR-based workflows for permission-controlled committee 
+attendance and voluntary event-level visitor check-in records for foot-traffic reporting.
+3. To develop a QR-based inventory module that records resource ownership, equipment 
+availability, Department Leader-approved borrowing, equipment issue, returns, item 
+condition, and transaction history.
+
+## Page 5
+5
+4. To evaluate functional correctness, role-based access control, web-mobile integration, 
+usability, and the connection between departmental task records and reviewed post-event 
+knowledge transfer.
+1.5 Project Scope
+EVENTRA is an academic prototype intended primarily for SRC-managed events at UniKL 
+MIIT, with SDCL represented as an administrative stakeholder. Its event-proposal function 
+will organize records and support a proposed internal review process, but the exact approval 
+hierarchy is not yet confirmed. The prototype does not constitute a university-wide event or 
+financial approval system. Six user roles and six integrated functional modules are defined 
+below; event-review permissions remain subject to SRC/SDCL requirements validation.
+1.5.1 Target Organization and Six User Roles
+1. System Administrator (SDCL officer / SRC advisor). An authorized institutional user 
+responsible for system-wide account administration, SRC eligibility management, and 
+oversight of event proposal records. The System Administrator may be configured to carry out 
+or record internal review actions only where confirmed by SRC/SDCL stakeholders. This role 
+does not automatically possess the university's formal event, budget or signing authority.
+2. Event Organizer (SRC Program Director). An eligible SRC Program Director who 
+prepares and submits event information, responds to any internal review feedback, and 
+coordinates the event's operational preparation when permitted by the confirmed process. The 
+organizer establishes event-specific committees, appoints High Committee members, monitors 
+progress and reviews post-event reports. Submission within EVENTRA does not itself 
+constitute official campus approval.
+3. High Committee Member. A person appointed by the Event Organizer to perform event-
+wide responsibilities. This person need not be an SRC member. Within assigned permissions, a 
+High Committee member can appoint Department Leaders and add Committee Members to an 
+event department and monitor cross-department progress.
+4. Department Leader. A leader appointed by the Event Organizer or a permitted High 
+Committee member. The leader manages one assigned department, may add members only to 
+that department, assigns and monitors departmental tasks, records committee attendance within 
+
+## Page 6
+6
+the department, reviews or approves departmental equipment borrowing requests, and submits 
+the departmental post-event report.
+5. Committee Member. An assigned event worker who views applicable SOPs and tasks, 
+updates permitted task progress, presents an event-specific QR for committee attendance, and 
+may request or record permitted inventory transactions. A member has no general right to scan 
+attendance or approve their own borrowing request.
+6. Participant / Visitor. An individual who attends an event, whether from UniKL MIIT or 
+outside campus. For the prototype, event-level QR self-check-in is optional and requires no 
+permanent EVENTRA account; it captures limited event foot-traffic submission data rather 
+than providing identity-verified participant attendance.
+System Administrator is a system-level privilege, while Event Organizer, High Committee 
+Member, Department Leader, and Committee Member are event-specific assignments. One 
+verified individual may hold different committee roles in separate events. A Participant/Visitor 
+record does not automatically confer committee or administrator access.
+1.5.2 Core Functional Scope
+Module 01 - Event Proposal and Event Management. Eligible SRC Program Directors can 
+create drafts and submit event information, including proposed title, objectives, dates, venue, 
+estimated attendance, tentative schedule, committee arrangement, budget summary and 
+supporting documents. The module records proposal versions, submission dates, comments and 
+status history. A candidate internal workflow may include review, revision requests, 
+endorsement or non-endorsement; the responsible parties and precise states will be confirmed 
+through SRC/SDCL requirements elicitation before implementation. Where relevant, 
+EVENTRA may store evidence of official university approval as a separate record, but does 
+not issue formal institutional or financial authorization. Event details, schedules, seating 
+sections, preparation progress, completion and archival are managed according to the 
+confirmed event-readiness rules.
+Module 02 - Dynamic Committee and Task Management. For an event at an authorized 
+preparation stage, the Event Organizer can create a customizable committee structure or apply 
+an independent copy of a reusable template. The Event Organizer appoints High Committee 
+members; the Event Organizer or permitted High Committee members appoint Department 
+
+## Page 7
+7
+Leaders; authorized High Committee members and Department Leaders add Committee 
+Members, with Department Leaders restricted to their own departments. Departments maintain 
+SOPs, checklists, persons-in-charge, task deadlines, statuses and guidance versions. Editing 
+one event's copy does not change the source template or other events. The stage at which 
+committee work may begin is subject to confirmation of the real SRC process.
+Module 03 - QR Committee Attendance and Visitor Foot-Traffic Check-In. For committee 
+members, the system issues event-specific QR credentials that authorized Department Leaders 
+scan to record their members' attendance; event assignment, department scope, active status, 
+and duplicate attempts are validated. For optional participant foot-traffic collection, 
+EVENTRA instead generates a shared event/day check-in QR code to display at the event 
+entrance. A visitor scans it with their own phone, opens an event-specific check-in page, and 
+submits minimal category/attendance information without a permanent account. The system 
+records the event, date, time and supplied response; duplicate limiting may be applied where an 
+optional identifier is collected. Reported counts are labelled QR check-ins rather than 
+guaranteed unique attendees or actual physical footfall. The module supports seating-section 
+records only where event seating is relevant.
+Module 04 - QR Inventory and Approval-Based Borrowing. An equipment catalogue 
+records QR-labelled items, available quantity, condition, and ownership source (SDCL, SRC, 
+UniKL MIIT administration, or event-specific stock). Authorized users submit borrowing 
+requests by event and quantity. The assigned Department Leader approves or rejects requests 
+before issue; issue and return are recorded with dates, condition, and accountable users. 
+Missing, damaged, or overdue items are flagged. Reusable items newly purchased for an event 
+may be added to shared inventory after they are received and registered. Borrowing approval in 
+EVENTRA does not override separate permission from an external equipment custodian.
+Module 05 - Reporting and Knowledge Transfer, Linked to Module 02. After an event, 
+Department Leaders prepare structured post-event reports by reusing the departments, tasks, 
+SOPs, checklists, deadlines and task outcomes recorded in Module 02. Module 05 also 
+summarizes QR submissions from Module 03 and inventory transactions from Module 04. 
+Leaders record challenges, responses, effective practices and suggested improvements. Report 
+review and the publication of new reusable guidance are permission-controlled: the Event 
+Organizer, authorized SRC leaders and SDCL may participate according to a review sequence 
+
+## Page 8
+8
+to be confirmed with stakeholders. Approved changes create new guidance/template versions 
+for future events, while historical event copies remain unchanged.
+Module 06 - User Accounts, Institutional Verification and Permissions. UniKL MIIT 
+student committee accounts are proposed to use institutional student email verification (for 
+example, addresses ending in @s.unikl.edu.my); authorized staff accounts would be 
+provisioned separately. The System Administrator manages eligibility for SRC Program 
+Director access. Email verification establishes mailbox control, not SRC membership or event-
+role entitlement, so privileged roles are assigned by authorized users rather than self-selected. 
+External event visitors do not need permanent accounts for optional QR check-in. The 
+academic prototype uses application-managed authentication and role-based permissions rather 
+than direct UniKL SSO or student-record integration. Email and account procedures remain 
+subject to stakeholder and technical confirmation.
+The dedicated mobile companion application, developed as a limited-scope FYP2 deliverable, 
+will support authorized committee QR scanning, inventory QR lookup and selected approved 
+inventory actions through the shared backend. Administrative dashboards, proposal decisions, 
+committee configuration, and full reporting remain primarily web-based.
+Evaluation will include functional testing of proposal submission, recorded status changes and 
+revisions using the stakeholder-confirmed workflow; access-control tests of event and 
+department permissions; committee QR validation and duplicate testing; visitor QR submission 
+counts and their limitations; inventory request-to-return tests; Module 02-to-05 data 
+consistency; mobile-to-backend integration; and usability feedback from representative 
+stakeholders where available.
+1.5.3 Technical Boundaries, Assumptions, and Exclusions
+The web application will use HTML, CSS, JavaScript, and Bootstrap for the user interface; 
+Java and Spring Boot for backend logic and REST APIs; MySQL for relational storage; Spring 
+Data JPA/Hibernate for database operations; and Spring Security for authentication and 
+authorization. QR generation may use a Java library such as ZXing. The FYP2 mobile 
+companion is planned as a limited Android application using Java and an appropriate 
+camera/QR scanning library, subject to development feasibility and server compatibility. 
+
+## Page 9
+9
+Maven will support Java build management. Final deployment to UniKL-managed 
+infrastructure remains dependent on access and technical approval.
+Visitor check-in is intentionally lightweight. The event-level QR can be shared or scanned 
+remotely, not every visitor owns a compatible device, and repeated submissions may be 
+possible without strong identity verification. Accordingly, EVENTRA reports recorded QR 
+check-in responses and not independently verified physical footfall. Participant identifiers 
+should be minimized and retention controlled, subject to supervisor and SDCL privacy review. 
+Committee attendance validation is stronger because it checks assigned membership and 
+scanner authorization, but it is not biometric identity verification.
+The supplied signed Teknofest proposal is a club-related reference document, not a validated 
+model of SRC event approvals. It demonstrates that several distinct university endorsements or 
+signatures may be relevant, but does not identify who authorizes every SRC event. EVENTRA 
+will initially model proposal submission, status history, reviewer comments and, if validated, a 
+limited internal review workflow. Any formal endorsement, university authorization, financial 
+sign-off or official signature remains governed by existing campus procedures and is not issued 
+by EVENTRA.
+The project excludes direct integration with UniKL student information systems or Microsoft 
+365 single sign-on; automation of official Dean/Deputy Dean signatures, budget approval or 
+finance disbursement; a university-wide proposal approval system serving all clubs; 
+unconfirmed institutional routing rules; individual participant QR issuance or compulsory 
+visitor accounts; biometric or GPS-based attendance verification; precise physical footfall 
+measurement; physical item-location sensors; comprehensive procurement/accounting; 
+automatic individual-seat optimization; advanced survey analytics; predictive AI planning; 
+offline synchronization; and a complete iOS or mobile duplicate of the web administration 
+platform.
+1.6 Significance of the Project
+For the SRC of UniKL MIIT and relevant SDCL stakeholders, EVENTRA is intended to 
+consolidate event documentation, committee operations, inventory transactions and reviewed 
+outcomes. Proposal status records and comments can improve operational traceability, while 
+deliberately separating any proposed internal review functions from formal campus approval 
+
+## Page 10
+10
+and financial authorization. The final event-proposal review functions will be based on 
+requirements confirmed with SRC/SDCL representatives rather than copied from a club's 
+documented process.
+The connection between Module 02 and Module 05 is a central knowledge-continuity 
+contribution. Post-event reports reuse recorded departmental tasks and guides, and reviewed 
+lessons can produce new versions for later events. This supports reuse without rewriting the 
+history of the event that produced the recommendation, reflecting the importance of preserving 
+organizational knowledge during member turnover (Galan, 2023).
+QR-based committee attendance and controlled borrowing support transaction traceability, 
+while optional visitor QR check-ins can supply approximate engagement indicators for future 
+event planning. The prototype does not claim to measure the exact number of people physically 
+present. From a software engineering perspective, the project provides opportunities to 
+demonstrate iterative requirements refinement, event-scoped role authorization, workflow state 
+management, integration of six modules, relational database design, validation, and systematic 
+evaluation.
+1.7 Thesis Organization
+This thesis is organized into six chapters:
+• Chapter 1: Introduction describes the background, problems, project aim, objectives, target 
+organization, scope, significance, and thesis structure.
+• Chapter 2: Literature Review examines related event-management, organizational 
+knowledge-transfer, QR check-in, and inventory-management research and identifies gaps 
+motivating the proposed integration.
+• Chapter 3: Methodology and System Design presents the Iterative and Incremental 
+Development (IID) approach, requirements elicitation, event and permission models, 
+module interactions, UML designs, database design, prototype plans, and testing strategy.
+• Chapter 4: System Implementation and Testing documents the web and mobile applications, 
+shared backend, key business rules, QR functionality, and functional/integration testing.
+• Chapter 5: Evaluation and Discussion presents role-access, usability, mobile integration, data 
+consistency, approval workflow, and QR/borrowing evaluation results and limitations.
+
+## Page 11
+11
+• Chapter 6: Conclusion and Recommendations summarizes the developed prototype, its 
+measured outcomes, limitations, and possible future extensions.
+REFERENCES
+Amoanu, S., Nuakoh, B. W., & Asiedu, S. (2026). A session-bound attendance protocol with 
+rotating QR codes and uncertainty-aware geofencing: Implementation and controlled 
+evaluation. International Journal of Advanced Computer Science and Applications, 17(10). 
+https://thesai.org/Downloads/Volume17No10/Paper_2-
+A_Session_Bound_Attendance_Protocol_with_Rotating_QR_Codes.pdf
+Galan, N. (2023). Knowledge loss induced by organizational member turnover: A review of 
+empirical literature, synthesis and future research directions (Part II). The Learning 
+Organization, 30(2), 137–161. https://doi.org/10.1108/TLO-09-2022-0108
+Kurniawan, Y. (2021). Room and laboratory equipment lending based on smartphone 
+application using QR code technology. Journal of Electrical, Electronics and Informatics, 
+5(2), 57–65. https://doi.org/10.24843/JEEI.2021.v05.i02.p04
+Marzele, M. A. U., & Jalil, R. A. (2025). Web-based UTHM event management system. 
+Applied Information Technology and Computer Science, 6(1), 1782–1799. 
+https://periodical.uthm.edu.my/index.php/aitcs/article/view/16550
+Noranual, M. N. A. (2019). Students attendance system using QR code. Journal of Computing 
+Technologies and Creative Content, 4(1). 
+https://ejournal.unikl.edu.my/index.php/JTeC/article/view/733
+Saetang, N., Thaosombat, N., Polyong, C. P., & Boonchai, B. (2026). Occupational health and 
+safety measurement equipment management system integrated with QR code and LINE 
+API communication. Journal of Applied Research on Science and Technology. Advance 
+online publication. https://doi.org/10.60101/jarst.2026.269796
+Siew, E. S. K., Chong, Z. Y., Sze, S. N., & Hardi, R. (2024). Streamlining attendance 
+management in education: A web-based system combining facial recognition and QR code 
+technology. Journal of Advanced Research in Applied Sciences and Engineering 
+Technology, 33(2), 198–208. https://doi.org/10.37934/araset.33.2.198208
+
+## Page 12
+12
+Syed Mohd, S. M. A., & Sulaiman, N. L. (2025). ITC event management system. Applied 
+Information Technology and Computer Science, 6(1), 842–860. 
+https://periodical.uthm.edu.my/index.php/aitcs/article/view/16330

@@ -1,0 +1,574 @@
+# EVENTRA_Proposal_Defense_Original_Style_Revised_Preview (1)(1).pdf
+Pages: 30
+
+## Page 1
+P 1FY Page 01
+PROPOSAL DEFENSE
+Presented by;
+Azfar A wad Bin Aiesa  52213125203j |
+urratu Aini Binti Mohd Nahar  5221312599Q ’ | 4
+Supervisor;
+Sir Mohammad Adib Baiha i Bin Ahamadq
+Assessor;
+Madam Hana Munira Muhd Mukhtar
+
+## Page 2
+Pro ect Titlej Page 02
+PROJECT T TLEI
+Page 02
+AN INTEGRATED WEB-BASED SYSTEM FOR STUDENT
+EVENT LOGISTICS, QR INVENTORY MANAGEMENT,
+AND QR CODE ATTENDANCE TRACKING
+Event
+Operations &
+Committees
+QR Attendance
+isitors &V
+Committee
+QR Inventory
+E uipment &q
+Transactions
+WORKING SYSTEM NAME  EVENTRA:
+
+## Page 3
+PROJECT BACKGROUND
+Why an integrated SRC event operations system is needed
+Page 03
+PROJECT BACKGROUND
+SRC-managed student events require coordinated work across people, tasks, resources and approvals.
+Multiple Stakeholders
+SDCL advisors, Program Directors, High 
+Committee, departments, committees and event 
+visitors.
+Fragmented Information
+Proposal files, approval records, messages and 
+tasks may be spread across different channels.
+Loss of Institutional Knowledge
+SRC leadership changes make reusable SOPs, task 
+records and lessons valuable for future committees.
+Manual Transaction Records
+Attendance and e uipment borrowing are harder q
+to monitor when they rely on disconnected 
+records.
+Conte t: SRC  SDCL workflow and submitted Teknofest proposal; related literature cited in Chapter 1.x /
+
+## Page 4
+ Problem Statements4
+our interconnected challenges addressedF
+Page 04
+PROBLEM STATEMENTS
+ 01 ragmented coordination• F
+Event proposals, schedules, responsibilities and progress may 
+be scattered across tools.
+ 02 Insufficient guidance•
+New department leaders may lack consistent SOPs, 
+checklists and accessible historical records.
+ 03 Inefficient check-in•
+Committee attendance and optional visitor foot traffic -
+records need consistent validation and storage.
+ 04 Limited inventory visibility•
+Borrowers, approval decisions, e uipment owners, return q
+status and condition may be difficult to trace.
+Problem areas to be validated with SRC and SDCL users through re uirements elicitation.q
+
+## Page 5
+PROJECT A M &  OBJECT ESI 4 IV
+Design, develop and evaluate E ENTRA as an academic prototypeV
+Page 05
+OBJECT ESIV
+AIM  INTEGRATED, TRACEABLE, ROLE-BASED SUPPORT FOR SRC EVENTS AT UNIKL MIIT:
+ 01 esign and develop• D
+Develop the web system and mandatory mobile companion for 
+event proposal review, customizable committees, tasks, 
+guidance and seating sections.
+ 02 Implement and evaluate•
+Provide permission controlled committee R attendance and - Q
+optional event level visitor check in records.- -
+ 03 evelop• D
+Track multi owner e uipment through re uests, - q q
+Department Leader approval, issue, returns, R labels and Q
+history.
+ 04 Evaluate•
+Assess role access, web mobile integration, R functions, / Q
+inventory workflow, usability and task report knowledge /
+transfer.
+
+## Page 6
+ Target Users & Roles6
+Target organization: SRC, UniKL M T; administrative oversight: SDCLII
+Page 06
+PROJECT SCOPE
+ 01 System Administrator•
+SDCL officer  SRC advisor. alidates eligible SRC accounts, / V
+reviews proposals and oversees records.
+ 02 Event Organizer•
+SRC Program Director. Submits event proposals, appoints 
+High Committee and manages an approved event.
+ 03 High Committee Member•
+Appointed by Program Director; may be outside SRC. 
+Coordinates delegated event operations.
+ 04 epartment Leader• D
+Added by Program Director  High Committee. Assigns /
+tasks, adds own members, approves borrowing.
+ 05 Committee Member•
+Performs delegated tasks, receives committee attendance 
+R and re uests returns e uipment.Q q / q
+ 06 Participant  isitor• / V
+No event system account re uired. isitor R check in is - q V Q -
+optional and counts submissions, not identities.
+
+## Page 7
+Platforms & Technical Boundaries
+Primary platform: Web Application  Mandatory P2 Mobile Companion Application| FY
+Page 07
+PROJECT SCOPE
+ Web Application•
+SDCL internal proposal review; SRC event 
+dashboard; committee structures, SOPs and tasks; 
+inventory approvals; visitor R check in pages; Q -
+reporting.
+ Mobile application•
+Dedicated companion for authorized committee 
+attendance R scanning, e uipment R lookup Q q Q
+and selected borrowing return workflows through /
+the shared backend.
+OUT O  SCOPEF
+ Direct UniKL S S  SSO integration• I /
+ ndividual seat selection or optimization• I
+ ull university approval signature routing• F /
+ GPS e uipment tracking or automation• q
+ A generated plans and predictions• I-
+ Biometric  guaranteed uni ue visitor identity• / q
+
+## Page 8
+Si  Core unctional Modulesx F
+ntegrated modules share event records, permissions and reporting dataI
+Page 08
+UNCT ONAL T ESF I I I
+ 01 Event proposal & management•
+Submit draft, SDCL internal review, status, approved event 
+details, schedule and sections.
+ 02 ynamic committees & tasks• D
+Templates, independent event departments, appointments, 
+tasks, SOPs and checklists.
+ 03 Attendance & visitor check-in•
+ndividual committee R attendance; optional shared visitor I Q
+R and event level submission count.Q -
+ 04 QR inventory•
+SDCL, SRC, Admin M T or event owned items; re uests, II - q
+leader approval, issue and returns.
+ 05 Reporting & knowledge•
+Department reports reuse Module 02 task records; approved 
+lessons inform guide revisions.
+ 06 Accounts & permissions•
+nstitutional account verification, SRC eligibility, eventI -
+scoped assignments and secure sign in.-
+
+## Page 9
+Event Proposal: nternal ReviewI
+Module 01: workflow for SRC Program Director and SDCL administrator
+Page 09
+UNCT ONAL T ESF I I I
+raftD
+proposal
+Submit for
+review
+S CLD
+review
+Approved
+event
+Event
+preparation
+Request Revision Reject
+Revision returns the proposal to the Program Director. Re ection ends the submitted re uest; it does not create an j q
+approved event.
+Boundary: SDCL review is an E ENTRA internal decision. ormal campus budget and Dean  Deputy Dean approvals remain outside this prototype.V F /
+
+## Page 10
+Modules 02  05: Knowledge Transfer+
+How departmental guidance improves from one event to the ne tx
+Page 10
+UNCT ONAL T ESF I I I
+MODULE 02
+SOPs, guides,
+checklists & tasks
+EVENT
+Task progress, P Cs,I
+issues and outcomes
+MODULE 05
+Auto filled summary -
++
+leader lessons
+REVIEW
+Organizer, SRC 
+lead /
+SDCL oversight
+NEXT EVENT
+Published new 
+version
+of guide  template/
+Historical event guidance remains unchanged  reviewed improvements create a new reusable guide ;
+version.
+Module 05 may also summarize committee R records and inventory transactions from Modules 03 and 0 .Q 4
+
+## Page 11
+R Check n: Two Different WorkflowsQ -I
+Event visitor data and committee attendance serve different purposes
+Page 11
+UNCT ONAL T ESF I I I
+isitor oot-Traffic Check-InV F
+01  Organizer enables check in for event-
+02  E ENTRA creates entrance RV Q
+03  isitor scans with their own phoneV
+0   Optional short form; no account needed4
+05  Date time logged as a check in submission/ -
+0   Dashboard shows appro imate traffic6 x
+Committee Attendance
+01  Member is assigned to event department
+02  ndividual event specific R is issuedI - Q
+03  Authorized Department Leader scans RQ
+0   Event, department and permission checked4
+05  Timestamp recorded; duplicate re ectedj
+0   Results appear in department report6
+isitor R submissions do not prove distinct physical visitors. Committee R validation does not provide biometric identity verification.V Q Q
+
+## Page 12
+R nventory: Re uest, Approval, Borrowing & ReturnsQ I q
+Department Leader approves re uests; asset ownership is recordedq
+Page 12
+UNCT ONAL T ESF I I I
+Step 01
+Scan or select equipment  Check QR item, ownership, quantity and availability—
+Step 02
+Submit borrowing re uest  Record borrower, event, item and e pected returnq — x
+Step 03
+epartment Leader decision  Approve or re ect borrowing requestD — j
+Step 04
+ssue e uipment  Only approved re uests proceed to e uipment handoverI q — q q
+Step 05
+Record return and condition  Update returned quantity, date, item condition and stock—
+Step 06
+Review transaction history  Monitor overdue, damaged or missing items—
+nventory owners: SDCL, SRC, M T Administration and event purchased reusable e uipment.I II - q
+
+## Page 13
+Technology Stack & Architecture
+Proposed Java and MyS L implementationQ
+Page 13
+TECHNOLOG  STACKY
+INTER ACEF HTML, CSS, JavaScript    Bootstrap•
+MOBILE Android companion    Java    R scanner• • Q
+APPLICATION Java    Spring Boot    REST AP• • I
+SECURITY Spring Security    Email verification    RBAC• •
+PERSISTENCE Spring Data JPA    Hibernate    MyS L• • Q
+QR  BUIL/ D ing or compatible library    MavenZX •
+Deployment on UniKL infrastructure is sub ect to hosting access and Java MyS L compatibility.j / Q
+
+## Page 14
+Software, Hardware & Languages
+Re uirements are proposed for development and testingq
+Page 14
+TECHNOLOG  STACKY
+SO TWAREF
+ Java JDK, DE & Maven• I
+ Spring Boot  Spring Security• /
+ Android Studio•
+ MyS L database• Q
+ Browser  R libraries• / Q
+HAR WARED
+ Development laptop•
+ Camera enabled Android • -
+phone
+ Optional browser webcam•
+ Printed on screen R labels• / - Q
+ Compatible UniKL server•
+LANGUAGES
+ Java (backend and Android)•
+ HTML (structure)•
+ CSS (style)•
+ JavaScript (web)•
+ S L (database)• Q
+
+## Page 15
+terative Software Development Life CycleI
+Design  prototype  test  refine→ → →
+Page 15
+METHODOLOGY
+01
+Requirements
+Analysis
+SRC  SDCL needs, /
+user roles, approvals 
+and source 
+documents.
+02
+System
+esignD
+Architecture, UML 
+diagrams, data 
+schema and 
+permissions.
+03
+Incremental
+evelopmentD
+mplement event, I
+tasks, R, inventory Q
+and mobile 
+increments.
+04
+Integration &
+Testing
+Connect web, 
+Android, AP s, I
+MyS L and role Q
+validation.
+05
+Evaluation &
+Refinement
+Test acceptance, 
+access, R, Q
+transaction flows and 
+usability.
+
+## Page 16
+Proposed P Work PlanFY
+P 1 milestone: 22 January 202     P 2 schedule to follow academic calendarFY 7 • FY
+Page 16
+GANTT CHART
+Nov 2026 ec 2026D Jan 2027 YP 2  AF · YP 2  BF · YP 2  CF ·
+Requirements & validation
+Chapter 1 3, UML, DB design–
+Event approval, users, committees
+R flows, inventory, AndroidQ
+Reporting & guide versioning
+ntegration, testing, evaluationI
+llustrative phased plan; P2 months are deliberately left relative until the university calendar is confirmed.I FY
+
+## Page 17
+ Use Cases6
+Each functional module has different authorized actors
+Page 17
+USE CASE D AGRAMSI
+01
+Event Proposal &
+Management
+02
+Committee & Tasks
+03
+Attendance &
+isitor Check-InV
+04
+Inventory &
+Borrowing
+05
+Reporting &
+Knowledge
+06
+Accounts &
+Permissions
+Actors: SDCL Administrator  SRC Program Director  High Committee  Department Leader  Committee Member  isitor· · · · · V
+
+## Page 18
+Event Management Use Case Page 18
+USE CASE D AGRAMSI
+E ENT PROPOSAL & MANAGEMENTV
+SRC Program
+irectorD
+S CLD
+Administrator
+Create draft proposal Submit  revise proposal/
+Review proposal Approve  revise  re ect/ / j
+Manage approved event iew approval historyV
+E ENTRA internal approval does not replace the official UniKL M T sign off process.V II -
+
+## Page 19
+Committee & Tasks Use Case Page 19
+USE CASE D AGRAMSI
+YNAMIC COMMITTEE & TASK MANAGEMENTD
+Program
+irectorD
+High
+Committee
+epartmentD
+Leader
+Committee
+Member
+Apply  customize template/ Assign High Committee
+Appoint department leaders Add departmental members
+Assign tasks and deadlines Update assigned task status
+Reusable template edits must not alter previous event specific committee structures.-
+
+## Page 20
+isitor & Committee R Use CaseV Q Page 20
+USE CASE D AGRAMSI
+ATTEN ANCE & ISITOR CHECK-IND V
+isitorV
+Committee
+Member
+Event
+Organizer
+epartmentD
+Leader
+Scan entrance QR Submit visitor check-in
+isplay personal committee QRD Record committee attendance
+alidate membership and scannerV Review check-in summaries
+isitor R is a shared event level check in; committee R is individual and event specific.V Q - - Q -
+
+## Page 21
+nventory & Borrowing Use CaseI Page 21
+USE CASE D AGRAMSI
+IN ENTORY & BORROWINGV
+Committee
+Member
+epartmentD
+Leader
+Event
+Organizer
+iew stock  scan asset QRV / Request equipment borrowing
+Approve  re ect request/ j Record equipment issue
+Record returns  condition/ Review history and ownership
+Department Leader approval is re uired; ownership is recorded as SDCL, SRC, M T Administration or event specific.q II -
+
+## Page 22
+Reporting & Knowledge Use Case Page 22
+USE CASE D AGRAMSI
+REPORTING & KNOWLE GE TRANS ERD F
+epartmentD
+Leader
+High
+Committee
+Event
+Organizer
+S CLD
+Administrator
+Read Module 02 task data Submit departmental report
+ocument lessons  suggestionsD / Review event report
+Propose new guide version Publish approved guidance
+Post event recommendations become reusable guidance only after review; historical guide versions remain available.-
+
+## Page 23
+Accounts & Permissions Use Case Page 23
+USE CASE D AGRAMSI
+USER ACCOUNTS & E ENT PERMISSIONSV
+UniKL Student
+Program
+irectorD
+S CLD
+Administrator
+Register  verify UniKL email/ Sign in  recover access/
+Manage SRC eligibility Assign event roles
+Set department permissions Activate  deactivate accounts/
+Email verification proves mailbo  ownership; system and event permissions are granted separately.x
+
+## Page 24
+Web vs Mobile Use Case Allocation-
+Responsibilities are split without duplicating all administrative functions
+Page 24
+USE CASE D AGRAMSI
+Web Application
+ SDCL internal proposal review•
+ Committee templates, roles and tasks•
+ Department guidance, reports and seating•
+ nventory catalogue and borrowing approval• I
+ isitor R landing  check in• V Q / -
+ Authorized browser scanner•
+Mobile Companion
+ Shared backend authentication•
+ Authorized committee attendance R scan• Q
+ Event department access validation• /
+ R e uipment lookup• Q q
+ Selected inventory transactions•
+ Borrowing approval restrictions• -
+Both clients connect to the same Java Spring Boot AP  and central MyS L database./ I Q
+
+## Page 25
+E pected Pro ect Deliverablesx j Page 25
+E PECTED OUTPUTX
+01  Centralized SRC event workspace Proposals, status, SDCL review, committee structure, deadlines and seating
+02  Controlled QR check-in records
+ndividual committee attendance and optional event visitor submission I -
+counts
+03  Traceable equipment history Owner, item R, leader approval, borrowing, return and conditionQ
+04  Knowledge transfer archive
+Department reports linked to Module 02 and reviewed SOP guide /
+versions
+05  Web  mobile companion+ ntegrated AP  access and permission controlled scanning workflowsI I -
+06  Evaluation evidence unctional, integration, access control, usability and R testsF - Q
+
+## Page 26
+Sustainable Development Goal
+Primary contribution is digital innovation; resource responsibility supports SDG 12
+Page 26
+SDG
+S G 09D
+NDUSTR , NNO AT ON AND I Y I V I
+N RASTRUCTUREI F
+E ENTRA introduces integrated digital V
+workflows for SRC event proposals, 
+committee operations, R records, Q
+e uipment and knowledge transfer.q
+S G 12D
+RESPONS BLE CONSUMPT ON AND I I
+PRODUCT ONI
+R based e uipment records support Q - q
+accountable borrowing, responsible reuse, 
+item condition monitoring and reduced -
+unnecessary replacement.
+
+## Page 27
+Conclusion
+Primary setting is SRC UniKL M T, under SDCL administrative oversightII
+Page 27
+CONCLUS ONI
+EVENTRA SUPPORTS SRC EVENT OPERATIONS, CONTROLLED QR CHECK-INS,
+APPROVAL-BASED INVENTORY MANAGEMENT AND KNOWLEDGE TRANSFER
+THROUGH A SHARED WEB PLATFORM AND MOBILE COMPANION.
+INTEGRATION
+One event record across modules, tasks, 
+attendance and e uipment.q
+TRACEABILITY
+Proposal decisions, event roles and transactions 
+are recorded.
+CONTINUITY
+Reviewed departmental lessons improve future 
+reusable guidance.
+EVALUATION
+unctional, permissions, R, web mobile and F Q -
+usability testing.
+
+## Page 28
+References 1 2/ Page 28
+RE ERENCESF
+01 – Amoanu, S., Nuakoh, B. W., & Asiedu, S. (2026). A session-bound attendance protocol with rotating QR codes and 
+uncertainty-aware geofencing. International Journal of Advanced Computer Science and Applications, 17(10).
+02 – Galan, N. (2023). Knowledge loss induced by organizational member turnover: A review of empirical literature, 
+synthesis and future research directions (Part II). The Learning Organization, 30(2), 137–161.
+03 – Kurniawan, Y. (2021). Room and laboratory equipment lending based on smartphone application using QR code 
+technology. Journal of Electrical, Electronics and Informatics, 5(2), 57–65.
+04 – Marzele, M. A. U., & Jalil, R. A. (2025). Web-based UTHM event management system. Applied Information Technology 
+and Computer Science, 6(1), 1782–1799.
+
+## Page 29
+References 2 2/ Page 29
+RE ERENCESF
+05 – Noranual, M. N. A. (2019). Students attendance system using QR code. Journal of Computing Technologies and 
+Creative Content, 4(1).
+06 – Saetang, N., Thaosombat, N., Polyong, C. P., & Boonchai, B. (2026). Occupational health and safety measurement 
+equipment management system integrated with QR code and LINE API communication. Journal of Applied Research on 
+Science and Technology.
+07 – Siew, E. S. K., Chong, . Y., Sze, S. N., & Hardi, R. (2024). Streamlining attendance management in education: A web-Z
+based system combining facial recognition and QR code technology. Journal of Advanced Research in Applied Sciences and 
+Engineering Technology, 33(2), 198–208.
+08 – Syed Mohd, S. M. A., & Sulaiman, N. L. (2025). ITC event management system. Applied Information Technology and 
+Computer Science, 6(1), 842–860.
+
+## Page 30
+P 1  E ENTRAFY - V Page 30
+THANK YOU!
+Presented by;
+Azfar A wad Bin Aiesa  52213125203j |
+urratu Aini Binti Mohd Nahar  5221312599Q ’ | 4
+Supervisor;
+Sir Mohammad Adib Baiha i Bin Ahamadq
+Assessor;
+Madam Hana Munira Muhd Mukhtar

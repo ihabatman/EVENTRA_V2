@@ -1,0 +1,82 @@
+# 02_TRD_Technical_Requirements_v1.0.0(1).docx
+
+TRD
+Technical Requirements Documentation
+An Integrated Web-Based System for Student Event Logistics, QR Inventory Management, and QR Code Attendance Tracking
+Draft 1.0 | 3 November 2026
+1. Purpose
+This document describes the proposed architecture, technology choices, technical constraints, security requirements, and integration approach. It is a feasibility-oriented baseline; deployment decisions must be checked against the actual UniKL hosting environment and supervisor expectations.
+2. Proposed Architecture
+A web-first, layered architecture is recommended. The browser interface communicates with a Java/Spring Boot application. The application applies business rules, authorization, QR validation, and transaction logic, then persists data in MySQL. A separate native mobile application is not part of the baseline; camera scanning is planned through a responsive browser interface if feasible.
+3. Technology Rationale
+Java/Spring Boot uses the user’s existing Java background and provides a structured backend for business logic and access control.
+MySQL aligns with the user’s database experience and suits relational event, committee, task, attendance, and inventory records.
+A web-first interface limits the learning burden of native mobile development and can support scanning on a phone browser when served securely.
+QR codes use a unique opaque token mapped to a registration or committee membership record; the token is validated server-side.
+The exact stack should be confirmed only after checking hosting capabilities, including Java runtime, MySQL connectivity, HTTPS, and deployment permissions.
+4. System Components
+Authentication and authorization component.
+Event and template management component.
+Committee/department and membership component.
+Department guide and checklist component.
+Task assignment and progress component.
+Participant registration and seating-section component.
+QR issuance and scan-validation component (separate participant and committee flows).
+Inventory catalogue, borrowing, and return component.
+Reporting, post-event review, and knowledge-transfer component.
+5. Technical Requirements
+6. Security and Privacy
+Store passwords using a modern adaptive password hashing algorithm through the framework; do not store plaintext passwords.
+Use CSRF protection for session-authenticated form actions.
+Validate and normalize all submitted data on the server.
+Apply event-level and department-level authorization checks to management and scanning endpoints.
+Use secure, random QR tokens; consider revocation/rotation for a lost or exposed QR.
+Avoid placing student IDs, names, phone numbers, or email addresses in QR content or application logs.
+Limit report and participant data visibility to roles that need it.
+Use HTTPS in deployed environments and keep secrets outside source control.
+7. Data and Integration Constraints
+No direct UniKL SIS integration is included.
+No physical NFC/RFID reader or card compatibility is assumed.
+The QR scanning workflow is online-first; offline cache/sync is excluded unless scope changes.
+The database should support referential integrity and transactional updates.
+Hosting may require a runnable Java artifact or a managed Java deployment; Docker is optional only if the server permits it.
+8. Testing and Verification
+9. Hosting Feasibility Gate
+Before committing to deployment, confirm whether the UniKL server supports the required Java runtime, Spring Boot application execution (JAR or container), MySQL database access, HTTPS, and the necessary ports/process permissions. If Java hosting is unavailable, the backend stack must be reconsidered with the supervisor rather than assuming the proposed deployment will work.
+
+## Table 1
+Layer | Proposed technology / responsibility
+Presentation | HTML, CSS, JavaScript, Bootstrap; server-rendered pages using Thymeleaf where suitable; responsive layouts.
+Application / backend | Java (version compatible with host; target Java 17+ if supported), Spring Boot, Spring MVC.
+Security | Spring Security; session-based authentication for web pages; role and event/department checks.
+Persistence | Spring Data JPA and Hibernate.
+Database | MySQL relational database; migrations recommended through Flyway or equivalent.
+QR generation | ZXing or another maintained Java QR library.
+Browser scanning | Browser camera APIs with a compatible JavaScript QR scanning library (candidate: html5-qrcode); use HTTPS in deployment.
+Build/dependencies | Maven.
+Testing | JUnit, Spring Boot Test/MockMvc, manual browser tests, and Postman or equivalent for API checks.
+Version control | Git with a remote repository and meaningful commits.
+
+## Table 2
+ID | Requirement
+TR-01 | The application shall be built as a Java web application using Spring Boot, subject to host compatibility.
+TR-02 | The system shall use a relational MySQL database with foreign keys and appropriate indexes.
+TR-03 | The application shall separate presentation, service/business logic, and persistence concerns.
+TR-04 | Authentication shall be handled by Spring Security or an equivalent supported mechanism.
+TR-05 | Authorization shall be enforced server-side, not only by hiding interface controls.
+TR-06 | QR payloads shall contain an opaque, non-guessable token and shall not expose names, student numbers, or other direct personal data.
+TR-07 | QR validation and attendance insertion shall occur in a transaction and enforce a unique attendance constraint for each relevant event/person/type.
+TR-08 | Camera scanning shall request browser permission and provide manual fallback or clear guidance if access is unavailable.
+TR-09 | Production camera access shall be served over HTTPS; local development may use localhost.
+TR-10 | Inventory borrow/return operations shall validate quantity and current status before committing.
+TR-11 | Database schema changes shall be versioned and repeatable.
+TR-12 | Errors shall be logged without exposing secrets or sensitive personal data to end users.
+
+## Table 3
+Test level | Focus
+Unit | Service-level rules: event-template copying, role checks, task statuses, QR token validation, duplicate checks, stock updates.
+Integration | Controller/service/database workflows for event creation, attendance, borrowing/returns, and report submission.
+Security/access | Unauthenticated access, cross-event access, department boundary checks, unauthorized scan attempts.
+Functional | Requirement-based scenarios and invalid-input handling.
+Usability | Representative users complete event setup, scan attendance, update tasks, and record returns.
+Deployment | Verify database connectivity, HTTPS/camera permissions, configuration, logs, and restart behavior.

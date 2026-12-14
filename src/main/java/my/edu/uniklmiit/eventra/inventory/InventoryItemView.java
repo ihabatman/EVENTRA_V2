@@ -1,0 +1,1 @@
+package my.edu.uniklmiit.eventra.inventory;public record InventoryItemView(String publicId,String ownerName,String itemName,int quantityAvailable,String qrReference,boolean active){static InventoryItemView from(InventoryItem i){return new InventoryItemView(i.getPublicId(),i.getOwnerName(),i.getItemName(),i.getQuantityAvailable(),i.getQrReference(),i.isActive());}}
