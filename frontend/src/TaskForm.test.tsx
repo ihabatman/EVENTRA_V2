@@ -1,0 +1,46 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { TaskForm } from './TaskForm'
+import type { Department } from './Roster'
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+
+it('creates and reopens a High priority task with two supporters', async () => {
+  const user = userEvent.setup()
+  const department: Department = { id: 1, name: 'Media', canManage: true, people: [
+    { role: 'LEADER', id: 8, email: 'lead@example.org' },
+    { role: 'MEMBER', id: 2, email: 'first@example.org' },
+    { role: 'MEMBER', id: 9, email: 'second@example.org' },
+  ] }
+  const path = '/events/1/departments/1/tasks'
+  let saved: Record<string, unknown> | undefined
+  const fetch = vi.fn(async (url: string, init: RequestInit) => {
+    if (url === '/api/csrf') return Response.json({ token: 'test' })
+    if (init.method === 'POST') {
+      saved = JSON.parse(String(init.body))
+      return Response.json(4, { status: 201 })
+    }
+    const task = { ...saved, id: 4, pic: 8 }
+    return Response.json(url.endsWith('/4') ? task : saved ? [task] : [])
+  })
+  vi.stubGlobal('fetch', fetch)
+  render(<TaskForm path={path} department={department} onDenied={vi.fn()} />)
+  await user.click(screen.getByRole('button', { name: /Tasks/ }))
+  await user.click(await screen.findByText('New task'))
+  await user.type(screen.getByLabelText('Task title'), 'Badges')
+  await user.type(screen.getByLabelText('Description'), 'Print badges')
+  await user.type(screen.getByLabelText('Deadline'), '2027-02-14')
+  await user.selectOptions(screen.getByLabelText('Priority'), 'High')
+  await user.selectOptions(screen.getByLabelText(/Person in charge/), '8')
+  await user.click(screen.getByLabelText('first@example.org'))
+  await user.click(screen.getByLabelText('second@example.org'))
+  await user.type(screen.getByLabelText(/Checklist/), 'Print{Enter}Sort')
+  await user.click(screen.getByText('Create task'))
+  await user.click(await screen.findByText('Badges'))
+  await screen.findByText('Print badges')
+  expect(fetch).toHaveBeenCalledWith('/api' + path + '/4', expect.anything())
+  expect(saved).toMatchObject({ pics: [8], supporters: [2, 9], priority: 'High', checklist: ['Print', 'Sort'] })
+  expect(screen.getByText('Sort')).toBeTruthy()
+  expect(screen.getByText(/second@example.org/)).toBeTruthy()
+})

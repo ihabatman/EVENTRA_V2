@@ -18,7 +18,10 @@ public class RosterService {
     private final EventAccess access;
     private final RosterRepository repository;
 
-    RosterService(EventAccess access, RosterRepository repository) {
+    private final TaskRepository tasks;
+
+    RosterService(EventAccess access, RosterRepository repository, TaskRepository tasks) {
+        this.tasks = tasks;
         this.access = access;
         this.repository = repository;
     }
@@ -85,6 +88,7 @@ public class RosterService {
 
     void remove(long actor, long event, long department, long account) {
         requireManager(actor, event, department);
+        tasks.revoke(actor, department, account);
         if (!repository.remove(event, department, account)) throw new ResponseStatusException(CONFLICT);
     }
 }

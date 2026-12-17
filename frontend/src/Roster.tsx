@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
+import { TaskForm } from './TaskForm'
 import './roster.css'
 
 type Person = { id: number, email: string, role: 'LEADER' | 'MEMBER' }
@@ -79,7 +80,7 @@ export function Roster({ eventId, onDenied }: Props) {
         Confirm removal
       </button>
       <button type="button" onClick={() => setConfirm('')}>Cancel</button>
-    </div> : <button type="button" className="remove" aria-label={'Remove ' + name}
+    </div> : <button type="button" className="remove" aria-label={(member ? 'Remove ' : 'Remove department ') + name}
       onClick={() => setConfirm(suffix)}>Remove{!member && ' department'}</button>
   }
 
@@ -112,6 +113,8 @@ export function Roster({ eventId, onDenied }: Props) {
             {data.canAppoint && !d.people.some(p => p.role === 'LEADER') &&
               <button className="appoint" value="leader">Appoint leader</button>}
           </form>}
+          {d.people.some(person => person.role === 'LEADER') &&
+            <TaskForm key={revision} path={path + '/' + d.id + '/tasks'} department={d} onDenied={onDenied} />}
         </article>)}
       </fieldset>}
   </section>

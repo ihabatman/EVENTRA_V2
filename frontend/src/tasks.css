@@ -1,0 +1,16 @@
+.roster .tasks { margin-top: 1.25rem }
+.tasks > button:first-child { margin-bottom: .75rem }
+.tasks h4 { font-size: 1.15rem; margin: .75rem 0 }
+.tasks form { max-width: 40rem }
+.tasks label, .tasks fieldset { max-width: 100%; margin-bottom: 1rem }
+.tasks legend { padding: 0; font-weight: 600 }
+.tasks .supporter { display: flex; align-items: center; gap: .6rem; cursor: pointer; margin: 0; font-weight: 400 }
+.supporter input { accent-color: var(--blue); width: 1.2rem; flex: none }
+.tasks .task-row {
+  display: flex; flex-wrap: wrap; text-align: left; align-items: baseline; gap: .25rem 1rem;
+  width: 100%; margin-bottom: .75rem; background: #f4f6f9; color: #344d69; font-weight: 400
+}
+.task-row b { color: var(--blue); flex: 1 1 12rem }
+.task-row:hover { border-color: var(--blue); background: #ebf3ff }
+.tasks [role=status]:not(:empty) { margin-bottom: .75rem }
+.tasks input, .tasks select { min-width: 0 }
