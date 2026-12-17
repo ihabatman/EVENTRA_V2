@@ -38,7 +38,7 @@ it('saves Hall 2 and reopens the original proposal link', async () => {
   expect(screen.getByRole('link', { name: /proposal/i }).getAttribute('href')).toBe('/api/events/1/proposal')
 })
 
-it('retains the request key when retrying a first event after timeout', async () => {
+it.each(['unchanged', 'changed'])('retains the key after timeout with %s details', async retry => {
   const uploads: FormDataEntryValue[] = []
   const keys: FormDataEntryValue[] = []
   vi.stubGlobal('fetch', async (path: string, init: RequestInit) => {
@@ -48,9 +48,11 @@ it('retains the request key when retrying a first event after timeout', async ()
       uploads.push((init.body as FormData).get('proposal')!)
       keys.push((init.body as FormData).get('key')!)
       if (keys.length === 1) throw new Error('timeout')
+      if ((init.body as FormData).get('venue') !== event.venue) return new Response(null, { status: 409 })
       return Response.json({ id: 1 })
     }
-    return Response.json(path === '/api/events' ? [] : event)
+    if (path === '/api/events') return Response.json(keys.length ? [event] : [])
+    return Response.json(event)
   })
   const user = userEvent.setup()
   render(<App />)
@@ -64,7 +66,14 @@ it('retains the request key when retrying a first event after timeout', async ()
   const save = screen.getByRole('button', { name: 'Create event' })
   fireEvent.submit(save.closest("form")!)
   await screen.findByRole('alert')
+  if (retry === 'changed') await user.type(screen.getByLabelText('Venue'), 'A')
   fireEvent.submit(save.closest("form")!)
+  if (retry === 'changed') {
+    await screen.findByText(/earlier submission was saved/)
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    await user.click(await screen.findByRole('button', { name: /Fair/ }))
+    await screen.findByText(/Hall 1$/)
+  }
   expect(await screen.findByRole('heading', { name: 'Fair' })).toBeTruthy()
   expect(uploads.map(file => (file as File).name)).toEqual(['fair.pdf', 'fair.pdf'])
   expect(keys[0]).toBeTruthy()

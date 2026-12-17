@@ -41,7 +41,7 @@ export function App() {
       if (signal.aborted) return
       setEvents(list)
       if (list.length) setCanCreate(list[0].canCreate)
-      else if (!id) {
+      else {
         const eligibility = await api<{ canCreate: boolean }>('/events/eligibility', { signal })
         if (signal.aborted) return
         setCanCreate(eligibility.canCreate)
@@ -141,7 +141,7 @@ export function App() {
           <label>Password<input type="password" autoComplete="current-password" name="password" required /></label>
           <button type="submit">Sign in</button>
         </form> : editing ?
-        <EventForm event={selected} onCancel={() => setEditing(false)}
+        <EventForm event={selected} onCancel={() => selected ? setEditing(false) : void refresh()}
           onSaved={id => selected ? void refresh() : go('/events/' + id)} /> : selected ?
         <>
           <button onClick={() => go('/')}>← My events</button>

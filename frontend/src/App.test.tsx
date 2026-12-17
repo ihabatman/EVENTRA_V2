@@ -30,6 +30,19 @@ it('signs in with an empty assignment list and returns to sign-in after logout',
   expect(await screen.findByLabelText('UniKL email')).toBeTruthy()
 })
 
+it('offers eligible users their first event after a forbidden deep link', async () => {
+  history.replaceState(null, '', '/events/42')
+  vi.stubGlobal('fetch', async (path: string) => {
+    if (path === '/api/events') return Response.json([])
+    if (path === '/api/events/eligibility') return Response.json({ canCreate: true })
+    return new Response(null, { status: 403 })
+  })
+  render(<App />)
+  await screen.findByRole('alert')
+  expect(location.pathname).toBe('/')
+  expect(screen.getByRole('button', { name: 'Create event' })).toBeTruthy()
+})
+
 it('opens the selected assigned event', async () => {
   const event = { id: 1, name: 'Design fair', venue: 'Hall 1', startDate: '2027-02-01' }
   vi.stubGlobal('fetch', async (path: string) =>
