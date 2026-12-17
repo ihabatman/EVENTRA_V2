@@ -1,0 +1,19 @@
+.roster { margin-block: 2rem }
+.roster h2 { margin-top: 0 }
+.roster fieldset, .roster ul { padding: 0; border: 0; margin: 0; min-width: 0 }
+.roster article { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line) }
+.roster-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem }
+.roster h3 { margin: 0 auto 0 0; font-size: 1.25rem }
+.roster form { margin-top: 1rem; align-items: end }
+.roster label { margin: 0; flex: 1 1 16rem; max-width: 26rem; min-width: 0 }
+.roster li { padding-block: .55rem; border-bottom: 1px solid #e5ebf2 }
+.roster li strong { width: 5rem; color: #465b73; font-size: .92rem }
+.roster span { margin-right: auto }
+.roster .remove { color: #922e24; background: white; border-color: var(--line) }
+.roster .remove:hover { background: #ffebe9 }
+.roster .appoint { color: var(--blue); background: white; border-color: var(--blue) }
+.roster .appoint:hover { background: #ebf3ff }
+@media (max-width: 38rem) {
+  .roster label { flex-basis: 100% }
+  .roster form button { width: 100% }
+}

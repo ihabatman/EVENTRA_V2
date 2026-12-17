@@ -59,6 +59,14 @@ abstract class Scenario {
         return session;
     }
 
+    int submit(String actor, String path, String body) throws Exception {
+        return status(post(path).session(signIn(actor)).with(csrf()).contentType("application/json").content(body));
+    }
+
+    int remove(String actor, String path) throws Exception {
+        return status(delete(path).session(signIn(actor)).with(csrf()));
+    }
+
     int open(MockHttpSession session, long event) throws Exception {
         var request = get("/api/events/" + event);
         if (!session.isInvalid()) request.session(session);

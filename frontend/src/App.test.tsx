@@ -46,7 +46,7 @@ it('offers eligible users their first event after a forbidden deep link', async 
 it('opens the selected assigned event', async () => {
   const event = { id: 1, name: 'Design fair', venue: 'Hall 1', startDate: '2027-02-01' }
   vi.stubGlobal('fetch', async (path: string) =>
-    Response.json(path === '/api/events/1' ? event : [event]))
+    Response.json(path.endsWith('/departments') ? { departments: [] } : path === '/api/events/1' ? event : [event]))
   render(<App />)
   await userEvent.click(await screen.findByRole('button', { name: /Design fair/ }))
   expect(await screen.findByRole('heading', { name: 'Design fair' })).toBeTruthy()

@@ -15,6 +15,7 @@ const event = { id: 1, role: 'DIRECTOR', name: 'Fair', startDate: '2027-02-15', 
 it('saves Hall 2 and reopens the original proposal link', async () => {
   let current = event
   vi.stubGlobal('fetch', async (path: string, init: RequestInit) => {
+    if (path.endsWith('/departments')) return Response.json({ departments: [] })
     if (path === '/api/csrf') return Response.json({ token: 'test' })
     if (init.method === 'PATCH') {
       current = { ...current, ...JSON.parse(String(init.body)) }
@@ -42,6 +43,7 @@ it.each(['unchanged', 'changed'])('retains the key after timeout with %s details
   const uploads: FormDataEntryValue[] = []
   const keys: FormDataEntryValue[] = []
   vi.stubGlobal('fetch', async (path: string, init: RequestInit) => {
+    if (path.endsWith('/departments')) return Response.json({ departments: [] })
     if (path === '/api/csrf') return Response.json({ token: 'test' })
     if (path === '/api/events/eligibility') return Response.json({ canCreate: true })
     if (init.method === 'POST') {

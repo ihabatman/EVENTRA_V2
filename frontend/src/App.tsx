@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 
+import { Roster } from './Roster'
 import { EventForm, type EventDetails } from './EventForm'
 
 type AssignedEvent = EventDetails & {
@@ -153,6 +154,7 @@ export function App() {
             {!selected.archived && <button onClick={() => setEditing(true)}>Edit details</button>}
             <a href={'/api/events/' + selected.id + '/proposal'} download>Download approved proposal (PDF)</a>
           </div>}
+          <Roster key={selected.id} eventId={selected.id} onDenied={() => void refresh()} />
         </> :
         <>
           <div className="event-actions">
