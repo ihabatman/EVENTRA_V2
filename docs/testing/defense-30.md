@@ -1,10 +1,10 @@
 # EVENTRA defense 30% evidence
 
-The revision 3.2 deck selects **12 of 40** IDs. This is planned scope. STP 1.69 supplies the scenarios. The rows below assess automated behavior only. They do not certify a live demonstration or acceptance by an assessor.
+This milestone selects **12 of 40** IDs from defense revision 3.2, slides 18–23. STP 1.69 supplies the scenarios. Academic sign-off remains separate.
 
-All rows use the 2026-12-18 Malaysia run of rebuild/defense-30 at 4f45bab plus the Task 5 changes in this commit, Windows, Java 21, isolated MySQL 8.4 with V5, MockMvc and Vitest with mocked HTTP. Maven test passed 26/26 with zero skipped. Vitest passed 16/16. Frontend lint and build passed. Fresh and repeated clean verification, npm ci, live sessions, restart, narrow layout and browser keyboard checks remain unverified in this run. File format and size boundaries remain ungraded. The provisional development limit is 5 MiB for synthetic PDFs.
+On 18 December 2026 in Malaysia, build 4f072ac passed Maven clean verify twice on Windows with Java 21 and MySQL 8.4. The first run applied V1–V5 on an empty schema. The second reused it. All 26 tests passed each time with zero skipped. A clean copy of the committed frontend passed npm ci offline, lint, 16 Vitest tests and the production build. File type and size boundaries remain ungraded. The provisional development limit is 5 MiB for synthetic PDFs.
 
-A is Campus Design Fair, B is Robotics Open Day, C is archived Graduate Showcase. New A denotes an isolated created event. Actors are synthetic aliases. Evidence names refer to methods in src/test/java/my/edu/uniklmiit/eventra and the corresponding local target/surefire-reports results. A UI filename means frontend/src/*.test.tsx. Pass means automated checks met the stated outcome. Partial marks an unverified step. A dash means no defect recorded.
+A is Campus Design Fair, B is Robotics Open Day, C is archived Graduate Showcase. New A denotes an isolated created event. Actors are synthetic aliases. Evidence names refer to methods in src/test/java/my/edu/uniklmiit/eventra and the corresponding local target/surefire-reports results. A UI filename means frontend/src/*.test.tsx. Pass means the listed checks met the stated outcome. A dash means no defect recorded.
 
 | STP case | Actor and event | Expected | Observed | Evidence | Defect |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ A is Campus Design Fair, B is Robotics Open Day, C is archived Graduate Showcase
 | TC-27.2 | director new A | Archive preserves proposal | Pass, identical bytes after archive | EventTest.privateDownload | — |
 | TC-27.3 | other, hicom, leader, student, admin, anonymous A | No unauthorized downloads | Pass, five empty 403s and anonymous 401 | EventTest.privateDownload | — |
 | TC-41.1 | director A | Hall 2 and retained proposal | Pass, venue persisted and bytes matched | EventTest.editActiveOnly | — |
-| TC-41.2 | director A | Change only dates and description | Partial, new dates and text persisted with Hall 2 and same file. Other events not compared after this edit | EventTest.editActiveOnly | — |
+| TC-41.2 | director, Campus Volunteer Day | Change only dates and description | Pass, original file and other director’s event list unchanged | EventTest.editActiveOnly and live edit | — |
 | TC-41.3 | director C, unassigned B | Reject archived or unrelated edits | Pass, 409 and 403 with no denied description saved | EventTest.editActiveOnly | — |
 | TC-08.1 | director A/B | Add Logistics to empty A only | Pass, empty UI fixture gained Logistics and SQL-backed reload showed it in A only | Roster UI, ProgressTest.departmentScope | — |
 | TC-08.2 | director A | Remove only vacant Media | Pass, Media gone and occupied removal blocked | RosterTest.vacantOnly | — |
@@ -34,7 +34,7 @@ A is Campus Design Fair, B is Robotics Open Day, C is archived Graduate Showcase
 | TC-09b.3 | student, other A | No unauthorized appointment | Pass, 403 and candidate lacked access | RosterTest.scopeDenied | — |
 | TC-09c.1 | director, hicom, candidate A | Committee and local leader add members | Pass, all three assigned within scope and local removal retained Media | RosterTest.leaderAppointment | — |
 | TC-09c.2 | director, student A/B | Removal preserves account and B | Pass, A denied after login, B available, account active | RosterTest.removeFromA | — |
-| TC-09c.3 | leader, director A/B | Block cross-scope changes and deactivation | Partial, cross-scope changes denied and B remained accessible. No account deactivation attempt tested | RosterTest.scopeDenied | — |
+| TC-09c.3 | leader, director A/B | Block cross-scope changes and deactivation | Pass, edits denied, deactivation unavailable, student could reopen B | RosterTest.scopeDenied and live account check | — |
 | TC-10a.1 | candidate, helper A | High priority with one PIC, two supporters and checklist | Pass, reloaded PIC, supporters, priority and both items alongside task detail checks | ProgressTest.departmentScope, TaskTest.priorities, TaskForm UI | — |
 | TC-10a.2 | leader, hicom A | Low and Medium allow no supporters | Pass, both persisted with empty assignments | TaskTest.priorities | — |
 | TC-10a.3 | director A/B | Reject missing, multiple and foreign PICs | Pass, 400 with unchanged count | TaskTest.oneLeaderOnly | — |
@@ -45,4 +45,12 @@ A is Campus Design Fair, B is Robotics Open Day, C is archived Graduate Showcase
 | TC-29.2 | director, hicom, candidate, leader, student, helper A | Event, department and assignment scopes | Pass, permitted readers saw history, outside leader and removed supporter denied | ProgressTest.departmentScope, orderedChanges, otherTask | — |
 | TC-29.3 | student, other A | No unrelated history | Pass, unrelated director and another task’s supporter received 403 | ProgressTest.otherTask, orderedChanges | — |
 
-**Automated coverage** is 34 passed and two partial across 36 cases. Ten IDs have three passing rows. UC-41 and UC-09c remain partial.
+## Live checks on 18 December 2026
+
+Automated tests covered 34 scenarios completely. The live checks completed the other two, giving 36 passing scenarios across the 12 selected use cases. No physical device test was performed.
+
+- In Chromium at 375 and 390 CSS pixels, keyboard sign-in showed visible focus. Signing out in one context left the other active. Browser history and replay of the ended session returned no event data.
+- The director created Campus Volunteer Day with a synthetic PDF, changed Hall 1 to Hall 2 and reloaded. The bytes matched the original. Another director received 403 and a signed-out request received 401. A lost response and changed retry for Engineering Expo produced one saved event after cancelling and refreshing.
+- For TC-41.2 the director edited only the dates and description of Campus Volunteer Day. The event JSON matched the previous object with exactly those fields replaced. The PDF and the other director’s event list including B matched their snapshots.
+- For TC-09c.3 the director sent PATCH requests to /api/accounts/2 and /api/accounts/2/deactivate with active set to false. Both returned 404 because account administration is outside this build. The student could still sign in and open B. Removing their Logistics membership separately denied direct access to Campus Volunteer Day while B remained accessible.
+- The director assigned Prepare registration kits to candidate with student and helper as supporters, then changed the deadline, priority and supporter list. Student changed status, commented and checked both items. Completion remained pending until candidate confirmed. After an API restart the director saw seven ordered entries with actors and timestamps. Helper could no longer see the task.
