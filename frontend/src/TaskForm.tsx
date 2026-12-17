@@ -19,6 +19,7 @@ export function TaskForm({ path, department, onDenied }: Props) {
   useEffect(() => () => request.current?.abort(), [])
   const leader = department.people.find(p => p.role === 'LEADER')
   const members = department.people.filter(p => p.role === 'MEMBER')
+  const staleRoster = task && (task.pic !== leader?.id || task.supporters.some(id => !members.some(m => m.id === id)))
   const name = (id: number) => department.people.find(p => p.id === id)?.email ?? '#' + id
 
   async function load(id?: number, success = '') {
@@ -108,7 +109,9 @@ export function TaskForm({ path, department, onDenied }: Props) {
         {task.checklist.length > 0 && <><strong>Checklist</strong>
           <ol>{task.checklist.map((item, index) => <li key={index}>{item}</li>)}</ol></>}
         <div className="roster-row">
-          {department.canManage && <button onClick={edit}>Edit task</button>}
+          {department.canManage && (staleRoster
+            ? <p role="alert">The roster has changed. Refresh the page before editing this task.</p>
+            : <button onClick={edit}>Edit task</button>)}
           <button className="appoint" onClick={() => void load()}>Back to tasks</button>
         </div>
       </>}

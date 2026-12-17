@@ -114,7 +114,8 @@ export function Roster({ eventId, onDenied }: Props) {
               <button className="appoint" value="leader">Appoint leader</button>}
           </form>}
           {d.people.some(person => person.role === 'LEADER') &&
-            <TaskForm key={revision} path={path + '/' + d.id + '/tasks'} department={d} onDenied={onDenied} />}
+            <TaskForm key={JSON.stringify([d.canManage, d.people])}
+              path={path + '/' + d.id + '/tasks'} department={d} onDenied={onDenied} />}
         </article>)}
       </fieldset>}
   </section>

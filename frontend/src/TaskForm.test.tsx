@@ -44,3 +44,27 @@ it('creates and reopens a High priority task with two supporters', async () => {
   expect(screen.getByText('Sort')).toBeTruthy()
   expect(screen.getByText(/second@example.org/)).toBeTruthy()
 })
+
+it('blocks editing when reopening a task with a newly assigned supporter missing from the roster', async () => {
+  const user = userEvent.setup()
+  const department: Department = { id: 1, name: 'Media', canManage: true, people: [
+    { role: 'LEADER', id: 8, email: 'lead@example.org' },
+    { role: 'MEMBER', id: 2, email: 'first@example.org' },
+  ] }
+  const task = { id: 4, title: 'Badges', description: 'Print badges', deadline: '2027-02-14',
+    priority: 'High', pic: 8, supporters: [2], checklist: [] }
+  const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(async url =>
+    Response.json(url.endsWith('/4') ? task : [task]))
+  vi.stubGlobal('fetch', fetch)
+  render(<TaskForm path="/events/1/departments/1/tasks" department={department} onDenied={vi.fn()} />)
+  await user.click(screen.getByText('Tasks'))
+  await user.click(await screen.findByText('Badges'))
+  await screen.findByText('Edit task')
+  await user.click(screen.getByText('Back to tasks'))
+  task.supporters.push(9)
+  await user.click(await screen.findByText('Badges'))
+  await screen.findByText('Print badges')
+  expect(screen.queryByText('Edit task')).toBeNull()
+  expect(screen.getByRole('alert').textContent).toMatch(/refresh/i)
+  expect(fetch.mock.calls.some(([, init]) => init.method === 'PATCH')).toBe(false)
+})

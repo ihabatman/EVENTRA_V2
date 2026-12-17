@@ -49,3 +49,26 @@ it('shows no mutation controls for read-only rosters', async () => {
   await screen.findByText('Media')
   expect(screen.queryByRole('button')).toBeNull()
 })
+
+it('keeps a task draft when another department is added', async () => {
+  const user = userEvent.setup()
+  const departments = [{ id: 1, name: 'Media', canManage: true,
+    people: [{ role: 'LEADER', id: 8, email: 'lead@example.org' }] }]
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+    if (url.endsWith('/csrf')) return Response.json({ token: 'test' })
+    if (url.endsWith('/tasks')) return Response.json([])
+    if (init.method === 'POST') {
+      departments.push({ id: 2, name: 'Logistics', canManage: true, people: [] })
+      return new Response(null, { status: 201 })
+    }
+    return Response.json({ canCreate: true, canAppoint: true, departments })
+  })
+  render(<Roster eventId={1} onDenied={vi.fn()} />)
+  await user.click(await screen.findByText('Tasks'))
+  await user.click(await screen.findByText('New task'))
+  await user.type(screen.getByLabelText('Task title'), 'Print badges')
+  await user.type(screen.getByLabelText('Department name'), 'Logistics')
+  await user.click(screen.getByText('Add department'))
+  await screen.findByText('Logistics')
+  expect(screen.getByDisplayValue('Print badges')).toBeTruthy()
+})
