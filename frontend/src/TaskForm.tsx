@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 import type { Department } from './Roster'
+import { TaskDetail } from './TaskDetail'
 import './tasks.css'
 
 type Summary = { id: number, title: string, deadline: string, priority: string }
-export type Task = Summary & { description: string, pic: number, supporters: number[], checklist: string[] }
+export type Task = Summary & { description: string, pic: number, supporters: number[], checklist: string[],
+  status: string, checked: number[], canUpdate: boolean, isPic: boolean }
 type Props = { path: string, department: Department, onDenied: () => void }
 
 export function TaskForm({ path, department, onDenied }: Props) {
@@ -106,8 +108,7 @@ export function TaskForm({ path, department, onDenied }: Props) {
         <p>{task.priority} priority &middot; Due {task.deadline}</p>
         <p>Person in charge (PIC) &middot; {name(task.pic)}</p>
         <p>Supporters &middot; {task.supporters.map(name).join(', ') || 'None'}</p>
-        {task.checklist.length > 0 && <><strong>Checklist</strong>
-          <ol>{task.checklist.map((item, index) => <li key={index}>{item}</li>)}</ol></>}
+        <TaskDetail task={task} setTask={setTask} path={path + '/' + task.id} onDenied={onDenied} />
         <div className="roster-row">
           {department.canManage && (staleRoster
             ? <p role="alert">The roster has changed. Refresh the page before editing this task.</p>

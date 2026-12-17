@@ -13,12 +13,13 @@ class TaskRepository {
 
     TaskRepository(JdbcClient db) { this.db = db; }
 
-    record Row(long id, String title, String description, LocalDate deadline, String priority, long pic) {}
+    record Row(long id, String title, String description, LocalDate deadline, String priority, long pic, String status, boolean archived) {}
 
     List<Row> visible(long actor, long event, long department, Long task) {
         return db.sql("""
-            select t.id,t.title,t.description,t.deadline,t.priority,t.pic
+            select t.id,t.title,t.description,t.deadline,t.priority,t.pic,t.status,e.archived
             from tasks t join departments d on d.id=t.department_id
+            join events e on e.id=d.event_id
             where d.event_id=:event and d.id=:department and (:task is null or t.id=:task)
             and exists (
                 select 1 from appointments a join accounts u on u.id=a.account_id and u.active
@@ -32,12 +33,16 @@ class TaskRepository {
                 .param("task",task).query(Row.class).list();
     }
 
-    TaskView view(Row row) {
+    TaskView view(Row row, long actor) {
         var helpers = db.sql("select account_id from task_supporters where task_id=? order by account_id")
             .param(row.id()).query(Long.class).list();
         var items = db.sql("select label from task_items where task_id=? order by item_order")
             .param(row.id()).query(String.class).list();
-        return new TaskView(row.id(),row.title(),row.description(),row.deadline(),row.priority(),row.pic(),helpers,items);
+        var checked = db.sql("select item_order from task_items where task_id=? and checked order by item_order")
+            .param(row.id()).query(Integer.class).list();
+        boolean editable = !row.archived() && (row.pic() == actor || helpers.contains(actor));
+        return new TaskView(row.id(),row.title(),row.description(),row.deadline(),row.priority(),row.pic(),helpers,items,
+            row.status(),checked,editable,row.pic() == actor);
     }
 
     boolean member(long department, long id) {

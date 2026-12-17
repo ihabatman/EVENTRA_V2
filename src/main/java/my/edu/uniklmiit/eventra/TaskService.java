@@ -20,7 +20,8 @@ public class TaskService {
     }
     record TaskSummary(long id, String title, LocalDate deadline, String priority) {}
     record TaskView(long id, String title, String description, LocalDate deadline, String priority,
-                    long pic, List<Long> supporters, List<String> checklist) {}
+                    long pic, List<Long> supporters, List<String> checklist, String status,
+                    List<Integer> checked, boolean canUpdate, boolean isPic) {}
 
     private final TaskRepository tasks;
     private final RosterService roster;
@@ -40,7 +41,7 @@ public class TaskService {
 
     @Transactional(readOnly = true)
     TaskView get(long actor, long event, long department, long task) {
-        return tasks.visible(actor,event,department,task).stream().findFirst().map(tasks::view)
+        return tasks.visible(actor,event,department,task).stream().findFirst().map(row -> tasks.view(row,actor))
             .orElseThrow(() -> new ResponseStatusException(FORBIDDEN));
     }
 
