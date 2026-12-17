@@ -25,7 +25,50 @@ class DemoData implements ApplicationRunner {
     @Transactional
     public void run(ApplicationArguments args) {
         if (password.isBlank()) throw new IllegalArgumentException("A demo password is required");
-        if (db.queryForObject("select count(*) from accounts", Long.class) != 0) return;
+        if (db.queryForObject("select count(*) from accounts", Long.class) == 0) seed();
+        byte[] pdf = """
+            %PDF-1.4
+            1 0 obj
+            << /Type /Catalog /Pages 2 0 R >>
+            endobj
+            2 0 obj
+            << /Type /Pages /Kids [3 0 R] /Count 1 >>
+            endobj
+            3 0 obj
+            << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+            endobj
+            4 0 obj
+            << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+            endobj
+            5 0 obj
+            << /Length 74 >>
+            stream
+            BT /F1 16 Tf 50 700 Td (Approved proposal - synthetic demonstration) Tj ET
+            endstream
+            endobj
+            xref
+            0 6
+            0000000000 65535 f\s
+            0000000009 00000 n\s
+            0000000058 00000 n\s
+            0000000115 00000 n\s
+            0000000241 00000 n\s
+            0000000311 00000 n\s
+            trailer
+            << /Size 6 /Root 1 0 R >>
+            startxref
+            435
+            %%EOF
+            """.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+        db.update("""
+            insert into proposals(event_id,director_id,request_key,digest,content)
+            select a.event_id,a.account_id,uuid(),unhex(sha2(?,256)),?
+            from appointments a left join proposals p on a.event_id=p.event_id
+            where a.role='DIRECTOR' and a.event_id in (1,2,3) and p.event_id is null
+            """, pdf, pdf);
+    }
+
+    private void seed() {
         String[] names = {"director", "student", "hicom", "other", "unassigned", "inactive",
                           "admin", "leader", "helper", "candidate"};
         for (int i = 0; i < names.length; i++) {

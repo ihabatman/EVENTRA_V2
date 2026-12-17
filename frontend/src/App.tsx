@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 
-type AssignedEvent = {
-  id: number
-  name: string
-  startDate: string
-  endDate: string
-  venue: string
+import { EventForm, type EventDetails } from './EventForm'
+
+type AssignedEvent = EventDetails & {
+  canCreate: boolean
   role: string
   archived: boolean
 }
@@ -20,6 +18,8 @@ export function App() {
   const [selected, setSelected] = useState<AssignedEvent>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(true)
+  const [editing, setEditing] = useState(false)
+  const [canCreate, setCanCreate] = useState(false)
 
   const pending = useRef<AbortController | null>(null)
   const signingOut = useRef(false)
@@ -31,6 +31,8 @@ export function App() {
     pending.current = controller
     const { signal } = controller
     setEvents(null)
+    setEditing(false)
+    setCanCreate(false)
     setBusy(true)
     setError('')
     setSelected(undefined)
@@ -38,6 +40,12 @@ export function App() {
       const list = await api<AssignedEvent[]>('/events', { signal })
       if (signal.aborted) return
       setEvents(list)
+      if (list.length) setCanCreate(list[0].canCreate)
+      else if (!id) {
+        const eligibility = await api<{ canCreate: boolean }>('/events/eligibility', { signal })
+        if (signal.aborted) return
+        setCanCreate(eligibility.canCreate)
+      }
       if (id) {
         const event = await api<AssignedEvent>('/events/' + id, { signal })
         if (!signal.aborted) setSelected(event)
@@ -132,17 +140,28 @@ export function App() {
           <label>UniKL email<input type="email" autoComplete="username" name="email" required /></label>
           <label>Password<input type="password" autoComplete="current-password" name="password" required /></label>
           <button type="submit">Sign in</button>
-        </form> : selected ?
+        </form> : editing ?
+        <EventForm event={selected} onCancel={() => setEditing(false)}
+          onSaved={id => selected ? void refresh() : go('/events/' + id)} /> : selected ?
         <>
           <button onClick={() => go('/')}>← My events</button>
           <h1>{selected.name}</h1>
           <p>{selected.startDate} – {selected.endDate} · {selected.venue}</p>
           {selected.archived && <p>Archived</p>}
+          {selected.description && <p>{selected.description}</p>}
+          {selected.role === 'DIRECTOR' && <div className="event-actions">
+            {!selected.archived && <button onClick={() => setEditing(true)}>Edit details</button>}
+            <a href={'/api/events/' + selected.id + '/proposal'} download>Download approved proposal (PDF)</a>
+          </div>}
         </> :
         <>
-          <h1>My events</h1>
+          <div className="event-actions">
+            <h1>My events</h1>
+            {canCreate && <button onClick={() => setEditing(true)}>Create event</button>}
+          </div>
           {!events.length && <section><h2>No events assigned</h2>
-            <p>Ask your event director to check your committee appointment.</p></section>}
+            <p>{canCreate ? 'Create your first event with an approved proposal.'
+              : 'Ask your event director to check your committee appointment.'}</p></section>}
           {events.map(item => <button className="event" key={item.id} onClick={() => go('/events/' + item.id)}>
             <span>{item.startDate}</span>
             <b>{item.name}</b>

@@ -57,6 +57,7 @@ it.each(['logout', 'expiry'])('ignores delayed event responses after %s', async 
   vi.stubGlobal('fetch', async (path: string) => {
     if (path === '/api/csrf') return Response.json({ token: 'test' })
     if (path === '/api/logout') return new Response(null, { status: 204 })
+    if (path === '/api/events/eligibility') return Response.json({ canCreate: false })
     if (++requests === 2) return delayed
     return Response.json([])
   })
