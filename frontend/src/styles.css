@@ -1,0 +1,64 @@
+:root {
+  font: 100%/1.55 "Segoe UI", system-ui, sans-serif;
+  color: #132842;
+  background: #f4f6f9;
+  --blue: #164d9f;
+  --line: #cbd5e2;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem max(5vw, (100vw - 68rem) / 2);
+  background: #112946;
+  color: white;
+  min-height: 5rem;
+}
+.brand { font-size: 1.35rem; letter-spacing: .08em; font-weight: 800 }
+.brand::before {
+  display: inline-block;
+  content: "";
+  width: .95em;
+  height: .8em;
+  border-block: .18em solid #ffc556;
+  background: linear-gradient(#ffc556, #ffc556) left center / 70% .18em no-repeat;
+  margin-right: .5em;
+  transform: skew(-12deg);
+}
+main { width: min(90%, 68rem); margin: clamp(1.5rem,5vw,4rem) auto; overflow-wrap: anywhere }
+h1, h2 { line-height: 1.2; letter-spacing: -.025em }
+h1 { font-size: clamp(1.9rem,4vw,2.4rem) }
+p { color: #465b73 }
+.login, section { background: white; border: 1px solid var(--line); border-radius: .7rem; padding: clamp(1.25rem,4vw,2.5rem) }
+.login { max-width: 28rem; margin: 10vh auto }
+.login h1 { margin: 0 }
+.login p { margin: .5rem 0 2rem }
+label { display: block; font-weight: 600; margin-bottom: 1.25rem }
+input, textarea, select, button { font: inherit; min-height: 2.8rem; border-radius: .35rem; padding: .65rem .9rem }
+input:not([type=checkbox],[type=radio]), textarea, select {
+  display: block; border: 1px solid #788ca4; margin-top: .35rem; width: 100%; font-weight: 400
+}
+button { cursor: pointer; font-weight: 600; border: 1px solid transparent; background: var(--blue); color: white }
+button:hover { background: #0b3679 }
+.login button { width: 100%; margin-top: .5rem }
+header button { background: transparent; border-color: #95adc8 }
+button:disabled { cursor: wait; opacity: .65 }
+:focus-visible { outline: 3px solid #0069ce; outline-offset: 3px }
+header :focus-visible { outline-color: #ffc556 }
+[role=alert] { color: #84211e; background: #ffebe9; padding: 1rem; border-left: .3rem solid }
+.event {
+  width: 100%; display: grid; align-items: center; grid-template-columns: 8rem 1fr auto auto;
+  text-align: left; gap: 1rem; padding: 1.3rem; margin: .7rem 0;
+  color: #344d69; background: white; border-color: var(--line); font-weight: 400
+}
+.event b { font-size: 1.15rem; color: #132842 }
+.event:hover { background: #ebf3ff; border-color: var(--blue) }
+.event span:last-child { color: var(--blue); font-size: 1.4rem }
+@media (max-width: 38rem) {
+  .event { grid-template-columns: 1fr auto; gap: .35rem }
+  .event b { grid-area: 1 / 1 / 2 / 3 }
+  .event span:last-child { display: none }
+  .login { margin-top: 4vh }
+}

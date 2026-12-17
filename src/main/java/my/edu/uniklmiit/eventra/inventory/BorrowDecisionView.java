@@ -1,1 +1,0 @@
-package my.edu.uniklmiit.eventra.inventory;import java.time.Instant;public record BorrowDecisionView(String publicId,BorrowDecision decision,String reason,Instant decidedAt){static BorrowDecisionView from(BorrowDecisionRecord d){return new BorrowDecisionView(d.getPublicId(),d.getDecision(),d.getReason(),d.getDecidedAt());}}

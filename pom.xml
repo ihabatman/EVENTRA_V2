@@ -15,7 +15,7 @@
     <artifactId>eventra</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>EVENTRA</name>
-    <description>Integrated web application for SRC event operations</description>
+    <description>EVENTRA event access and committee coordination</description>
 
     <properties>
         <java.version>21</java.version>
@@ -52,11 +52,6 @@
             <scope>runtime</scope>
         </dependency>
 
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <scope>test</scope>
-        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>

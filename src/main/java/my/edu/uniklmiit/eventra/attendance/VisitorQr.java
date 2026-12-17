@@ -1,7 +1,0 @@
-package my.edu.uniklmiit.eventra.attendance;
-import java.time.Instant;import java.util.UUID;import jakarta.persistence.*;import my.edu.uniklmiit.eventra.event.Event;import my.edu.uniklmiit.eventra.identity.Account;
-@Entity @Table(name="visitor_qr_instances") public class VisitorQr{
- @Id @GeneratedValue(strategy=GenerationType.IDENTITY)private Long id;@Column(name="public_id",nullable=false,unique=true,length=36)private String publicId;@ManyToOne(fetch=FetchType.LAZY,optional=false)@JoinColumn(name="event_id")private Event event;@Column(name="token_hash",nullable=false,unique=true,length=64)private String tokenHash;@Column(name="opens_at",nullable=false)private Instant opensAt;@Column(name="closes_at",nullable=false)private Instant closesAt;@Enumerated(EnumType.STRING)@Column(name="qr_status",nullable=false,length=20)private VisitorQrStatus status;@ManyToOne(fetch=FetchType.LAZY,optional=false)@JoinColumn(name="created_by")private Account createdBy;
- protected VisitorQr(){}public VisitorQr(Event e,String hash,Instant opens,Instant closes,Account actor){publicId=UUID.randomUUID().toString();event=e;tokenHash=hash;opensAt=opens;closesAt=closes;status=VisitorQrStatus.OPEN;createdBy=actor;}
- public Long getId(){return id;}public String getPublicId(){return publicId;}public Event getEvent(){return event;}public String getTokenHash(){return tokenHash;}public Instant getOpensAt(){return opensAt;}public Instant getClosesAt(){return closesAt;}public VisitorQrStatus getStatus(){return status;}
-}

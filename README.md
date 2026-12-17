@@ -1,79 +1,56 @@
-# EVENTRA — Integrated SRC Event Management Web Application
+# EVENTRA web demonstration
 
-EVENTRA Web Phase 1 is a React and Spring Boot application for managing SRC events at UniKL MIIT. It implements the current approved, web-first scope while preserving unresolved authority decisions as explicit boundaries.
+This branch uses Java 21, Spring Boot, MySQL 8.4 and React with Node 22.22+. Keep this local demonstration isolated from existing EVENTRA installations.
 
-## Implemented workflows
+## Prepare MySQL
 
-- Secure session login, CSRF protection, role-aware access, administrator account creation and forced temporary-password replacement
-- Program Director event drafts and event-scoped assignments
-- Proposal draft records, metadata-only attachments, immutable sequential revisions and duplicate-submission protection
-- Independent event committee departments, Department Leader/member appointments, accountable tasks, collaborators and status history
-- Shared anonymous visitor QR check-in with opaque tokens, time windows, revocation status, rate limiting and aggregate counts
-- Inventory catalogue, department borrowing requests and Department Leader approval/rejection
-- Task-backed department reports and immutable guide-change proposals
+Create two **empty** schemas named `eventra30_dev` and `eventra30_test`. Grant a dedicated local MySQL user access only to those schemas, including table creation and migration permissions. Flyway builds each schema on startup. Never point either connection at an existing project database.
 
-## Requirements
+Configure these environment variables in the terminal running Maven. Keep credentials outside the repository.
 
-- Java 21
-- Node.js 22.22 or later and npm
-- MySQL 8.4 (or a compatible MySQL 8 server)
+| Variable | Value |
+| --- | --- |
+| EVENTRA_DB_URL | `jdbc:mysql://127.0.0.1:3306/eventra30_dev` |
+| EVENTRA_TEST_DB_URL | `jdbc:mysql://127.0.0.1:3306/eventra30_test` |
+| EVENTRA_DB_USERNAME | Dedicated local MySQL user |
+| EVENTRA_DB_PASSWORD | Its password |
+| EVENTRA_DEMO_PASSWORD | A strong, synthetic password shared by the demo accounts |
 
-## Database and first administrator
+The demo and test profiles seed accounts only on first launch with an empty accounts table. Changing the environment later leaves the existing hashes intact. Keep the same synthetic password across restarts. Without either profile no accounts are seeded.
 
-Create an empty database and a database user with migration privileges. Configure these environment variables in PowerShell before starting the backend:
+## Run locally in PowerShell
 
-```powershell
-$env:EVENTRA_DB_URL = "jdbc:mysql://localhost:3306/eventra_db"
-$env:EVENTRA_DB_USERNAME = "eventra_app"
-$env:EVENTRA_DB_PASSWORD = "replace-with-database-password"
-$env:EVENTRA_BOOTSTRAP_EMAIL = "admin@example.test"
-$env:EVENTRA_BOOTSTRAP_PASSWORD = "replace-with-a-strong-temporary-password"
-$env:EVENTRA_BOOTSTRAP_DISPLAY_NAME = "Technical Administrator"
-```
-
-The bootstrap account is created only when the accounts table is empty. No password is stored in this repository. On first login, EVENTRA requires the administrator to replace the temporary password. Use Administration to create the Program Director and other operational accounts.
-
-Flyway applies migrations `V1` through `V8` automatically; Hibernate validates the resulting schema.
-
-## Run locally
-
-Backend, from the project root:
+In the repository root, start the API on port 8080.
 
 ```powershell
-.\mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"
 ```
 
-Frontend, in a second terminal:
+In a second terminal, install the locked client dependencies and start Vite.
 
 ```powershell
-Set-Location frontend
-npm install
-npm run dev
+npm --prefix frontend ci
+npm --prefix frontend run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/api` requests to the backend at `http://localhost:8080`.
+Open the local address Vite prints. Vite proxies `/api` to the API. Sign in with one of the names below followed by `@s.unikl.edu.my` and the configured demo password. Use separate browser profiles for separate sessions.
 
-## Verification
+| Account | Initial access |
+| --- | --- |
+| director | Campus Design Fair (A) and archived Graduate Showcase (C) |
+| student | A and Robotics Open Day (B) |
+| other | Director of B |
+| hicom, leader | HiCom and Registration leader for A, respectively |
+| unassigned, admin, helper, candidate | No event assignments |
+| inactive | Sign-in denied |
+
+## Verify
 
 ```powershell
 .\mvnw.cmd test
-Set-Location frontend
-npm test -- --run
-npm run lint
-npm run build
+npm --prefix frontend test -- --run
+npm --prefix frontend run lint
+npm --prefix frontend run build
 ```
 
-The latest recorded evidence is in [docs/testing/web-phase-1-evidence.md](docs/testing/web-phase-1-evidence.md).
-
-## Deliberately unavailable in this phase
-
-- Android companion features, including UC-13 and UC-21
-- Proposal review/approval transitions; prior Hi-Com flow still requires confirmation
-- Physical inventory release, return, custody and damage closure; Department Leader approval is the terminal recorded action
-- Guide publication/version activation; change proposals are captured but publication authority is unresolved
-- Final portfolio-governance and SRC-eligibility rules
-- Expanded event-day exception handling, offline synchronization, GPS, biometrics, AI planning and iOS
-
-These are not hidden flags or incomplete buttons: the corresponding mutation endpoints do not exist. The STP 60% checkpoint is not claimed by this build alone.
-
-
+The tests require the explicit test schema. The development server is intended for localhost only. Use HTTPS and secure cookies before deployment.

@@ -1,0 +1,134 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { api, ApiError } from './api'
+
+type AssignedEvent = {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  venue: string
+  role: string
+  archived: boolean
+}
+
+function eventId() {
+  return location.pathname.match(/^\/events\/(\d+)$/)?.[1]
+}
+
+export function App() {
+  const [events, setEvents] = useState<AssignedEvent[] | null>(null)
+  const [selected, setSelected] = useState<AssignedEvent>()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(true)
+
+  async function refresh(id = eventId()) {
+    setBusy(true)
+    setError('')
+    setSelected(undefined)
+    try {
+      setEvents(await api<AssignedEvent[]>('/events'))
+      if (id) setSelected(await api<AssignedEvent>('/events/' + id))
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 403) {
+        history.replaceState(null, '', '/')
+        setError('You no longer have access to this event.')
+      } else if (!(e instanceof ApiError && e.status === 401)) {
+        setError('Could not load your events. Reload the page to try again.')
+      }
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    function clear() {
+      setEvents(null)
+      setSelected(undefined)
+    }
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) void refresh()
+    }
+    function navigate() { void refresh() }
+    window.addEventListener('session-ended', clear)
+    window.addEventListener('pageshow', restore)
+    window.addEventListener('popstate', navigate)
+    navigate()
+    return () => {
+      window.removeEventListener('session-ended', clear)
+      window.removeEventListener('pageshow', restore)
+      window.removeEventListener('popstate', navigate)
+    }
+  }, [])
+
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    setBusy(true)
+    setError('')
+    try {
+      const body = new URLSearchParams({ email: String(form.get('email')).trim(), password: String(form.get('password')) })
+      await api('/login', { method: 'POST', body })
+      await refresh()
+    } catch (e) {
+      setError(e instanceof ApiError && e.status === 401
+        ? 'Check your UniKL email and password and try again.'
+        : 'Sign-in failed. Check your connection and try again.')
+      setBusy(false)
+    }
+  }
+
+  async function signOut() {
+    setBusy(true)
+    try {
+      await api('/logout', { method: 'POST' })
+      history.replaceState(null, '', '/')
+      setEvents(null)
+      setSelected(undefined)
+      setError('')
+    } catch {
+      setError('Could not confirm sign-out. Please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function go(path: string) {
+    history.pushState(null, '', path)
+    void refresh()
+  }
+
+  return <>
+    <header>
+      <strong className="brand">EVENTRA</strong>
+      {events && <button disabled={busy} onClick={signOut}>Sign out</button>}
+    </header>
+    <main>
+      {error && <p role="alert">{error}</p>}
+      {busy ? <p role="status">Loading…</p> : !events ?
+        <form className="login" onSubmit={signIn}>
+          <h1>Sign in</h1>
+          <p>Use your UniKL account to open your events.</p>
+          <label>UniKL email<input type="email" autoComplete="username" name="email" required /></label>
+          <label>Password<input type="password" autoComplete="current-password" name="password" required /></label>
+          <button type="submit">Sign in</button>
+        </form> : selected ?
+        <>
+          <button onClick={() => go('/')}>← My events</button>
+          <h1>{selected.name}</h1>
+          <p>{selected.startDate} – {selected.endDate} · {selected.venue}</p>
+          {selected.archived && <p>Archived</p>}
+        </> :
+        <>
+          <h1>My events</h1>
+          {!events.length && <section><h2>No events assigned</h2>
+            <p>Ask your event director to check your committee appointment.</p></section>}
+          {events.map(item => <button className="event" key={item.id} onClick={() => go('/events/' + item.id)}>
+            <span>{item.startDate}</span>
+            <b>{item.name}</b>
+            <span>{item.archived ? 'Archived' : item.role}</span>
+            <span aria-hidden>→</span>
+          </button>)}
+        </>}
+    </main>
+  </>
+}
