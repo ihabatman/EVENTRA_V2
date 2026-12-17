@@ -10,7 +10,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   const response = await fetch('/api' + path, { ...init, headers, cache: 'no-store' })
   if (!response.ok) {
-    if (response.status === 401) window.dispatchEvent(new Event('session-ended'))
+    if (response.status === 401 && !init.signal?.aborted) window.dispatchEvent(new Event('session-ended'))
     throw new ApiError(response.status)
   }
   return response.status === 204 ? undefined as T : response.json()

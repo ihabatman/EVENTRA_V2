@@ -52,8 +52,11 @@ class AccessTest extends Scenario {
     @Test @Transactional void revokedWhileSignedIn() throws Exception {
         var student = signIn("student");
         assertEquals(200, open(student, A));
+        assertEquals(200, open(student, B));
         assertEquals(1, db.update("delete from appointments where account_id = ? and event_id = ?", 2, A));
-        assertEquals(403, open(student, A));
+        var denied = mvc.perform(get("/api/events/" + A).session(student)).andReturn().getResponse();
+        assertEquals(403, denied.getStatus());
+        assertEquals(0, denied.getContentAsByteArray().length);
         assertEquals(200, open(student, B));
         var list = mvc.perform(get("/api/events").session(student)).andReturn().getResponse();
         var events = json.readTree(list.getContentAsString());

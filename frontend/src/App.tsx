@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 
 type AssignedEvent = {
@@ -21,14 +21,29 @@ export function App() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(true)
 
+  const pending = useRef<AbortController | null>(null)
+  const signingOut = useRef(false)
+
   async function refresh(id = eventId()) {
+    if (signingOut.current) return
+    pending.current?.abort()
+    const controller = new AbortController()
+    pending.current = controller
+    const { signal } = controller
+    setEvents(null)
     setBusy(true)
     setError('')
     setSelected(undefined)
     try {
-      setEvents(await api<AssignedEvent[]>('/events'))
-      if (id) setSelected(await api<AssignedEvent>('/events/' + id))
+      const list = await api<AssignedEvent[]>('/events', { signal })
+      if (signal.aborted) return
+      setEvents(list)
+      if (id) {
+        const event = await api<AssignedEvent>('/events/' + id, { signal })
+        if (!signal.aborted) setSelected(event)
+      }
     } catch (e) {
+      if (signal.aborted) return
       if (e instanceof ApiError && e.status === 403) {
         history.replaceState(null, '', '/')
         setError('You no longer have access to this event.')
@@ -36,12 +51,14 @@ export function App() {
         setError('Could not load your events. Reload the page to try again.')
       }
     } finally {
-      setBusy(false)
+      if (!signal.aborted) setBusy(false)
     }
   }
 
   useEffect(() => {
     function clear() {
+      pending.current?.abort()
+      setBusy(false)
       setEvents(null)
       setSelected(undefined)
     }
@@ -54,6 +71,7 @@ export function App() {
     window.addEventListener('popstate', navigate)
     navigate()
     return () => {
+      pending.current?.abort()
       window.removeEventListener('session-ended', clear)
       window.removeEventListener('pageshow', restore)
       window.removeEventListener('popstate', navigate)
@@ -78,6 +96,8 @@ export function App() {
   }
 
   async function signOut() {
+    signingOut.current = true
+    pending.current?.abort()
     setBusy(true)
     try {
       await api('/logout', { method: 'POST' })
@@ -88,6 +108,7 @@ export function App() {
     } catch {
       setError('Could not confirm sign-out. Please try again.')
     } finally {
+      signingOut.current = false
       setBusy(false)
     }
   }

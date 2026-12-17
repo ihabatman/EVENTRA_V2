@@ -55,7 +55,7 @@ abstract class Scenario {
         var session = new MockHttpSession();
         String original = session.getId();
         assertEquals(204, login(session, account + DOMAIN, password));
-        assertNotEquals(original, session.getId());
+        assertFalse(original.equals(session.getId()), "Session must rotate");
         return session;
     }
 
