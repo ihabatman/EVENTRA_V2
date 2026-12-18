@@ -154,6 +154,30 @@ class BorrowingTest extends Scenario {
         assertEquals(50,db.queryForObject("select total from equipment_types where id=701",Integer.class));
     }
 
+    @Test void revokedWhileWaitingForEvent() throws Exception {
+        long id = request(1,2,10);
+        String email = "src" + DOMAIN;
+        try (var pool = Executors.newSingleThreadExecutor();
+             var connection = db.getDataSource().getConnection();
+             var statement = connection.createStatement()) {
+            connection.setAutoCommit(false);
+            statement.executeQuery("select id from events where id=1 for update").close();
+            var queued = pool.submit(() -> decide(src,id,"APPROVED",""));
+            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+            while (db.queryForList("show full processlist").stream().noneMatch(row ->
+                    String.valueOf(row.get("Info")).startsWith("select archived from events where id="))) {
+                if (System.nanoTime() > deadline) fail("Decision never reached the locked event");
+                Thread.sleep(20);
+            }
+            assertEquals(1,db.update("update accounts set is_src=false where email=?",email));
+            connection.commit();
+            assertEquals(403,queued.get(5,TimeUnit.SECONDS));
+            assertEquals("PENDING",read(leader,"/"+id).get("status").asString());
+        } finally {
+            db.update("update accounts set is_src=true where email=?",email);
+        }
+    }
+
     @Test void concurrentEvents() throws Exception {
         long id = request(1,2,40);
         db.update("insert into appointments(event_id,account_id,department_id,role) values(2,9,2,'LEADER')");
