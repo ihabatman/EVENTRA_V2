@@ -39,3 +39,29 @@ it('retries a failed load and shows other reports read only', async () => {
   expect((await screen.findByRole('link')).getAttribute('href')).toBe('/api/events/2/reports/3/file')
   expect(screen.queryByText('Edit report')).toBeNull()
 })
+
+it('preserves another draft and its selected file when submitting a report', async () => {
+  const user = userEvent.setup()
+  const other = {...draft,name:'Overall'}
+  const overall = {...draft,name:'Overall',scope:0}
+  let saved = false
+  vi.stubGlobal('fetch', async (url:string, init:RequestInit) => {
+    if (url === '/api/csrf') return Response.json({token:'test'})
+    if (init.method === 'POST') saved = true
+    return Response.json(saved ? {drafts:[other],reports:[{...overall,id:9,author:'Alex'}]} :
+      {drafts:[overall,other],reports:[]})
+  })
+  render(<Reports eventId={1}/>)
+  await user.click(screen.getByText('Reports'))
+  await user.type((await screen.findAllByLabelText('Duties'))[1],'Still writing')
+  const file = new File(['draft'],'draft.pdf',{type:'application/pdf'})
+  await user.upload(screen.getAllByLabelText(/Attachment/)[1],file)
+  for (const name of ['Duties','Achievements','Challenges','Recommendations'])
+    await user.type(screen.getAllByLabelText(name)[0],'Done')
+  await user.click(screen.getAllByText('Submit report')[0])
+  await screen.findByText('By Alex')
+  expect(screen.getByDisplayValue('Still writing')).toBeTruthy()
+  expect((screen.getByLabelText(/Attachment/) as HTMLInputElement).files?.[0]).toBe(file)
+  expect(screen.getByText('Overall event report')).toBeTruthy()
+  expect(screen.getByText('Department report for Overall')).toBeTruthy()
+})

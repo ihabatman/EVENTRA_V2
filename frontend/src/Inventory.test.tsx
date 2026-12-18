@@ -51,3 +51,16 @@ it('retries and shows zero usable without management controls', async () => {
   expect(await screen.findByText('0 usable')).toBeTruthy()
   expect(screen.queryByText(/Add equipment|Edit/)).toBeNull()
 })
+
+it('sends the original version and offers reload on a stale edit', async () => {
+  vi.stubGlobal('fetch',async (url:string,init:RequestInit) => {
+    if (url === '/api/csrf') return Response.json({token:'test'})
+    if (init.method === 'PATCH')
+      return new Response(null,{status:(init.body as FormData).get('version') === '3' ? 409 : 400})
+    return Response.json({canManage:true,items:[{...chair,version:3}]})
+  })
+  render(<Inventory />)
+  await userEvent.click(await screen.findByText('Edit'))
+  await userEvent.click(screen.getByText('Save equipment'))
+  expect((await screen.findByRole('alert')).textContent).toMatch(/reload/i)
+})

@@ -27,6 +27,7 @@ export function Borrowing({eventId}: {eventId?:number}) {
     api<Page>(eventId ? '/requests?eventId=' + eventId : '/requests', {signal})
       .then(data => { if (!signal.aborted) setPage(data) })
       .catch(() => { if (!signal.aborted) setError('Could not load requests.') })
+      .finally(() => { if (!signal.aborted) setBusy(false) })
     return () => controller.abort()
   }, [open, revision, eventId])
 
@@ -34,16 +35,17 @@ export function Borrowing({eventId}: {eventId?:number}) {
     setMessage(text)
     setError('')
     setWarning(undefined)
-    setPage(undefined)
+    setBusy(true)
     setRevision(value => value + 1)
   }
 
-  async function save(path: string, body: object, id?: number) {
+  async function save(path: string, body: object, id?: number, submitted?: HTMLFormElement) {
     setBusy(true)
     setMessage('')
     setError('')
     try {
       await api(path, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) })
+      submitted?.reset()
       reload(id ? 'Decision saved.' : 'Request sent.')
     } catch (e) {
       const status = e instanceof ApiError ? e.status : 0
@@ -54,8 +56,7 @@ export function Borrowing({eventId}: {eventId?:number}) {
         setError('You no longer have permission for this action.')
       } else setError(status === 400 ? 'Check the dates, quantities and required fields.'
         : 'Could not confirm the change. Refresh requests before trying again.')
-    } finally {
-      setBusy(false)
+      if (status !== 409) setBusy(false)
     }
   }
 
@@ -69,7 +70,7 @@ export function Borrowing({eventId}: {eventId?:number}) {
     void save('/events/' + eventId + '/departments/' + form.get('department') + '/requests', {
       purpose: form.get('purpose'), remarks: form.get('remarks'),
       startDate: form.get('startDate'), endDate: form.get('endDate'), lines,
-    })
+    }, undefined, event.currentTarget)
   }
 
   function decide(event: FormEvent<HTMLFormElement>, id: number) {
@@ -85,11 +86,14 @@ export function Borrowing({eventId}: {eventId?:number}) {
 
   return <section className="borrowing" aria-label="Equipment borrowing">
     <h2><button aria-label="Borrowing requests" aria-expanded={open} disabled={busy} onClick={() => {
-      reload('')
+      setPage(undefined)
+      setError('')
+      setMessage('')
+      setWarning(undefined)
       setOpen(!open)
     }}>Borrowing requests</button></h2>
     {open && <>
-      <p role="status">{busy ? 'Saving…' : message}</p>
+      <p role="status">{busy ? 'Updating requests…' : message}</p>
       {error && <p role="alert">{error}</p>}
       {!page ? error ? <button onClick={() => reload('')}>Retry</button> : <p role="status">Loading requests…</p> :
         <fieldset disabled={busy}>

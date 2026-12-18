@@ -25,9 +25,14 @@ class InventoryRepository {
             """).param(actor).query(Access.class).optional().orElse(new Access(false,false));
     }
 
+    boolean lockActiveSrc(long actor) {
+        return db.sql("select id from accounts where id=? and active and is_src for share")
+            .param(actor).query(Long.class).optional().isPresent();
+    }
+
     List<Item> items() {
         return db.sql("""
-            select id,name,category,description,location,total,damaged,total-damaged as usable,code
+            select id,name,category,description,location,total,damaged,total-damaged as usable,code,version
             from equipment_types order by name,id
             """).query(Item.class).list();
     }
@@ -53,9 +58,14 @@ class InventoryRepository {
     void edit(long id, Input input, Photo photo) {
         int count = db.sql("""
             update equipment_types set name=?,category=?,description=?,location=?,total=?,damaged=?,
-              image=coalesce(?,image),media_type=coalesce(?,media_type) where id=?
+              image=coalesce(?,image),media_type=coalesce(?,media_type),version=version+1 where id=? and version=?
             """).params(input.name(), input.category(), input.description(), input.location(), input.total(),
-                input.damaged(), photo == null ? null : photo.image(), photo == null ? null : photo.mediaType(), id).update();
-        if (count == 0) throw new ResponseStatusException(NOT_FOUND);
+                input.damaged(), photo == null ? null : photo.image(), photo == null ? null : photo.mediaType(),
+                id, input.version()).update();
+        if (count == 0) {
+            boolean exists = db.sql("select id from equipment_types where id=?").param(id)
+                .query(Long.class).optional().isPresent();
+            throw new ResponseStatusException(exists ? CONFLICT : NOT_FOUND);
+        }
     }
 }

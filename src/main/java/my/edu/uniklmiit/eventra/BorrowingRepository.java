@@ -55,11 +55,6 @@ class BorrowingRepository {
             .optional().orElseThrow(() -> new ResponseStatusException(FORBIDDEN));
     }
 
-    boolean lockActiveSrc(long actor) {
-        return db.sql("select id from accounts where id=? and active and is_src for share")
-            .param(actor).query(Long.class).optional().isPresent();
-    }
-
     void insert(long actor, long event, long department, Input input) {
         var key = new GeneratedKeyHolder();
         db.sql("""

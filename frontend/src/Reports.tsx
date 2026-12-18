@@ -9,6 +9,10 @@ type Report = Draft & Record<typeof fields[number],string> & {
 }
 type Page = {drafts:Draft[], reports:Report[]}
 
+function title({scope,name}: Draft) {
+  return scope === 0 ? 'Overall event report' : 'Department report for ' + name
+}
+
 function Evidence({evidence}: Draft) {
   return <>
     <h4>Completed tasks</h4>
@@ -24,15 +28,14 @@ export function Reports({eventId}: {eventId:number}) {
   const [open,setOpen] = useState(false)
   const [page,setPage] = useState<Page>()
   const [revision,setRevision] = useState(0)
-  const [editing,setEditing] = useState<number>()
+  const [editing,setEditing] = useState<Report>()
   const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
   const [message,setMessage] = useState('')
 
   function reload() {
     setError('')
-    setPage(undefined)
-    setEditing(undefined)
+    setBusy(true)
     setRevision(n => n+1)
   }
 
@@ -43,6 +46,8 @@ export function Reports({eventId}: {eventId:number}) {
       if (!controller.signal.aborted) setPage(data)
     }).catch(() => {
       if (!controller.signal.aborted) setError('Could not load reports.')
+    }).finally(() => {
+      if (!controller.signal.aborted) setBusy(false)
     })
     return () => controller.abort()
   },[open,path,revision])
@@ -62,18 +67,20 @@ export function Reports({eventId}: {eventId:number}) {
     setError('')
     try {
       await api(path + (report ? '/' + report.id : ''),{method:report ? 'PATCH' : 'POST',body})
+      if (report) setEditing(undefined)
       setMessage(report ? 'Changes saved.' : 'Report submitted.')
       reload()
     } catch (err) {
       const status = err instanceof ApiError ? err.status : 0
-      setError(status === 409 || status === 403 ? 'The report or your access changed. Refresh reports.' :
+      setError(status === 409 || status === 403 ? 'The report or your access changed. Cancel any open edit and refresh reports.' :
         status === 400 || status === 413 ? 'Check the report fields and use a PDF up to 5 MiB.' :
           'Could not save the report. Try again.')
-    } finally { setBusy(false) }
+      setBusy(false)
+    }
   }
 
   function editor(draft:Draft, report?:Report) {
-    return <form aria-label={draft.name + ' report'} onSubmit={e => save(e,draft,report)}>
+    return <form aria-label={title(draft)} onSubmit={e => save(e,draft,report)}>
       {fields.map(field => <label key={field}>{field[0].toUpperCase()+field.slice(1)}
         <textarea required name={field} maxLength={4000} rows={3} defaultValue={report?.[field]}/>
       </label>)}
@@ -89,34 +96,36 @@ export function Reports({eventId}: {eventId:number}) {
 
   return <section className="reports" aria-label="Event reports">
     <h2><button aria-label="Reports" aria-expanded={open} disabled={busy} onClick={() => {
-      reload()
+      setPage(undefined)
+      setEditing(undefined)
+      setError('')
       setMessage('')
       setOpen(!open)
     }}>Reports</button></h2>
     {open && <>
-      <p role="status">{busy ? 'Saving report...' : message}</p>
+      <p role="status">{busy ? 'Updating reports...' : message}</p>
       {error && <p role="alert">{error}</p>}
       {!page ? error ? <button onClick={reload}>Retry</button> : <p role="status">Loading reports...</p> :
         <fieldset disabled={busy}>
           <button className="refresh" onClick={reload}>Refresh reports</button>
           {!page.reports.length && <p>No reports submitted yet.</p>}
           {page.reports.map(report => <article key={report.id}>
-            <h3>{report.name} report</h3>
+            <h3>{title(report)}</h3>
             <p>By {report.author}</p>
             <Evidence {...report}/>
             {report.attached && <div className="event-actions">
               <a download href={'/api'+path+'/'+report.id+'/file'}>Download attachment (PDF)</a>
             </div>}
-            {editing === report.id ? editor(report,report) : <>
+            {editing?.id === report.id && report.editable ? editor(editing,editing) : <>
               {fields.map(field => <div key={field}>
                 <h4>{field[0].toUpperCase()+field.slice(1)}</h4>
                 <p>{report[field]}</p>
               </div>)}
-              {report.editable && <button onClick={() => setEditing(report.id)}>Edit report</button>}
+              {report.editable && <button disabled={!!editing} onClick={() => setEditing(report)}>Edit report</button>}
             </>}
           </article>)}
           {page.drafts.map(draft => <article key={'draft-'+draft.scope}>
-            <h3>{draft.name} report</h3>
+            <h3>{title(draft)}</h3>
             <p>Submitting saves the current completed tasks and committee with this report.</p>
             <Evidence {...draft}/>
             {editor(draft)}

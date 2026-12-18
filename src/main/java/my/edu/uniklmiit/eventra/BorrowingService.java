@@ -89,8 +89,8 @@ public class BorrowingService {
         boolean archived = requests.lockEvent(requests.eventOf(requestId));
         var request = requests.lockRequest(requestId);
         // Access may have changed while queued. Hold the current authorization through commit.
-        if (actor == request.requester() || !requests.lockActiveSrc(actor))
-            throw new ResponseStatusException(FORBIDDEN);
+        if (actor == request.requester()) throw new ResponseStatusException(FORBIDDEN);
+        inventory.lockActiveSrc(actor);
         if (archived || !"PENDING".equals(request.status())) throw new ResponseStatusException(CONFLICT);
         boolean reject = "REJECTED".equals(input.outcome());
         boolean explained = input.explanation() != null && !input.explanation().isBlank();

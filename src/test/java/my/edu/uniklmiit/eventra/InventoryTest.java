@@ -24,10 +24,23 @@ class InventoryTest extends Scenario {
         return json.readTree(response.getContentAsString());
     }
 
+    private final String name = "Chair " + java.util.UUID.randomUUID();
+
+    JsonNode chair(JsonNode catalogue) {
+        for (var item : catalogue.get("items"))
+            if (name.equals(item.get("name").asString())) return item;
+        return fail("Created chair missing");
+    }
+
     int save(MockHttpSession actor, String suffix, String location, int damage, byte[] photo) throws Exception {
+        return save(actor, suffix, location, damage, photo, suffix.isEmpty() ? null : "0");
+    }
+
+    int save(MockHttpSession actor, String suffix, String location, int damage, byte[] photo, String version) throws Exception {
         var request = multipart(suffix.isEmpty() ? HttpMethod.POST : HttpMethod.PATCH, PATH + suffix);
+        if (version != null) request.param("version", version);
         if (photo != null) request.file(new MockMultipartFile("image", "chair.png", "image/png", photo));
-        return status(request.session(actor).with(csrf()).param("name", "Chair").param("category", "Furniture")
+        return status(request.session(actor).with(csrf()).param("name", name).param("category", "Furniture")
             .param("description", "Folding").param("location", location).param("total", "50")
             .param("damaged", String.valueOf(damage)));
     }
@@ -43,11 +56,11 @@ class InventoryTest extends Scenario {
         assertEquals(201, save(src, "", "Hall", 5, image.toByteArray()));
         var data = catalogue(src);
         assertTrue(data.get("canManage").asBoolean());
-        var chair = data.get("items").get(0);
+        var chair = chair(data);
         assertFalse(chair.get("code").asString().isBlank());
         String suffix = "/" + chair.get("id").asLong();
         assertEquals(204, save(src, suffix, "Store", 5, null));
-        var edited = catalogue(src).get("items").get(0);
+        var edited = chair(catalogue(src));
         assertEquals("Store", edited.get("location").asString());
         for (String field : new String[]{"name","category","description","total","damaged","code","id"})
             assertEquals(chair.get(field), edited.get(field));
@@ -61,17 +74,35 @@ class InventoryTest extends Scenario {
         for (var actor : new MockHttpSession[]{member, leader}) {
             var view = catalogue(actor);
             assertFalse(view.get("canManage").asBoolean());
-            assertEquals(45, view.get("items").get(0).get("usable").asInt());
-            assertEquals("Store", view.get("items").get(0).get("location").asString());
+            assertEquals(45, chair(view).get("usable").asInt());
+            assertEquals("Store", chair(view).get("location").asString());
             var response = mvc.perform(get(PATH + suffix + "/image").session(actor)).andReturn().getResponse();
             assertArrayEquals(image.toByteArray(), response.getContentAsByteArray());
         }
-        assertEquals(204, save(src, suffix, "Store", 50, null));
-        assertEquals(0, catalogue(member).get("items").get(0).get("usable").asInt());
+        assertEquals(204, save(src, suffix, "Store", 50, null, edited.get("version").asString()));
+        assertEquals(0, chair(catalogue(member)).get("usable").asInt());
         db.update("update events set archived=true where id=2");
         assertEquals(403, status(get(PATH).session(member)));
         db.update("update accounts set active=false where is_src");
         assertEquals(403, save(src, suffix, "Office", 0, null));
+    }
+
+    @Test void staleLocationEditCannotUndoDamage() throws Exception {
+        var first = signIn("src");
+        var second = signIn("src");
+        var image = new ByteArrayOutputStream();
+        ImageIO.write(new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB), "png", image);
+        assertEquals(201, save(first, "", "Hall", 0, image.toByteArray()));
+        var original = chair(catalogue(first));
+        var stale = chair(catalogue(second));
+        String suffix = "/" + original.get("id").asLong();
+        assertEquals(204, save(first, suffix, "Hall", 8, null, original.get("version").asString()));
+        assertEquals(409, save(second, suffix, "Store", 0, null, stale.get("version").asString()));
+        assertEquals(400, save(second, suffix, "Store", 0, null, null));
+        var current = chair(catalogue(second));
+        assertEquals(42, current.get("usable").asInt());
+        assertEquals("Hall", current.get("location").asString());
+        assertEquals(1, current.get("version").asLong());
     }
 
     @Test void unrelatedAccounts() throws Exception {

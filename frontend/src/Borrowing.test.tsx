@@ -54,3 +54,22 @@ it('warns before an override and shows the saved explanation', async () => {
   expect(await screen.findByText(/External hire/)).toBeTruthy()
   expect(screen.queryByText('Reject')).toBeNull()
 })
+
+it('keeps the other pending explanation when rejecting one request', async () => {
+  const user = userEvent.setup()
+  let saved = false
+  vi.stubGlobal('fetch',async (url:string) => {
+    if (url === '/api/csrf') return Response.json({token:'test'})
+    if (url === '/api/requests/6/decision') saved = true
+    return Response.json({departments:[],items:[],requests:[
+      saved ? {...pending,status:'REJECTED',canDecide:false} : pending, {...pending,id:7}]})
+  })
+  render(<Borrowing />)
+  await user.click(screen.getByText('Borrowing requests'))
+  const inputs = await screen.findAllByLabelText(/Explanation/)
+  await user.type(inputs[0],'Unavailable')
+  await user.type(inputs[1],'Keep this')
+  await user.click(screen.getAllByText('Reject')[0])
+  await screen.findByText('Rejected')
+  expect(screen.getByDisplayValue('Keep this')).toBeTruthy()
+})

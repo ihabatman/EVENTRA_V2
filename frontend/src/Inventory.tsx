@@ -14,6 +14,7 @@ export type Equipment = {
   damaged: number
   usable: number
   code: string
+  version: number
 }
 type Catalogue = { canManage: boolean, items: Equipment[] }
 
@@ -80,6 +81,7 @@ function EquipmentForm({ item, cancel, reload }: { item?: Equipment, cancel: () 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const body = new FormData(event.currentTarget)
+    if (item) body.set('version', String(item.version))
     const image = (event.currentTarget.elements.namedItem('image') as HTMLInputElement).files?.[0]
     if (image) {
       if (!image.size || image.size > 5 * 1024 * 1024) return setError('Choose an image up to 5 MiB.')
@@ -98,6 +100,7 @@ function EquipmentForm({ item, cancel, reload }: { item?: Equipment, cancel: () 
     } catch (e) {
       setSaving(false)
       setError(e instanceof ApiError && e.status === 403 ? 'Only SRC representatives can save equipment.'
+        : e instanceof ApiError && e.status === 409 ? 'This equipment changed. Cancel to reload the catalogue, then reapply your changes.'
         : e instanceof ApiError && e.status === 400 ? 'Check all fields and choose a valid PNG or JPEG up to 25 megapixels.'
         : 'Could not confirm the save. Check the catalogue before trying again.')
     }

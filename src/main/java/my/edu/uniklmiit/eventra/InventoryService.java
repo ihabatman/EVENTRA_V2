@@ -15,14 +15,18 @@ public class InventoryService {
     private final InventoryRepository inventory;
     InventoryService(InventoryRepository inventory) { this.inventory = inventory; }
 
-    record Input(String name, String category, String description, String location, Integer total, Integer damaged) {}
+    record Input(String name, String category, String description, String location, Integer total, Integer damaged, Long version) {}
     record Item(long id, String name, String category, String description, String location,
-                int total, int damaged, int usable, String code) {}
+                int total, int damaged, int usable, String code, long version) {}
     record Catalogue(boolean canManage, List<Item> items) {}
     record Photo(byte[] image, String mediaType) {}
 
     public void requireSrc(long actor) {
         if (!inventory.access(actor).manager()) throw new ResponseStatusException(FORBIDDEN);
+    }
+
+    void lockActiveSrc(long actor) {
+        if (!inventory.lockActiveSrc(actor)) throw new ResponseStatusException(FORBIDDEN);
     }
 
     public int usable(long typeId) { return inventory.usable(typeId); }
@@ -45,7 +49,8 @@ public class InventoryService {
 
     @Transactional
     public void save(long actor, Long id, Input input, MultipartFile image) {
-        requireSrc(actor);
+        lockActiveSrc(actor);
+        if (id != null && input.version() == null) throw new ResponseStatusException(BAD_REQUEST);
         if (invalid(input.name(),160) || invalid(input.category(),100) || invalid(input.description(),4000)
             || invalid(input.location(),200) || input.total() == null || input.damaged() == null
             || input.damaged() < 0 || input.damaged() > input.total()) throw new ResponseStatusException(BAD_REQUEST);
