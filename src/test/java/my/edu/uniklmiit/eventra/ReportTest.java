@@ -71,7 +71,7 @@ class ReportTest extends Scenario {
     }
 
     @Test void readersAndAuthorsAreScoped() throws Exception {
-        assertEquals(java.util.List.of("Overall","Registration","Media"),reportsService.missing(1));
+        assertEquals(java.util.List.of("Overall","Registration","Media"),reportsService.missing(1).stream().map(ReportRepository.Scope::name).toList());
         assertEquals(403,save(leader,701,"","Wrong",null));
         assertEquals(201,save(leader,1,"","Setup",pdf));
         assertEquals(201,save(helper,701,"","Film",null));

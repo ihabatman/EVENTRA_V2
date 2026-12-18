@@ -29,13 +29,13 @@ class ReportRepository {
             """).params(event,actor).query(Scope.class).list();
     }
 
-    List<String> missing(long event) {
+    List<Scope> missing(long event) {
         return db.sql("""
-            select s.name from (select 0 as id,'Overall' as name
+            select s.id,s.name from (select 0 as id,'Overall' as name
               union all select id,name from departments where event_id=?) s
             left join reports r on r.event_id=? and r.scope_id=s.id
             where r.id is null order by s.id
-            """).params(event,event).query(String.class).list();
+            """).params(event,event).query(Scope.class).list();
     }
 
     Evidence evidence(long event, long scope) {

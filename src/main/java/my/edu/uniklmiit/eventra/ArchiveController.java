@@ -12,10 +12,10 @@ class ArchiveController {
 
     ArchiveController(ArchiveService archive) { this.archive = archive; }
 
-    record Confirmation(List<String> acknowledgedMissing) {}
+    record Confirmation(List<Long> acknowledgedMissing) {}
 
     @GetMapping("/completion")
-    List<String> completion(Principal actor, @PathVariable long eventId) {
+    List<ReportRepository.Scope> completion(Principal actor, @PathVariable long eventId) {
         return archive.preview(Long.parseLong(actor.getName()), eventId);
     }
 

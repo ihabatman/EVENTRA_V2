@@ -180,7 +180,7 @@ export function App() {
             <Reports key={'reports-' + selected.id} eventId={selected.id} />}
           <Roster key={selected.id} eventId={selected.id} onDenied={() => void refresh()} />
           {!selected.archived && selected.role === 'DIRECTOR' &&
-            <Archive key={'archive-' + selected.id} eventId={selected.id} onCompleted={() => void refresh()} />}
+            <Archive key={'archive-' + selected.id} eventId={selected.id} onRefresh={() => void refresh()} />}
         </> :
         <>
           <div className="event-actions">

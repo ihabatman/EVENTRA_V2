@@ -26,7 +26,7 @@ public class ReportService {
         this.repository = repository;
     }
 
-    public List<String> missing(long eventId) { return repository.missing(eventId); }
+    public List<ReportRepository.Scope> missing(long eventId) { return repository.missing(eventId); }
 
     private EventAccess.AssignedEvent reader(long actor, long event) {
         var assigned = access.open(actor,event);

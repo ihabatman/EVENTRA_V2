@@ -27,7 +27,7 @@ public class ArchiveService {
     }
 
     @Transactional(readOnly=true)
-    List<String> preview(long actor, long eventId) {
+    List<ReportRepository.Scope> preview(long actor, long eventId) {
         var event = access.open(actor,eventId);
         if (!event.role().equals("DIRECTOR")) throw new ResponseStatusException(FORBIDDEN);
         var today = LocalDate.ofInstant(clock.instant(), ZoneId.of("Asia/Kuala_Lumpur"));
@@ -36,12 +36,12 @@ public class ArchiveService {
     }
 
     @Transactional
-    public void complete(long actor, long eventId, List<String> acknowledgedMissing) {
+    public void complete(long actor, long eventId, List<Long> acknowledgedMissing) {
         access.lock(eventId);
-        var missing = preview(actor,eventId);
+        var missing = preview(actor,eventId).stream().map(ReportRepository.Scope::id).sorted().toList();
         if (acknowledgedMissing == null || acknowledgedMissing.stream().anyMatch(java.util.Objects::isNull))
             throw new ResponseStatusException(BAD_REQUEST);
-        if (!missing.stream().sorted().toList().equals(acknowledgedMissing.stream().sorted().toList()))
+        if (!missing.equals(acknowledgedMissing.stream().sorted().toList()))
             throw new ResponseStatusException(CONFLICT);
         visitors.archive(eventId);
         if (!archive.markArchived(eventId)) throw new ResponseStatusException(CONFLICT);

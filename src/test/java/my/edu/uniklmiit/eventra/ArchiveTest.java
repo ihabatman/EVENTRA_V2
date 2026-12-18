@@ -20,7 +20,7 @@ class ArchiveTest extends Scenario {
     @MockitoBean Clock clock;
     @Autowired ReportService reports;
     static final String URL = "/api/events/1/";
-    static final String BOTH = "{\"acknowledgedMissing\":[\"Overall\",\"Registration\"]}";
+    static final String BOTH = "{\"acknowledgedMissing\":[0,1]}";
     static final String NONE = "{\"acknowledgedMissing\":[]}";
 
     @BeforeEach void finished() {
@@ -52,9 +52,9 @@ class ArchiveTest extends Scenario {
             db.update("insert into appointments(event_id,account_id,role) values(-707,1,'DIRECTOR')");
             var transaction = transactions.getTransaction(TransactionDefinition.withDefaults());
             try {
-                archive.complete(1,-707,java.util.List.of("Overall"));
+                archive.complete(1,-707,java.util.List.of(0L));
                 var late = pool.submit(() -> submit("director",url+"departments","{\"name\":\"Late\"}"));
-                var repeat = pool.submit(() -> submit("director",url+"complete","{\"acknowledgedMissing\":[\"Overall\"]}"));
+                var repeat = pool.submit(() -> submit("director",url+"complete","{\"acknowledgedMissing\":[0]}"));
                 long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
                 while (db.queryForList("show full processlist").stream().filter(row ->
                         String.valueOf(row.get("Info")).startsWith("select id from events where id=-707")).count() < 2) {
@@ -75,10 +75,19 @@ class ArchiveTest extends Scenario {
         }
     }
 
-    @Test void archiveOnce() throws Exception {
-        preview("[\"Overall\",\"Registration\"]");
+    @Test void replacedMissingScopeWithSameName() throws Exception {
         report(8,1);
-        preview("[\"Overall\"]");
+        preview("[{\"id\":0,\"name\":\"Overall\"}]");
+        assertEquals(201,submit("director",URL+"departments","{\"name\":\"Overall\"}"));
+        report(1,0);
+        assertEquals(409,submit("director",URL+"complete","{\"acknowledgedMissing\":[0]}"));
+        assertFalse(db.queryForObject("select archived from events where id=1",Boolean.class));
+    }
+
+    @Test void archiveOnce() throws Exception {
+        preview("[{\"id\":0,\"name\":\"Overall\"},{\"id\":1,\"name\":\"Registration\"}]");
+        report(8,1);
+        preview("[{\"id\":0,\"name\":\"Overall\"}]");
         assertEquals(409,submit("director",URL+"complete",BOTH));
         report(1,0);
         preview("[]");
@@ -110,8 +119,8 @@ class ArchiveTest extends Scenario {
             assertEquals(403,submit(actor,URL+"complete",BOTH));
         }
         report(1,0);
-        preview("[\"Registration\"]");
+        preview("[{\"id\":1,\"name\":\"Registration\"}]");
         assertEquals(409,submit("director",URL+"complete",NONE));
-        assertEquals(204,submit("director",URL+"complete","{\"acknowledgedMissing\":[\"Registration\"]}"));
+        assertEquals(204,submit("director",URL+"complete","{\"acknowledgedMissing\":[1]}"));
     }
 }
