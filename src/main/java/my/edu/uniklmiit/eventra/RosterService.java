@@ -62,6 +62,7 @@ public class RosterService {
     }
 
     void create(long actor, long event, NewDepartment body) {
+        access.lock(event);
         if (!editableRole(actor, event).equals("DIRECTOR")) throw new ResponseStatusException(FORBIDDEN);
         String name = body.name() == null ? "" : body.name().strip();
         if (name.isEmpty() || name.length() > 100) throw new ResponseStatusException(BAD_REQUEST);

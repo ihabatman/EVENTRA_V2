@@ -99,8 +99,9 @@ public class EventService {
 
     @Transactional
     public void edit(long actorId, long eventId, EventInput input) {
+        access.lock(eventId);
         if (!access.isDirector(actorId, eventId)) throw new ResponseStatusException(FORBIDDEN);
-        if (events.archivedForUpdate(eventId)) throw new ResponseStatusException(CONFLICT);
+        if (access.open(actorId,eventId).archived()) throw new ResponseStatusException(CONFLICT);
         input.validate();
         events.edit(eventId, input);
     }

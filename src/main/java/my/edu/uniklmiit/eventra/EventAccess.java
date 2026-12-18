@@ -21,6 +21,12 @@ public class EventAccess {
         where u.active and u.id=:user and a.event_id=:event
         """;
 
+    // Acquire before department/task locks and before the first consistent read.
+    void lock(long event) {
+        db.sql("select id from events where id=? for update").param(event)
+            .query(Long.class).optional().orElseThrow(EventAccess::forbidden);
+    }
+
     public void requireAssigned(long userId, long eventId) {
         if (!db.sql("select exists(select 1 " + SCOPE + ")").param("user", userId)
             .param("event", eventId).query(Boolean.class).single()) throw forbidden();

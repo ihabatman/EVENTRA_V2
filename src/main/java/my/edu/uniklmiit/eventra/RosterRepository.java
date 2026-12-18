@@ -10,7 +10,12 @@ import my.edu.uniklmiit.eventra.RosterService.Person;
 class RosterRepository {
     private final JdbcClient db;
 
-    RosterRepository(JdbcClient db) { this.db = db; }
+    private final EventAccess access;
+
+    RosterRepository(JdbcClient db, EventAccess access) {
+        this.db = db;
+        this.access = access;
+    }
 
     record Department(long id, String name, boolean localLeader) {}
 
@@ -30,6 +35,7 @@ class RosterRepository {
     }
 
     boolean lock(long event, long department) {
+        access.lock(event);
         return db.sql("select id from departments where event_id=? and id=? for update")
             .params(event, department).query(Long.class).optional().isPresent();
     }

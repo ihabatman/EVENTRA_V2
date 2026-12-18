@@ -42,10 +42,6 @@ class EventRepository {
         return db.sql("select content from proposals where event_id=?").param(id).query(byte[].class).single();
     }
 
-    boolean archivedForUpdate(long id) {
-        return db.sql("select archived from events where id=? for update").param(id).query(Boolean.class).single();
-    }
-
     void edit(long id, EventInput input) {
         db.sql("update events set name=?,start_date=?,end_date=?,venue=?,description=? where id=?")
             .params(input.name(), input.startDate(), input.endDate(), input.venue(), input.description(), id).update();

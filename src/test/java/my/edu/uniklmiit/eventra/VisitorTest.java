@@ -4,7 +4,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @Transactional
 class VisitorTest extends Scenario {
     @MockitoBean Clock clock;
-    @Autowired VisitorService visitors;
+
     final MockHttpSession browser = new MockHttpSession();
     static final String WINDOW = "/api/events/1/visitor-window";
     static final String TOTALS = "/api/events/1/visitor-totals";
@@ -73,7 +73,11 @@ class VisitorTest extends Scenario {
                 """), data.get("daily"));
             if (actor.equals("leader")) assertFalse(data.toString().contains(a));
         }
-        visitors.archive(A);
+        var before = totals("director").get("daily");
+        when(clock.instant()).thenReturn(Instant.parse("2027-02-16T16:00:00Z"));
+        assertEquals(204, submit("director", "/api/events/1/complete", ArchiveTest.BOTH));
+        assertEquals(before, totals("director").get("daily"));
+        when(clock.instant()).thenReturn(Instant.parse("2027-02-15T16:00:00Z"));
         assertEquals(404, visit("confirm", a));
         assertEquals(6, totals("director").get("total").asInt());
         assertEquals(0, db.queryForObject("select count(*) from visitor_submissions where event_id=1", Integer.class));

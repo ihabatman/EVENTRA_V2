@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 
+import { Archive } from './Archive'
 import { VisitorPanel } from './VisitorPanel'
 import { Inventory } from './Inventory'
 import { Borrowing } from './Borrowing'
@@ -132,6 +133,9 @@ export function App() {
     }
   }
 
+  const past = location.search === '?past'
+  const visible = events?.filter(item => Boolean(item.archived) === past) ?? []
+
   function go(path: string) {
     history.pushState(null, '', path)
     void refresh()
@@ -160,6 +164,7 @@ export function App() {
           onSaved={id => selected ? void refresh() : go('/events/' + id)} /> : selected ?
         <>
           <button onClick={() => go('/')}>← My events</button>
+          {selected.archived && <button onClick={() => go('/?past')}>Past events</button>}
           <h1>{selected.name}</h1>
           <p>{selected.startDate} – {selected.endDate} · {selected.venue}</p>
           {selected.archived && <p>Archived</p>}
@@ -174,17 +179,22 @@ export function App() {
           {['DIRECTOR','HICOM','LEADER'].includes(selected.role) &&
             <Reports key={'reports-' + selected.id} eventId={selected.id} />}
           <Roster key={selected.id} eventId={selected.id} onDenied={() => void refresh()} />
+          {!selected.archived && selected.role === 'DIRECTOR' &&
+            <Archive key={'archive-' + selected.id} eventId={selected.id} onCompleted={() => void refresh()} />}
         </> :
         <>
           <div className="event-actions">
-            <h1>My events</h1>
-            {canInventory && <button onClick={() => go('/inventory')}>Equipment</button>}
-            {canCreate && <button onClick={() => setEditing(true)}>Create event</button>}
+            <h1>{past ? 'Past events' : 'My events'}</h1>
+            <button onClick={() => go(past ? '/' : '/?past')}>{past ? 'My events' : 'Past events'}</button>
+            {!past && canInventory && <button onClick={() => go('/inventory')}>Equipment</button>}
+            {!past && canCreate && <button onClick={() => setEditing(true)}>Create event</button>}
           </div>
-          {!events.length && !canInventory && <section><h2>No events assigned</h2>
+          {past && !visible.length && <p>No past events assigned.</p>}
+          {!past && events.length > 0 && !visible.length && <p>No active events assigned.</p>}
+          {!past && !events.length && !canInventory && <section><h2>No events assigned</h2>
             <p>{canCreate ? 'Create your first event with an approved proposal.'
               : 'Ask your event director to check your committee appointment.'}</p></section>}
-          {events.map(item => <button className="event" key={item.id} onClick={() => go('/events/' + item.id)}>
+          {visible.map(item => <button className="event" key={item.id} onClick={() => go('/events/' + item.id)}>
             <span>{item.startDate}</span>
             <b>{item.name}</b>
             <span>{item.archived ? 'Archived' : item.role}</span>
