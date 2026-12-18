@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 import { QrCode } from './QrCode'
+import { Borrowing } from './Borrowing'
 import './inventory.css'
 
 export type Equipment = {
@@ -47,6 +48,7 @@ export function Inventory() {
       {data?.canManage && editing === undefined &&
         <button onClick={() => setEditing(0)}>Add equipment</button>}
     </div>
+    {data?.canManage && editing === undefined && <Borrowing />}
     {error ? <><p role="alert">{error}</p><button onClick={reload}>Retry</button></>
       : !data ? <p role="status">Loading equipment...</p>
       : editing !== undefined && data.canManage ?

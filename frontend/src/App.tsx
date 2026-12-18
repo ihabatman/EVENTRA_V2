@@ -3,6 +3,7 @@ import { api, ApiError } from './api'
 
 import { VisitorPanel } from './VisitorPanel'
 import { Inventory } from './Inventory'
+import { Borrowing } from './Borrowing'
 import { Roster } from './Roster'
 import { EventForm, type EventDetails } from './EventForm'
 
@@ -167,6 +168,8 @@ export function App() {
             <a href={'/api/events/' + selected.id + '/proposal'} download>Download approved proposal (PDF)</a>
           </div>}
           <VisitorPanel key={'visitors-' + selected.id} eventId={selected.id} role={selected.role} archived={selected.archived} />
+          {['DIRECTOR','HICOM','LEADER'].includes(selected.role) &&
+            <Borrowing key={'loans-' + selected.id} eventId={selected.id} />}
           <Roster key={selected.id} eventId={selected.id} onDenied={() => void refresh()} />
         </> :
         <>

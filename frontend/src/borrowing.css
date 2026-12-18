@@ -1,0 +1,16 @@
+.borrowing { margin-block: 1rem; padding-block: 1rem }
+.borrowing h2 { font-size: 1.125rem; margin: 0 }
+.borrowing h2 button, .borrowing .refresh {
+  background: white;
+  color: var(--blue);
+  padding-inline: .25rem;
+  text-decoration: underline;
+  text-underline-offset: .25em
+}
+.borrowing h2 button::after { content: ' +'; }
+.borrowing h2 button[aria-expanded=true]::after { content: ' −'; }
+.borrowing h2 button:hover, .borrowing .refresh:hover { background: #ebf3ff }
+.borrowing fieldset { margin: 0; padding: 0; border: none; min-width: 0 }
+.borrowing form { max-width: 42rem; margin-block: 1rem }
+.borrowing article { margin-top: 1.25rem; border-top: 1px solid var(--line) }
+.borrowing label { min-width: 0 }
