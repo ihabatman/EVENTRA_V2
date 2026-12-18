@@ -66,7 +66,7 @@ public class EventService {
         return events.insert(directorId, key, input, digest, content);
     }
 
-    private static byte[] readPdf(MultipartFile proposal) {
+    static byte[] readPdf(MultipartFile proposal) {
         if (proposal.getSize() > 5 * 1024 * 1024) throw new ResponseStatusException(BAD_REQUEST);
         try {
             byte[] bytes = proposal.getBytes();

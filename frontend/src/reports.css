@@ -1,0 +1,18 @@
+.reports { margin-block: 1rem; padding-block: 1rem }
+.reports h2 { font-size: 1.125rem; margin: 0 }
+.reports h2 button, .reports .refresh {
+  background: white;
+  color: var(--blue);
+  padding-inline: .25rem;
+  text-decoration: underline;
+  text-underline-offset: .25em
+}
+.reports h2 button::after { content: ' +' }
+.reports h2 button[aria-expanded=true]::after { content: ' \2212' }
+.reports h2 button:hover, .reports .refresh:hover { background: #ebf3ff }
+.reports fieldset { margin: 0; padding: 0; border: none; min-width: 0 }
+.reports form { max-width: 42rem; margin-block: 1rem }
+.reports article { margin-top: 1.25rem; border-top: 1px solid var(--line) }
+.reports h4 { margin: 1rem 0 .25rem }
+.reports article p, .reports ul { margin-top: 0; white-space: pre-wrap }
+.reports input { min-width: 0 }
