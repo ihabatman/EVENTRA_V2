@@ -61,9 +61,11 @@ The [acceptance checklist](../superpowers/plans/2026-12-18-eventra-defense-60.md
 
 ## Execution record
 
-On 18 December 2026, an empty MySQL 8.4 instance applied migrations V1–V9 and passed all 43 backend tests at `896151b`. Build `bf79558` added the report-name collision regression and passed all 44 backend tests without skips on the upgraded schema. A clean install from the locked frontend dependencies passed lint, 30 tests and the production build.
+On 18 December 2026, build `6721eec` passed all 45 backend tests twice without skips. One MySQL 8.4 instance applied V1–V10 from empty and another upgraded V9 to V10. A clean frontend install from the lockfile passed lint, all 33 tests and the production build. The frontend tests include preserving a second report draft and its selected file, and a second decision explanation.
 
 The [baseline record](defense-30.md) covers the original 36 scenarios. The full regression run included the baseline test classes. In Chromium, TC-41.2 changed only dates and description, retained the PDF and left the other director's list unchanged. For TC-09c.3 the two deactivation requests still returned 404 and the student opened B. Account administration remains outside this milestone.
+
+After upgrading the demo database and restarting the API, Chromium repeated the archive checks below. Two SRC sessions opened the same chair record. The first changed its location and the stale save returned 409. Cancel reloaded the current location. Restoring the original location left 45 usable chairs and the same decoded QR value. The saves were sequential. This check did not simulate simultaneous lock contention.
 
 ### Live walkthrough
 
@@ -73,3 +75,9 @@ The [baseline record](defense-30.md) covers the original 36 scenarios. The full 
 - After restarting the API the director reopened Campus Welcome Weekend under Past events at 390 CSS pixels. Both reports, attachment, approved proposal and visitor total remained readable. Another director could not access the event or reports. Signed-out proposal access returned 401.
 
 The director can complete an event after the last calendar day in Kuala Lumpur. Visitor windows are independent of the event dates and accept repeated confirmations. QR verification decoded browser-rendered images locally. Physical phone testing, production security review and university acceptance remain outside these results.
+
+### Demo limitations
+
+- Proposal and report uploads are checked for size and PDF start and end markers. The application does not parse the PDF structure or scan files for malware. Use trusted synthetic files for the demo.
+- Borrowing history loads line items with one extra database query per request. Batch those reads before using the view for large histories.
+- If report access is revoked, a refresh returning 403 can leave previously viewed content on screen. The server denies the new read. Close the panel or sign out to clear the view. Drafts are in memory only.
