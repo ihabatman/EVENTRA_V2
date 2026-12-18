@@ -1,6 +1,7 @@
 package my.edu.uniklmiit.eventra;
 
 import java.util.Locale;
+import org.springframework.http.HttpMethod;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -29,6 +30,7 @@ class SecurityConfig {
 
     @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.POST, "/api/visitor/lookup", "/api/visitor/confirm").permitAll()
                 .requestMatchers("/api/csrf").permitAll().anyRequest().authenticated())
             .requestCache(cache -> cache.disable())
             .exceptionHandling(errors -> errors.authenticationEntryPoint((req, res, ex) -> res.setStatus(401)))

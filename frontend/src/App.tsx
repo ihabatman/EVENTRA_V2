@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 
+import { VisitorPanel } from './VisitorPanel'
 import { Roster } from './Roster'
 import { EventForm, type EventDetails } from './EventForm'
 
@@ -154,6 +155,7 @@ export function App() {
             {!selected.archived && <button onClick={() => setEditing(true)}>Edit details</button>}
             <a href={'/api/events/' + selected.id + '/proposal'} download>Download approved proposal (PDF)</a>
           </div>}
+          <VisitorPanel key={'visitors-' + selected.id} eventId={selected.id} role={selected.role} archived={selected.archived} />
           <Roster key={selected.id} eventId={selected.id} onDenied={() => void refresh()} />
         </> :
         <>

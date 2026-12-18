@@ -1,0 +1,9 @@
+.visitors { background: white; border: 1px solid var(--line); border-radius: .7rem; margin-bottom: 1rem }
+.visitors summary { padding: 1rem 1.25rem; font-weight: 600; color: var(--blue); cursor: pointer }
+.visitors > div { padding: 0 1.25rem 1.25rem }
+.visitors table { border-collapse: collapse; text-align: left }
+.visitors :is(th,td) { padding: .4rem .7rem; border-bottom: 1px solid var(--line) }
+.visitors :is(th,td):last-child { text-align: right }
+.visitors input { min-width: 0 }
+.visitor-share { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem }
+.visitor-share > div { flex: 1 1 18rem; min-width: 0 }
