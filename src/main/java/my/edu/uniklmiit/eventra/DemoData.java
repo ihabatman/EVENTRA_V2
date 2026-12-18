@@ -26,6 +26,10 @@ class DemoData implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         if (password.isBlank()) throw new IllegalArgumentException("A demo password is required");
         if (db.queryForObject("select count(*) from accounts", Long.class) == 0) seed();
+        String src = "src@s.unikl.edu.my";
+        if (!db.queryForObject("select exists(select 1 from accounts where email=?)", Boolean.class, src)) {
+            db.update("insert into accounts(email,password_hash,is_src) values(?,?,true)", src, encoder.encode(password));
+        }
         byte[] pdf = """
             %PDF-1.4
             1 0 obj

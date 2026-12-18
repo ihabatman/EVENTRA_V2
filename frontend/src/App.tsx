@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError } from './api'
 
 import { VisitorPanel } from './VisitorPanel'
+import { Inventory } from './Inventory'
 import { Roster } from './Roster'
 import { EventForm, type EventDetails } from './EventForm'
 
 type AssignedEvent = EventDetails & {
   canCreate: boolean
+  canInventory: boolean
   role: string
   archived: boolean
 }
@@ -22,6 +24,7 @@ export function App() {
   const [busy, setBusy] = useState(true)
   const [editing, setEditing] = useState(false)
   const [canCreate, setCanCreate] = useState(false)
+  const [canInventory, setCanInventory] = useState(false)
 
   const pending = useRef<AbortController | null>(null)
   const signingOut = useRef(false)
@@ -35,6 +38,7 @@ export function App() {
     setEvents(null)
     setEditing(false)
     setCanCreate(false)
+    setCanInventory(false)
     setBusy(true)
     setError('')
     setSelected(undefined)
@@ -42,11 +46,14 @@ export function App() {
       const list = await api<AssignedEvent[]>('/events', { signal })
       if (signal.aborted) return
       setEvents(list)
-      if (list.length) setCanCreate(list[0].canCreate)
-      else {
-        const eligibility = await api<{ canCreate: boolean }>('/events/eligibility', { signal })
+      if (list.length) {
+        setCanCreate(list[0].canCreate)
+        setCanInventory(list.some(event => event.canInventory))
+      } else {
+        const eligibility = await api<Pick<AssignedEvent, 'canCreate' | 'canInventory'>>('/events/eligibility', { signal })
         if (signal.aborted) return
         setCanCreate(eligibility.canCreate)
+        setCanInventory(eligibility.canInventory)
       }
       if (id) {
         const event = await api<AssignedEvent>('/events/' + id, { signal })
@@ -142,7 +149,11 @@ export function App() {
           <label>UniKL email<input type="email" autoComplete="username" name="email" required /></label>
           <label>Password<input type="password" autoComplete="current-password" name="password" required /></label>
           <button type="submit">Sign in</button>
-        </form> : editing ?
+        </form> : canInventory && location.pathname === '/inventory' ?
+        <>
+          <button onClick={() => go('/')}>← My events</button>
+          <Inventory />
+        </> : editing ?
         <EventForm event={selected} onCancel={() => selected ? setEditing(false) : void refresh()}
           onSaved={id => selected ? void refresh() : go('/events/' + id)} /> : selected ?
         <>
@@ -161,9 +172,10 @@ export function App() {
         <>
           <div className="event-actions">
             <h1>My events</h1>
+            {canInventory && <button onClick={() => go('/inventory')}>Equipment</button>}
             {canCreate && <button onClick={() => setEditing(true)}>Create event</button>}
           </div>
-          {!events.length && <section><h2>No events assigned</h2>
+          {!events.length && !canInventory && <section><h2>No events assigned</h2>
             <p>{canCreate ? 'Create your first event with an approved proposal.'
               : 'Ask your event director to check your committee appointment.'}</p></section>}
           {events.map(item => <button className="event" key={item.id} onClick={() => go('/events/' + item.id)}>

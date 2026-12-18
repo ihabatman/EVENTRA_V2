@@ -21,7 +21,10 @@ public class EventService {
     private final EventAccess access;
     private final ObjectMapper json;
 
-    EventService(EventRepository events, EventAccess access, ObjectMapper json) {
+    private final InventoryService inventory;
+
+    EventService(EventRepository events, EventAccess access, ObjectMapper json, InventoryService inventory) {
+        this.inventory = inventory;
         this.events = events;
         this.access = access;
         this.json = json;
@@ -42,10 +45,10 @@ public class EventService {
     }
 
     record Created(long id) {}
-    record Eligibility(boolean canCreate) {}
+    record Eligibility(boolean canCreate, boolean canInventory) {}
 
     Eligibility eligibility(long actor) {
-        return new Eligibility(events.eligible(actor, false));
+        return new Eligibility(events.eligible(actor, false), inventory.canInventory(actor));
     }
 
     @Transactional

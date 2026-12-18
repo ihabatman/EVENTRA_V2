@@ -14,7 +14,7 @@ public class EventAccess {
     EventAccess(JdbcClient db) { this.db = db; }
 
     record AssignedEvent(long id, String name, LocalDate startDate, LocalDate endDate, String venue,
-                         String description, boolean archived, String role, boolean canCreate) {}
+                         String description, boolean archived, String role, boolean canCreate, boolean canInventory) {}
 
     private static final String SCOPE = """
         from appointments a join accounts u on u.id=a.account_id
@@ -33,10 +33,12 @@ public class EventAccess {
 
     List<AssignedEvent> assigned(long userId, Long eventId) {
         return db.sql("""
-            select e.*, elt(min(a.role+0),'DIRECTOR','HICOM','LEADER','MEMBER') as role, u.can_create
+            select e.*, elt(min(a.role+0),'DIRECTOR','HICOM','LEADER','MEMBER') as role, u.can_create,
+              (u.is_src or (not e.archived and max(a.department_id is not null and a.role in ('LEADER','MEMBER'))))
+                as can_inventory
             from accounts u join appointments a on u.id=a.account_id join events e on e.id=a.event_id
             where u.active and u.id=:user and (:event is null or e.id=:event)
-            group by e.id,u.can_create order by e.archived,e.start_date,e.id
+            group by e.id,u.can_create,u.is_src order by e.archived,e.start_date,e.id
             """).param("user", userId).param("event", eventId).query(AssignedEvent.class).list();
     }
 

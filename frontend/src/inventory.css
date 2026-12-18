@@ -1,0 +1,18 @@
+.inventory .equipment-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0,1fr) 9rem;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+.inventory .equipment-row img { width: 100%; height: 9rem; object-fit: contain }
+.inventory h2 { margin-top: 0 }
+.inventory p { margin-block: .5rem }
+.inventory .equipment-stock { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block: 1rem }
+.inventory .equipment-stock strong { color: var(--blue) }
+.inventory button:active { transform: translateY(1px) }
+.inventory label { min-width: 0 }
+@media (max-width: 44rem) {
+  .inventory .equipment-row { grid-template-columns: minmax(0,1fr); gap: 1rem }
+  .inventory .equipment-row svg { max-width: 10rem; justify-self: center }
+}
