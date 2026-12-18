@@ -5,7 +5,7 @@ import { TaskDetail } from './TaskDetail'
 import './tasks.css'
 
 type Summary = { id: number, title: string, deadline: string, priority: string }
-export type Task = Summary & { description: string, pic: number, supporters: number[], checklist: string[],
+export type Task = Summary & { version: number, description: string, pic: number, supporters: number[], checklist: string[],
   status: string, checked: number[], canUpdate: boolean, isPic: boolean }
 type Props = { path: string, department: Department, onDenied: () => void }
 
@@ -55,6 +55,7 @@ export function TaskForm({ path, department, onDenied }: Props) {
     event.preventDefault()
     const values = new FormData(event.currentTarget)
     const body = {
+      version: task?.version,
       title: task?.title ?? values.get('title'),
       description: task?.description ?? values.get('description'),
       deadline: values.get('deadline'), priority: values.get('priority'),
@@ -76,6 +77,8 @@ export function TaskForm({ path, department, onDenied }: Props) {
       if (controller.signal.aborted) return
       setBusy(false)
       if (e instanceof ApiError && e.status === 403) return onDenied()
+      if (e instanceof ApiError && e.status === 409)
+        return setError('This task changed. Reload the page and review the latest assignments before editing again.')
       setError(e instanceof ApiError && e.status === 400
         ? 'Check the task details, appointments and checklist. Each item can have up to 255 characters.'
         : 'Could not confirm the save. Check the task list before retrying.')

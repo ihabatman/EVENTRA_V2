@@ -12,7 +12,7 @@ import static org.springframework.http.HttpStatus.*;
 @Transactional
 public class TaskService {
     record TaskInput(String title, String description, LocalDate deadline, String priority,
-                     List<Long> pics, List<Long> supporters, List<String> checklist) {
+                     List<Long> pics, List<Long> supporters, List<String> checklist, Long version) {
         TaskInput {
             if (supporters == null) supporters = List.of();
             if (checklist == null) checklist = List.of();
@@ -21,7 +21,7 @@ public class TaskService {
     record TaskSummary(long id, String title, LocalDate deadline, String priority) {}
     record TaskView(long id, String title, String description, LocalDate deadline, String priority,
                     long pic, List<Long> supporters, List<String> checklist, String status,
-                    List<Integer> checked, boolean canUpdate, boolean isPic) {}
+                    List<Integer> checked, boolean canUpdate, boolean isPic, long version) {}
 
     private final TaskRepository tasks;
     private final RosterService roster;
@@ -76,6 +76,8 @@ public class TaskService {
     public void change(long actor, long event, long department, long task, TaskInput input) {
         roster.requireManager(actor,event,department);
         var previous = get(actor,event,department,task);
+        if (input.version() == null) throw new ResponseStatusException(BAD_REQUEST);
+        if (input.version() != previous.version()) throw new ResponseStatusException(CONFLICT);
         validate(event,department,input);
         if (!previous.title().equals(input.title().strip()) || !previous.description().equals(input.description().strip())
             || previous.pic() != input.pics().getFirst() || !previous.checklist().equals(input.checklist()))

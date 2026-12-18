@@ -33,6 +33,32 @@ class TaskTest extends Scenario {
         return json.readTree(response.getContentAsString());
     }
 
+    static String versioned(String body, JsonNode task) {
+        return body.replace("{","{\"version\":" + task.get("version").asLong() + ",");
+    }
+
+    @Test void staleDeadlineCannotRestoreSupporter() throws Exception {
+        String path = PATH + "/" + create("leader","High","[2]");
+        var director = signIn("director");
+        var hicom = signIn("hicom");
+        var student = signIn("student");
+        var original = read(director,path);
+        var current = read(hicom,path);
+        var deadline = body("High","[8]","[2]").replace("02-14","02-15");
+        assertEquals(400,status(patch(path).session(director).with(csrf())
+            .contentType("application/json").content(deadline)));
+        assertEquals(204,status(patch(path).session(hicom).with(csrf())
+            .contentType("application/json").content(versioned(body("High","[8]","[]"),current))));
+        assertEquals(403,status(get(path+"/history").session(student)));
+        assertEquals(409,status(patch(path).session(director).with(csrf())
+            .contentType("application/json").content(versioned(deadline,original))));
+        assertEquals(403,status(get(path+"/history").session(student)));
+        var latest = read(director,path);
+        assertTrue(latest.get("supporters").isEmpty());
+        assertEquals("2027-02-14",latest.get("deadline").asString());
+        assertEquals(2,read(director,path+"/history").size());
+    }
+
     @Test void priorities() throws Exception {
         for (var priority : new String[]{"High","Low","Medium"}) {
             long id = create("leader", priority, "[]");
@@ -73,8 +99,9 @@ class TaskTest extends Scenario {
         assertEquals(403, status(get(path).session(student)));
         assertEquals(201, submit("leader", DEPT + "/members", "{\"accountId\":2}"));
         assertEquals(403, status(get(path).session(student)));
+        var original = read(signIn("leader"),path);
         assertEquals(204, status(patch(path).session(signIn("director")).with(csrf())
-            .contentType("application/json").content(body("Medium","[8]","[]").replace("02-14","02-12"))));
+            .contentType("application/json").content(versioned(body("Medium","[8]","[]").replace("02-14","02-12"),original))));
         var updated = read(signIn("leader"),path);
         assertEquals("Medium", updated.get("priority").asString());
         assertEquals("2027-02-12", updated.get("deadline").asString());
@@ -83,7 +110,7 @@ class TaskTest extends Scenario {
         db.update("update events set archived=true where id=1");
         assertEquals(403, submit("director",PATH,body("Low","[8]","[]")));
         assertEquals(403, status(patch(path).session(signIn("director")).with(csrf())
-            .contentType("application/json").content(body("Low","[8]","[]"))));
+            .contentType("application/json").content(versioned(body("Low","[8]","[]"),updated))));
     }
 
     @Test
@@ -117,11 +144,12 @@ class TaskTest extends Scenario {
             assertEquals(409, remove.get());
             assertEquals(201, assign.get());
             long task = db.queryForObject("select id from tasks where department_id=? and priority='High'",Long.class,id);
+            var original = read(leader,path + "/tasks/" + task);
             var start = new java.util.concurrent.CyclicBarrier(2);
             var edit = pool.submit(() -> {
                 start.await();
                 return status(patch(path + "/tasks/" + task).session(leader).with(csrf())
-                    .contentType("application/json").content(body("High","[8]","[9]")));
+                    .contentType("application/json").content(versioned(body("High","[8]","[9]"),original)));
             });
             var revoke = pool.submit(() -> {
                 start.await();

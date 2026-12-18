@@ -14,6 +14,10 @@ class ProgressTest extends Scenario {
     String createTask(String supporters, boolean items) throws Exception {
         String input = body("High","[8]",supporters);
         if (!items) input = input.replace("[\"Print\",\"Sort\"]","[]");
+        return createTask(input);
+    }
+
+    String createTask(String input) throws Exception {
         var result = mvc.perform(post(PATH).session(signIn("director")).with(csrf())
             .contentType("application/json").content(input)).andReturn().getResponse();
         assertEquals(201,result.getStatus());
@@ -47,6 +51,14 @@ class ProgressTest extends Scenario {
         assertEquals("Open",read("leader",path).get("status").asString());
     }
 
+    @Test void duplicateLabelsIncludePosition() throws Exception {
+        String path = createTask(body("High","[8]","[2]").replace("Sort","Print"));
+        tickBoth(path);
+        var history = read("leader",path+"/history");
+        assertEquals("Checked Print (item 1)",history.get(1).get("details").asString());
+        assertEquals("Checked Print (item 2)",history.get(2).get("details").asString());
+    }
+
     @Test void lastTick() throws Exception {
         String path = createTask("[2]",true);
         assertEquals(204,change("student",path+"/progress","{\"status\":\"In progress\"}"));
@@ -67,7 +79,7 @@ class ProgressTest extends Scenario {
 
     @Test void orderedChanges() throws Exception {
         String path = createTask("[]",true);
-        assertEquals(204,change("hicom",path,body("Low","[8]","[2]").replace("02-14","02-15")));
+        assertEquals(204,change("hicom",path,versioned(body("Low","[8]","[2]").replace("02-14","02-15"),read("hicom",path))));
         assertEquals(204,change("leader",path+"/progress","{\"status\":\"In progress\"}"));
         tickBoth(path);
         assertEquals(204,change("student",path+"/progress","{\"comment\":\"Ready\"}"));

@@ -69,6 +69,36 @@ it('blocks editing when reopening a task with a newly assigned supporter missing
   expect(fetch.mock.calls.some(([, init]) => init.method === 'PATCH')).toBe(false)
 })
 
+it('submits the refreshed task version and prompts reload on conflict', async () => {
+  const user = userEvent.setup()
+  const task = { version: 7, id: 4, title: 'Badges', description: 'Print badges', deadline: '2027-02-14',
+    priority: 'High', pic: 8, supporters: [], checklist: [], status: 'Open' }
+  const department: Department = { id: 1, name: 'Media', canManage: true, people: [
+    { role: 'LEADER', id: 8, email: 'leader@example.org' } ] }
+  let edit
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+    if (url === '/api/csrf') return Response.json({ token: 'test' })
+    if (init.method === 'PATCH') {
+      edit = JSON.parse(String(init.body))
+      return new Response(null, { status: 409 })
+    }
+    return Response.json(url.endsWith('/4') ? task : [task])
+  })
+  render(<TaskForm path="/events/1/departments/1/tasks" department={department} onDenied={vi.fn()} />)
+  await user.click(screen.getByText('Tasks'))
+  await user.click(await screen.findByText('Badges'))
+  await screen.findByText('Open')
+  task.version++
+  task.status = 'In progress'
+  await user.click(screen.getByText('Refresh progress'))
+  await screen.findByText('In progress')
+  await user.click(screen.getByText('Edit task'))
+  await user.selectOptions(screen.getByLabelText('Priority'), 'Low')
+  await user.click(screen.getByText('Save task'))
+  expect(edit).toMatchObject({ version: 8, priority: 'Low' })
+  expect((await screen.findByRole('alert')).textContent).toMatch(/reload/i)
+})
+
 it('retains refreshed checklist state when a PIC cancels editing', async () => {
   const user = userEvent.setup()
   const task = { id: 4, title: 'Badges', description: 'Print badges', deadline: '2027-02-14',

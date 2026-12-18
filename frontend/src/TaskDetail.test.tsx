@@ -4,12 +4,21 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { TaskDetail } from './TaskDetail'
 
+it('names duplicate checkboxes by their position in the checklist', () => {
+  const task = { version: 7, id: 4, title: 'Badges', description: 'Print badges', deadline: '2027-02-14',
+    priority: 'High', pic: 8, supporters: [2], checklist: ['Sort','Print','Print'], checked: [2],
+    status: 'In progress', canUpdate: true, isPic: false }
+  render(<TaskDetail path="/tasks/4" task={task} setTask={vi.fn()} onDenied={vi.fn()} />)
+  expect(screen.getByRole('checkbox', { name: 'Print (item 2)', checked: true })).toBeTruthy()
+  expect(screen.getByRole('checkbox', { name: 'Print (item 3)', checked: false })).toBeTruthy()
+})
+
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 it('keeps the final tick separate from PIC confirmation and shows ordered history', async () => {
   const user = userEvent.setup()
   const path = '/events/1/departments/1/tasks/4'
-  const task = { id: 4, title: 'Badges', description: 'Print badges', deadline: '2027-02-14',
+  const task = { version: 7, id: 4, title: 'Badges', description: 'Print badges', deadline: '2027-02-14',
     priority: 'High', pic: 8, supporters: [2], checklist: ['Print','Sort'], checked: [1],
     status: 'In progress', canUpdate: true, isPic: false }
   const fetch = vi.fn(async (url: string, init: RequestInit) => {

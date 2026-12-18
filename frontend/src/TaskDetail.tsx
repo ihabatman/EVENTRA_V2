@@ -70,7 +70,7 @@ export function TaskDetail({ task, setTask, path, onDenied }: Props) {
       {task.checklist.map((label, index) => <label className="supporter" key={index}>
         <input type="checkbox" checked={checked.includes(index+1)} disabled={!editable || busy}
           onChange={e => void run('progress', { item: index+1, checked: e.target.checked })} />
-        {label}
+        {label}{task.checklist.indexOf(label) !== task.checklist.lastIndexOf(label) && ` (item ${index+1})`}
       </label>)}
     </fieldset>}
     {editable && <>

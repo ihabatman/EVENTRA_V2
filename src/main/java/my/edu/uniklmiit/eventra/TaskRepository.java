@@ -40,9 +40,11 @@ class TaskRepository {
             .param(row.id()).query(String.class).list();
         var checked = db.sql("select item_order from task_items where task_id=? and checked order by item_order")
             .param(row.id()).query(Integer.class).list();
+        long version = db.sql("select max(sequence_id) from task_changes where task_id=?")
+            .param(row.id()).query(Long.class).single();
         boolean editable = !row.archived() && (row.pic() == actor || helpers.contains(actor));
         return new TaskView(row.id(),row.title(),row.description(),row.deadline(),row.priority(),row.pic(),helpers,items,
-            row.status(),checked,editable,row.pic() == actor);
+            row.status(),checked,editable,row.pic() == actor,version);
     }
 
     boolean member(long department, long id) {
