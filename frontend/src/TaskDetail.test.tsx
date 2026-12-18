@@ -6,11 +6,12 @@ import { TaskDetail } from './TaskDetail'
 
 it('names duplicate checkboxes by their position in the checklist', () => {
   const task = { version: 7, id: 4, title: 'Badges', description: 'Print badges', deadline: '2027-02-14',
-    priority: 'High', pic: 8, supporters: [2], checklist: ['Sort','Print','Print'], checked: [2],
+    priority: 'High', pic: 8, supporters: [2], checklist: ['Print (item 2)','Print','Print'], checked: [2],
     status: 'In progress', canUpdate: true, isPic: false }
   render(<TaskDetail path="/tasks/4" task={task} setTask={vi.fn()} onDenied={vi.fn()} />)
-  expect(screen.getByRole('checkbox', { name: 'Print (item 2)', checked: true })).toBeTruthy()
-  expect(screen.getByRole('checkbox', { name: 'Print (item 3)', checked: false })).toBeTruthy()
+  expect(screen.getByRole('checkbox', { name: '1. Print (item 2)' })).toBeTruthy()
+  expect(screen.getByRole('checkbox', { name: '2. Print', checked: true })).toBeTruthy()
+  expect(screen.getByRole('checkbox', { name: '3. Print', checked: false })).toBeTruthy()
 })
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })

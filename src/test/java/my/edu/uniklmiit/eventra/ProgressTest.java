@@ -52,11 +52,13 @@ class ProgressTest extends Scenario {
     }
 
     @Test void duplicateLabelsIncludePosition() throws Exception {
-        String path = createTask(body("High","[8]","[2]").replace("Sort","Print"));
+        String path = createTask(body("High","[8]","[2]").replace("Sort","Print\",\"Print (item 1)"));
         tickBoth(path);
+        assertEquals(204,change("student",path+"/progress","{\"item\":3,\"checked\":true}"));
         var history = read("leader",path+"/history");
-        assertEquals("Checked Print (item 1)",history.get(1).get("details").asString());
-        assertEquals("Checked Print (item 2)",history.get(2).get("details").asString());
+        assertEquals("Checked 1. Print",history.get(1).get("details").asString());
+        assertEquals("Checked 2. Print",history.get(2).get("details").asString());
+        assertEquals("Checked 3. Print (item 1)",history.get(3).get("details").asString());
     }
 
     @Test void lastTick() throws Exception {

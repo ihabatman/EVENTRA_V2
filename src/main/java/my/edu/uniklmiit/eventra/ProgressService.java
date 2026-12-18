@@ -53,8 +53,8 @@ public class ProgressService {
         if (item != null && view.checked().contains(item) != input.checked()) {
             progress.tick(task,item,input.checked());
             String label = view.checklist().get(item-1);
-            if (view.checklist().indexOf(label) != view.checklist().lastIndexOf(label))
-                label += " (item " + item + ")";
+            if (view.checklist().stream().distinct().count() != view.checklist().size())
+                label = item + ". " + label;
             changes.append(task,actor,(input.checked() ? "Checked " : "Unchecked ") + label);
         }
         if (comment != null) changes.append(task,actor,"Comment: " + comment.strip());

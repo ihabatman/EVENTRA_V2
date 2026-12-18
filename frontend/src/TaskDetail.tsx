@@ -17,6 +17,7 @@ export function TaskDetail({ task, setTask, path, onDenied }: Props) {
   const editable = task.canUpdate && task.status !== 'Completed'
   const checked = task.checked ?? []
   const ready = checked.length === task.checklist.length
+  const numbered = new Set(task.checklist).size !== task.checklist.length
 
   async function run(action: 'progress' | 'complete' | 'history' | 'refresh', body?: object) {
     if (busy) return
@@ -70,7 +71,7 @@ export function TaskDetail({ task, setTask, path, onDenied }: Props) {
       {task.checklist.map((label, index) => <label className="supporter" key={index}>
         <input type="checkbox" checked={checked.includes(index+1)} disabled={!editable || busy}
           onChange={e => void run('progress', { item: index+1, checked: e.target.checked })} />
-        {label}{task.checklist.indexOf(label) !== task.checklist.lastIndexOf(label) && ` (item ${index+1})`}
+        {numbered ? `${index + 1}. ${label}` : label}
       </label>)}
     </fieldset>}
     {editable && <>
